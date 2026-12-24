@@ -1,4 +1,4 @@
-# Verzeichnis der Bearbeitungen – Modul `flow`
+# Verzeichnis der Bearbeitungen – Modul `intranet`
 
 Vorlage aus EduKSX-Architektur (Modulvorlage 4.3). Arbeitshilfe, keine Rechtsberatung. Enthält keine Personendaten.
 
@@ -8,39 +8,42 @@ Stand: 2026-12-24 · Modulversion: 0.1.0 (Entwicklung) · Verantwortlich (Modul)
 
 | Feld | Inhalt | Status |
 | --- | --- | --- |
-| Modul | `flow`, EduKSX-Flow | Im Test |
+| Modul | `intranet`, EduKSX-Intranet | Im Test |
 | Betriebsart | eine Schule je Installation | Im Test |
 | Verantwortliche (Datenherrschaft) | die Schule bzw. Gemeinde als öffentliches Organ | Offen |
-| Auftragsbearbeitungsvertrag | abzuschliessen vor dem Echtbetrieb | Offen |
+| Auftragsbearbeitungsvertrag | abzuschliessen vor dem Echtbetrieb, falls Dritte betreiben | Offen |
 | Anwendbares Recht | IDG Kanton Zürich | Im Test |
-| Höchste Datenklasse | vertraulich; besonders schützenswerte Angaben sind in Freitexten möglich (Personalabläufe, Schullaufbahn) | Offen |
-| Folgenabschätzung nötig? | ja, siehe [DATENSCHUTZ-FOLGENABSCHAETZUNG](DATENSCHUTZ-FOLGENABSCHAETZUNG.md) und Issue #3 | Offen |
-| Datenort | heute nur lokale Installation mit erfundenen Daten; Betrieb in der Schweiz | Offen |
+| Höchste Datenklasse | vertraulich | Offen |
+| Folgenabschätzung nötig? | zu klären, siehe [DATENSCHUTZ-FOLGENABSCHAETZUNG](DATENSCHUTZ-FOLGENABSCHAETZUNG.md) und Issue #2 | Offen |
+| Datenort | heute nur lokale Installation mit erfundenen Daten; Betrieb in der Schweiz vorgesehen | Offen |
 
 ## 2. Bearbeitungen
 
 | Zweck | Betroffene | Datenkategorien | Tabellen | Empfänger | Löschfrist | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Abläufe planen und führen | Mitarbeitende, Lernende (nur soweit der Ablauf sie betrifft) | Name, Funktion, Daten und Angaben aus den Startfeldern, Ergebnisse der Schritte, Begründungen | `runs`, `run_steps`, `run_journal_entries`, `notices` | Konten mit beteiligter Funktion, Schulverwaltung und Schulleitung | 730 Tage nach Abschluss, Mitteilungen 365 Tage | Im Test |
-| Vorgänge in anderen Modulen aufrufen | wie oben | nur die Angaben, die der Vorgang nennt | `operation_calls` | das aufgerufene Modul | mit dem Ablauf | Im Test |
-| Ereignisse melden | – | nur Kennungen, keine Namen | `outgoing_events` | eingetragene Module | 30 Tage | Im Test |
-| Anmeldung und Rechte | Mitarbeitende mit Konto | Name, E-Mail, Rolle, Funktionen, Tag der letzten Anmeldung | `users`, `sessions` | Administration | von Hand | Im Test |
+| Informieren (Mitteilungen, Termine) | Mitarbeitende | Verfasser:in, Text | `announcements`, `calendar_events` | Zielgruppe, Redaktion | 730 Tage | Im Test |
+| Austausch im Team (Pinnwand) | Mitarbeitende | Name, Text, Zeit | `pins`, `pin_comments` | alle Mitarbeitenden | 30 Tage nach Ablauf | Im Test |
+| Umfragen | Mitarbeitende | Teilnahme; bei namentlichen Umfragen die Antwort | `polls`, `poll_options`, `poll_participations` | Redaktion; Ergebnis für die Zielgruppe | 365 Tage nach Schluss | Im Test |
+| Wissen (Dokumente, Handbuch) | Mitarbeitende | wer was geändert hat | `documents`, `handbook_pages`, `handbook_versions` | Zielgruppe bzw. alle | von Hand | Im Test |
+| Erreichbarkeit (Verzeichnis) | Mitarbeitende, Stellen | Name, Funktion, Telefon, E-Mail, Standort, Gruppen | `contacts` | alle Mitarbeitenden | von Hand bei Austritt | Im Test |
+| Räume und Geräte reservieren | Mitarbeitende | Name, Zeit, Zweck | `reservations` | alle (Name, Zeit), Redaktion (Zweck) | 365 Tage nach Ende | Im Test |
+| Anmeldung und Rechte | Mitarbeitende mit Konto | Name, E-Mail, Rolle, Gruppen, Tag der letzten Anmeldung | `users`, `sessions` | Administration | von Hand | Im Test |
 | Nachweis und Sicherheit | Mitarbeitende mit Konto | wer was wann geändert hat | `data_changes`, `security_events` | Administration | nach Vorgabe des Core | Im Test |
 
-Rechtsgrundlage je Ablauf: Sie steht als Quelle bei jedem Schritt der Vorlage. Die fachliche Prüfung ist **offen**
-(Prüfpunkte FLW-P-01 und FLW-P-11).
+Die Rechtsgrundlage je Bearbeitung klärt die Schule (Issue #2).
 
 ## 3. Bekanntgaben und Unterauftragnehmer
 
-Keine externen Dienste, keine KI-Dienste, keine Schriften oder Scripts von fremden Servern. Die Seite «Spenden» und andere
-Verweise öffnen fremde Seiten erst auf Klick.
+Keine externen Dienste, keine KI-Dienste, keine Schriften oder Scripts von fremden Servern. Fachanwendungen und andere Verweise
+öffnen fremde Seiten erst auf Klick.
 
 ## 4. Technische und organisatorische Massnahmen
 
 - Anmeldung mit Passwort und zweitem Faktor für alle; heikle Aktionen verlangen eine erneute Bestätigung.
-- Rechte je Rolle und je Funktion; Aufgaben und Abläufe sieht nur, wer beteiligt ist, dazu Schulverwaltung und Schulleitung.
-- Trennung der Organisationen in jeder Abfrage, mit Test über zwei Organisationen.
-- Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer, Datenbankfehler keine Werte.
+- Rechte je Rolle, Sicht je Zielgruppe; gleich in Oberfläche, Suche, Download und API.
+- Trennung der Organisationen in jeder Abfrage.
+- Texte als Markdown ohne HTML; Dateien nur als Download, Typ am Inhalt geprüft.
+- Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer.
 - Auskunft an eine Person nur mit Recht, Bestätigung und Geschäftsnummer; protokolliert wird die Zahl der Treffer, nicht der Name.
 
 ## 5. Rechte der Betroffenen
@@ -48,9 +51,9 @@ Verweise öffnen fremde Seiten erst auf Klick.
 | Recht | Umsetzung im Modul | Status |
 | --- | --- | --- |
 | Auskunft | Administration › Auskunft an Personen, Datei zum Herausgeben | Im Test |
-| Berichtigung | Angaben beim Start sind nach dem Start fest (E9); Berichtigung heute durch Abbruch und Neustart | Offen |
-| Löschung | nach Frist automatisch; vorzeitig noch nicht vorgesehen | Offen |
-| Einschränkung | Ablauf pausieren; ein eigenes Merkmal fehlt | Offen |
+| Berichtigung | Verzeichnis und Konten durch Redaktion bzw. Administration, eigene Beiträge selbst | Im Test |
+| Löschung | nach Frist automatisch, vorzeitig durch Redaktion oder die Person selbst | Im Test |
+| Einschränkung | Konto sperren; ein eigenes Merkmal fehlt | Offen |
 
 ## 6. Verlauf
 

@@ -10,9 +10,9 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 
 ### Dieses Projekt
 
-| Komponente                                                     | Verwendung     | Lizenz            | Vermarkten |
-| -------------------------------------------------------------- | -------------- | ----------------- | ---------- |
-| [EduKSX-Flow](https://github.com/MarkusKeller8200/EduKSX-Flow) | Dieses Projekt | AGPL-3.0-or-later | ❔ offen   |
+| Komponente                                                             | Verwendung     | Lizenz            | Vermarkten |
+| ---------------------------------------------------------------------- | -------------- | ----------------- | ---------- |
+| [EduKSX-Intranet](https://github.com/MarkusKeller8200/EduKSX-Intranet) | Dieses Projekt | AGPL-3.0-or-later | ❔ offen   |
 
 ### Im Programm bzw. auf dem Server enthalten
 

@@ -75,7 +75,7 @@ Ereignis (`planner.event.changed`) und zeigt sie nur zum Lesen.
 | Termine          | Kalender und Liste ansehen                                                               | erfassen, an Zielgruppen richten                                      | #7    | Im Test |
 | Pinnwand         | Beitrag mit Ablaufdatum aufhängen, kommentieren, eigene ändern und löschen               | fremde Beiträge entfernen                                             | #8    | Im Test |
 | Umfragen         | abstimmen (eine oder mehrere Antworten)                                                  | erstellen, anonym oder namentlich, schliessen, auswerten              | #9    | Im Test |
-| Dokumente        | suchen, öffnen, herunterladen                                                            | hochladen (bis 20 MB), verlinken, ersetzen, als Vorlage kennzeichnen  | #10    | Im Test |
+| Dokumente        | suchen, öffnen, herunterladen                                                            | hochladen (bis 20 MB), verlinken, ersetzen, als Vorlage kennzeichnen  | #10   | Im Test |
 | Handbuch         | Kapitel lesen, durchsuchen, frühere Fassungen ansehen                                    | Seiten schreiben, ordnen, Zuständigkeit und Prüfdatum setzen          | #11    | Im Test |
 | Verzeichnis      | Personen, Stellen und Notfallnummern suchen, als Datei speichern, drucken                | pflegen                                                               | #12    | Im Test |
 | Reservationen    | freie Zeit suchen, reservieren (auch wöchentlich), absagen                               | Räume und Geräte pflegen, freigeben oder ablehnen                     | #13   | Im Test |
@@ -100,7 +100,7 @@ Geprüft wird auf dem Server, auch beim Herunterladen, in der Suche und in der A
 | E2  | Datenbank                   | SQLite lokal, PostgreSQL im Betrieb mit Personendaten                                                                 | BESCHLOSSEN |
 | E3  | Anmeldung                   | lokale Konten mit Pflicht zum zweiten Faktor, bis EduKSX-Ident da ist                                                 | EMPFOHLEN   |
 | E4  | Lesebestätigung             | keine; die Glocke merkt sich je Konto nur einen Zeitpunkt                                                             | EMPFOHLEN   |
-| E5  | Anonyme Umfragen            | gespeichert wird, wer teilgenommen hat, und getrennt die Summe je Antwort; Ergebnis erst nach Schluss und ab 3 Stimmen | EMPFOHLEN   |
+| E5  | Anonyme Umfragen            | gespeichert wird, wer teilgenommen hat, und getrennt die Summe je Antwort; Ergebnis erst nach Schluss und ab 3 Teilnahmen | EMPFOHLEN   |
 | E6  | Termine und Verzeichnis     | übergangsweise im Intranet, abschaltbar                                                                               | EMPFOHLEN   |
 | E7  | Texte                       | Markdown ohne HTML, Links nur `https:` und `mailto:`                                                                  | EMPFOHLEN   |
 | E8  | Dateien                     | Positivliste der Dateitypen, 20 MB, immer als Download, Ablage ausserhalb des Webordners                              | EMPFOHLEN   |
@@ -120,7 +120,7 @@ Geprüft wird auf dem Server, auch beim Herunterladen, in der Suche und in der A
 
 ## 6. Issues
 
-Umgesetzt in den Meilensteinen 0.1.0 bis 0.5.0 (Tabelle in Kapitel 3). Zurückgestellt mit `triage`: #19, #20, #21, #22, #23, #24, #25, #26.
+Umgesetzt in den Meilensteinen 0.1.0 bis 0.5.0 (Tabelle in Kapitel 3). Zurückgestellt mit `triage`: #19 bis #24 und #26; Datenschutz: #2.
 
 ## 7. Verlauf
 

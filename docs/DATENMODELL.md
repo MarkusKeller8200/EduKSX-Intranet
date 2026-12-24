@@ -1,46 +1,42 @@
-# Datenmodell – EduKSX-Flow
+# Datenmodell – EduKSX-Intranet
 
-Massgebend sind die Migrationen in `database/migrations/`. Hier steht, wozu die Tabellen dienen, welche Datenklasse sie haben
-und wo das Modell bewusst von der Skizze in [KONZEPT-FLOW](KONZEPT-FLOW.md) Abschnitt 7 abweicht.
+Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezeichnung jeder Spalte stehen in
+`app/Data/Dictionary.php`; ein Test vergleicht sie mit der Datenbank.
 
 ## Regeln für alle Fachtabellen
 
-- UUID als Schlüssel, `organization_id` in jeder Zeile. Der globale Filter im Modell trennt die Organisationen; ein Test mit
-  zwei Organisationen prüft das.
-- `lock_version` gegen gleichzeitiges Überschreiben: Die Oberfläche und die API (`If-Match`) melden einen Konflikt.
+- UUID als Schlüssel, `organization_id` in jeder Zeile. Der globale Filter im Modell trennt die Organisationen.
+- `lock_version` gegen gleichzeitiges Überschreiben: Wer einen veralteten Stand speichert, erhält einen Hinweis.
 - CHECK-Regeln für alle festen Wertelisten, auf SQLite und PostgreSQL gleich (`StrictSchema::harden`).
-- Änderungen stehen in `data_changes` (wer, wann, alt, neu). Journal, Aufrufprotokoll und Mitteilungen lassen sich nur ergänzen.
+- Änderungen stehen in `data_changes` (wer, wann, alt, neu) und verschwinden mit dem Eintrag beim Aufräumen.
+- `audience`: Gruppen, die einen Inhalt sehen; leer heisst alle. Geprüft wird auf dem Server (`App\Models\Concerns`).
 
 ## Tabellen
 
-| Tabelle | Zweck | Datenklasse | Löschfrist |
+| Tabelle | Zweck | Datenklasse | Löschfrist (Vorgabe) |
 | --- | --- | --- | --- |
-| `functions` | Funktionen der Schule mit Gruppe und vorgesetzter Funktion | intern | bleibt, abschaltbar |
-| `catalog_entries` | Kompetenzen und Aufgabenbereiche | intern | bleibt, abschaltbar |
-| `escalation_rules` | Stufen der Eskalation je Fristart | intern | bleibt, abschaltbar |
-| `responsibility_tasks` | Funktionendiagramm: Aufgabe, Kompetenz je Funktion mit Merkmalen | intern | bleibt |
-| `sources`, `source_changes` | Rechtsgrundlagen und gemeldete neue Fassungen | öffentlich | bleibt |
-| `modules`, `module_operations`, `module_events` | Vorgangsregister: was andere Module können und melden | intern | bleibt |
-| `templates`, `template_versions`, `template_reviews` | Ablaufvorlagen, freigegebene Fassungen, Reviews | intern | bleibt |
-| `runs`, `run_steps` | Abläufe mit Angaben beim Start, Schritte mit Stand und Ergebnis | vertraulich (Personendaten) | 730 Tage nach Abschluss |
-| `run_journal_entries` | Journal je Ablauf | vertraulich (Personendaten) | mit dem Ablauf |
-| `operation_calls` | Aufrufprotokoll mit Angaben und Antwort | vertraulich (Personendaten) | mit dem Ablauf |
-| `notices` | Mitteilungen an Funktionen | vertraulich (Personendaten) | 365 Tage |
-| `trigger_events`, `trigger_keys` | Auslöseprotokoll und Schutz vor doppelten Starts | intern | 365 Tage bzw. mit dem Ablauf |
-| `planner_dates` | Kopie der Termine aus EduKSX-Planner, die Flow als Auslöser braucht | intern | 365 Tage nach dem Termin |
-| `substitutions` | Stellvertretungen zwischen Funktionen | intern | 365 Tage nach Ende |
-| `outgoing_events` | Postausgang an andere Module, nur Kennungen | intern | 30 Tage nach Zustellung |
-| `users` | lokale Konten mit Rolle und Funktionen | vertraulich (Personendaten) | von Hand durch die Administration |
+| `audience_groups`, `categories`, `locations` | Gruppen, Kategorien mit Farbe, Standorte | intern | bleibt |
+| `announcements` | Mitteilungen mit Zielgruppe, Anheften, Start und Ende | intern (Verfasser:in: Personendaten) | 730 Tage nach Veröffentlichung |
+| `calendar_events` | Termine, eigene und solche aus EduKSX-Planner (`external_id`) | intern | 730 Tage nach dem Termin |
+| `pins`, `pin_comments` | Pinnwand und Kommentare | intern (Personendaten) | 30 Tage nach Ablauf |
+| `polls`, `poll_options`, `poll_participations` | Umfragen, Summe je Antwort, Teilnahme je Konto | vertraulich (Personendaten) | 365 Tage nach Schluss |
+| `documents` | Dateien und Links; die Datei liegt in `storage/app/private` | intern | bleibt, von Hand |
+| `handbook_pages`, `handbook_versions` | Handbuch mit allen Fassungen | intern | bleibt, von Hand |
+| `contacts` | Personen, Stellen und Notfallnummern | intern (Personendaten) | bleibt, von Hand |
+| `resources` | Räume und Geräte (Modell `Bookable`) | intern | bleibt |
+| `reservations` | Reservationen und Anfragen | intern (Personendaten); Zweck vertraulich | 365 Tage nach Ende |
+| `apps` | Fachanwendungen (nur Adressen, keine Zugangsdaten) | intern | bleibt |
+| `modules` | verbundene EduKSX-Module mit Menü aus dem Steckbrief | intern | bleibt |
+| `users` | lokale Konten mit Rolle und Gruppen, Zeitpunkt «Glocke gesehen» | vertraulich (Personendaten) | von Hand durch die Administration |
 | `service_accounts` und Tokens | Zugänge anderer Module, Token nur als Hash | intern | von Hand |
 | `security_events`, `data_changes`, `settings` und weitere aus `eduksx/core` | Sicherheitsprotokoll, Änderungen, Einstellungen | vertraulich | nach Vorgabe des Core |
 
-Die Fristen für Abläufe und Protokolle sind unter Administration › Einstellungen änderbar. `flow:aufraeumen` löscht täglich.
+Die Fristen stehen unter Administration › Einstellungen. `intranet:aufraeumen` löscht täglich.
 
-## Bewusste Abweichungen von der Skizze
+## Besonderheiten
 
 | Punkt | Umsetzung | Grund | Status |
 | --- | --- | --- | --- |
-| Startfelder, Schritte, Auslöser und Prozessverantwortliche einer Vorlage | ein Dokument (`content`, JSON) statt sechs Tabellen | Entwurf und Fassung werden immer als Ganzes gespeichert, verglichen und freigegeben | Im Test |
-| `roles` | heisst `functions` | «Rolle» ist das Recht in der Anwendung, «Funktion» die Aufgabe in der Schule | Im Test |
-| Kompetenzen und Aufgabenbereiche | eine Tabelle `catalog_entries` | gleiche Felder, gleiche Pflege | Im Test |
-| Kalender, Ferien, Zeitregeln | nicht in Flow | Entscheid E25, gehört zu EduKSX-Planner | Erledigt 🟢 |
+| Anonyme Umfrage | `poll_participations` ohne Antwort, Summe in `poll_options.vote_count` | Wer wie gestimmt hat, ist nirgends gespeichert | Im Test |
+| Lesebestätigung | keine Tabelle; je Konto nur ein Zeitpunkt für die Glocke | keine Überwachung (Konzept E4) | Im Test |
+| Doppelte Reservation | Prüfung in einer Transaktion mit Sperre auf dem Raum bzw. Gerät | zwei gleichzeitige Reservationen | Im Test |

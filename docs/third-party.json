@@ -14,10 +14,10 @@
     {
       "id": "app",
       "group": "app",
-      "name": "EduKSX-Flow",
+      "name": "EduKSX-Intranet",
       "use": "Dieses Projekt",
       "license": "AGPL-3.0-or-later",
-      "url": "https://github.com/MarkusKeller8200/EduKSX-Flow"
+      "url": "https://github.com/MarkusKeller8200/EduKSX-Intranet"
     },
     {
       "id": "packagist:eduksx/core",

@@ -1,4 +1,4 @@
-# Register der Datenschutz-Auflagen – EduKSX-Flow
+# Register der Datenschutz-Auflagen – EduKSX-Intranet
 
 Hier stehen die Auflagen aus den Datenschutzprüfungen (anwendbares Recht: IDG (Kanton Zürich)). Das Register gilt ab
 Personendaten. Berührt eine Arbeit Personendaten, Anmeldung, Rechte, Protokolle, Exporte, Schnittstellen oder externe Dienste, prüft sie der

@@ -60,8 +60,9 @@ export default function Help() {
                 <p>
                     Antwort wählen und «Abstimmen» drücken. Ihre Stimme lässt
                     sich danach nicht ändern. Bei anonymen Umfragen speichert
-                    das Intranet nur, dass Sie teilgenommen haben. Deren Ergebnis erscheint nach Schluss, sofern mindestens drei Personen
-                    teilgenommen haben.
+                    das Intranet nur, dass Sie teilgenommen haben. Deren
+                    Ergebnis erscheint nach Schluss, sofern mindestens drei
+                    Personen teilgenommen haben.
                 </p>
             </InfoSection>
             <InfoSection id="pinnwand" title="Etwas an die Pinnwand hängen">

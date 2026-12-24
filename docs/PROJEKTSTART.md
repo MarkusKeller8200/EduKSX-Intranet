@@ -1,6 +1,6 @@
 # Projektstart – EduKSX-Intranet
 
-Stand: 2026-12-24 · Status: **OFFEN** – Grundgerüst erst nach Bestätigung durch Projektverantwortliche:r
+Stand: 2026-12-24 · Status: **UMGESETZT** – freigegeben mit dem Auftrag vom 2026-12-24, Einzelheiten in [KONZEPT-INTRANET.md](KONZEPT-INTRANET.md)
 
 Steckbrief aus der Start-Checkliste (`start.py --ziel …` im GitHub-Blueprint). Er ist die Grundlage für das Grundgerüst
 und für die Konfiguration in `.github/blueprint.toml`. Änderungen hier festhalten und `start.py` erneut ausführen.
@@ -74,15 +74,15 @@ abgestimmt (Status je Punkt: BESCHLOSSEN, EMPFOHLEN, OFFEN, ZU PRÜFEN):
 
 | Punkt        | Vorschlag                                                                                                                                  | Status |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| Technik      | PHP, JavaScript / TypeScript · Laravel 13 + Inertia 3 + React 19 (TypeScript, @eduksx/ui, Tailwind 4), eduksx/core, PostgreSQL bzw. SQLite | OFFEN  |
-| Ordner       | Quellcode, `tests/`, `docs/`                                                                                                               | OFFEN  |
-| Prüfungen    | `composer ci:check` (Workflow «pruefungen»)                                                                                                | OFFEN  |
-| Version      | `VERSION` mit 0.1.0                                                                                                                        | OFFEN  |
-| Auslieferung | Server                                                                                                                                     | OFFEN  |
+| Technik      | PHP, JavaScript / TypeScript · Laravel 13 + Inertia 3 + React 19 (TypeScript, @eduksx/ui, Tailwind 4), eduksx/core, PostgreSQL bzw. SQLite | Im Test |
+| Ordner       | Quellcode, `tests/`, `docs/`                                                                                                               | Im Test |
+| Prüfungen    | `composer ci:check` (Workflow «pruefungen»)                                                                                                | Im Test |
+| Version      | `VERSION` mit 0.1.0                                                                                                                        | Im Test |
+| Auslieferung | Server                                                                                                                                     | Im Test |
 
 ## Erster Meilenstein: 0.1.0 – Grundgerüst
 
-- (noch keine)
+- Angelegt als #4; die weiteren Bereiche als #5 bis #18 in den Meilensteinen 0.2.0 bis 0.5.0.
 
 Diese Punkte werden nach Bestätigung als Issues mit Testliste angelegt (vom Blueprint aus:
 `python3 .github/blueprint/apply.py --ziel ../projekt --funktionen-anlegen`; bereits vorhandene Titel werden übersprungen).
