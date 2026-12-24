@@ -144,6 +144,11 @@ export default function Help() {
                     heiklen Änderungen fragt das Intranet nach einem frischen
                     Code aus der Authenticator-App.
                 </p>
+                <p>
+                    Alte Mitteilungen warten unter «Archiv»: Paket
+                    herunterladen, dem zuständigen Archiv anbieten und den
+                    Entscheid festhalten. Erst danach löscht das Intranet sie.
+                </p>
             </InfoSection>
         </InfoLayout>
     );

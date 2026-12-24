@@ -1,33 +1,28 @@
 import { Alert, Button, Field, Input } from '@eduksx/ui';
 import { useState } from 'react';
-import { Section } from '@/components/data-list';
+import PersonData from '@/components/person-data';
+import type { PersonResult } from '@/components/person-data';
 import AppLayout from '@/layouts/app-layout';
-import { plural } from '@/lib/format';
 import { postJson } from '@/lib/post-json';
 
-type Result = {
-    name: string;
-    created_at: string;
-    sections: {
-        label: string;
-        items: ({ title: string } & Record<string, unknown>)[];
-    }[];
-};
 type Failure = { message?: string; errors?: Record<string, string[]> };
 
 export default function Disclosure() {
     const [name, setName] = useState('');
     const [reference, setReference] = useState('');
     const [busy, setBusy] = useState(false);
-    const [result, setResult] = useState<Result | null>(null);
+    const [result, setResult] = useState<PersonResult | null>(null);
     const [failure, setFailure] = useState<Failure | null>(null);
 
     const search = async () => {
         setBusy(true);
-        const answer = await postJson<Result & Failure>('/admin/auskunft', {
-            name,
-            reference,
-        });
+        const answer = await postJson<PersonResult & Failure>(
+            '/admin/auskunft',
+            {
+                name,
+                reference,
+            },
+        );
         setBusy(false);
         setResult(answer.ok ? answer.data : null);
         setFailure(
@@ -35,20 +30,6 @@ export default function Disclosure() {
                 ? null
                 : (answer.data ?? { message: 'Das hat nicht geklappt.' }),
         );
-    };
-    const save = () => {
-        if (!result) return;
-        const url = URL.createObjectURL(
-            new Blob([JSON.stringify(result, null, 2)], {
-                type: 'application/json',
-            }),
-        );
-        const link = document.createElement('a');
-        link.href = url;
-        // ohne Namen: Dateinamen landen in Verläufen
-        link.download = `auskunft-${reference.replace(/[^\w-]+/g, '-')}.json`;
-        link.click();
-        URL.revokeObjectURL(url);
     };
 
     return (
@@ -98,38 +79,15 @@ export default function Disclosure() {
                 </div>
             </form>
             {result ? (
-                <Section
-                    title={plural(
-                        result.sections.reduce(
-                            (sum, s) => sum + s.items.length,
-                            0,
-                        ),
-                        'Treffer',
-                        'Treffer',
-                    )}
-                    actions={
-                        <Button variant="outline" onClick={save}>
-                            Als Datei speichern
-                        </Button>
-                    }
+                <PersonData
+                    result={result}
+                    fileName={`auskunft-${reference.replace(/[^\w-]+/g, '-')}.json`}
                 >
                     <Alert variant="warning">
                         Vor der Herausgabe prüfen: Personen gleichen Namens
                         aussortieren und Angaben über Dritte schwärzen.
                     </Alert>
-                    {result.sections
-                        .filter((s) => s.items.length > 0)
-                        .map((s) => (
-                            <div key={s.label}>
-                                <h3 className="font-medium">{s.label}</h3>
-                                <ul className="list-disc pl-5 text-sm">
-                                    {s.items.map((item, index) => (
-                                        <li key={index}>{item.title}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                </Section>
+                </PersonData>
             ) : null}
         </AppLayout>
     );

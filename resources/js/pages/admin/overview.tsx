@@ -5,11 +5,14 @@ import AppLayout from '@/layouts/app-layout';
 export default function AdminOverview({
     counts,
     failing,
+    archive,
     operator,
 }: {
     counts: Record<string, number>;
     /** Namen der Module, die nicht antworten */
     failing: string[];
+    /** Archivangebote ohne Entscheid */
+    archive: number;
     operator: boolean;
 }) {
     return (
@@ -25,6 +28,12 @@ export default function AdminOverview({
                 <Alert variant="warning" title="Module antworten nicht">
                     {failing.join(', ')}.{' '}
                     <TextLink href="/admin/module">Prüfen</TextLink>
+                </Alert>
+            ) : null}
+            {archive > 0 ? (
+                <Alert variant="info" title="Archivangebote warten">
+                    Alte Mitteilungen bleiben, bis über sie entschieden ist.{' '}
+                    <TextLink href="/admin/archiv">Entscheiden</TextLink>
                 </Alert>
             ) : null}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

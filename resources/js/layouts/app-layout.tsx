@@ -116,6 +116,12 @@ export default function AppLayout({
                                             router.visit('/passwort'),
                                     },
                                     {
+                                        id: 'own-data',
+                                        label: 'Meine Daten',
+                                        onSelect: () =>
+                                            router.visit('/meine-daten'),
+                                    },
+                                    {
                                         id: 'help',
                                         label: 'Hilfe',
                                         onSelect: () => router.visit('/hilfe'),

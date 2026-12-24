@@ -23,6 +23,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Weisungen (#34):** Die Redaktion verlangt bei einer Mitteilung eine Bestätigung und sieht, wer noch fehlt. Gespeichert wird
   nur der Klick auf «Gelesen», nie das Öffnen.
 - **Verzeichnis als Excel-Datei (#35),** zusätzlich zu CSV und Druck. Das Image enthält dafür die PHP-Erweiterung zip.
+- **Archivangebot (#39):** Mitteilungen verschwinden nach Ablauf der Frist nicht mehr von selbst. Das Intranet legt höchstens
+  einmal im Monat ein Paket mit PDF/A, CSV und Prüfsummen an; gelöscht wird erst nach dem Entscheid unter Administration › Archiv.
+- **Meine Daten (#40):** Jede Person sieht und speichert die Angaben zum eigenen Konto, im Menü beim eigenen Namen.
+- **Löschregister (#41):** Gelöschte Konten und Einträge bleiben gelöscht, auch wenn der Betrieb eine ältere Sicherung zurückspielt.
 - **Doku:** Konzept, Datenmodell, Betrieb, Entwürfe zum Datenschutz, gesammelte Fragen.
 
 ### Geändert

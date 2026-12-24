@@ -19,6 +19,8 @@ x-app: &app
           required: false
     volumes:
         - intranet-storage:/var/www/html/storage
+        # getrennt von der Datenbank: Beim Zurückspielen einer Sicherung bleibt das Löschregister auf dem neuesten Stand
+        - intranet-loeschregister:/var/lib/intranet/loeschregister
 
 services:
     app:
@@ -51,4 +53,5 @@ services:
             disable: true
 
 volumes:
+    intranet-loeschregister:
     intranet-storage:

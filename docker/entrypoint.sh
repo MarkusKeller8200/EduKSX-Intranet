@@ -43,6 +43,23 @@ if [ "$ROLE" != "web" ]; then
     exec "$@"
 fi
 
+# Löschregister: Schlüssel wie oben, die Datei selbst liegt in einem eigenen Volume (docs/BETRIEB.md)
+erasure=storage/app/.erasure_key
+if [ -z "${EDUKSX_ERASURE_KEY:-}" ]; then
+    if [ "$ROLE" = "web" ] && [ ! -s "$erasure" ]; then
+        (umask 077 && php -r 'echo base64_encode(sodium_crypto_secretbox_keygen());' > "$erasure")
+        chown www-data:www-data "$erasure"
+    fi
+    i=0
+    until [ -s "$erasure" ] && [ -r "$erasure" ]; do
+        i=$((i + 1))
+        [ "$i" -lt 60 ] || { echo "[intranet] Schlüssel des Löschregisters fehlt ($erasure)." >&2; exit 1; }
+        sleep 2
+    done
+    EDUKSX_ERASURE_KEY="$(cat "$erasure")"
+    export EDUKSX_ERASURE_KEY
+fi
+
 # Laufender Stand für den Hinweis «Neue Version verfügbar» (gleiche Werte wie App\Support\AppVersion)
 php artisan intranet:version-schreiben --no-ansi
 
@@ -68,6 +85,10 @@ php artisan optimize --no-ansi > /dev/null
 php artisan migrate --force --no-ansi
 php artisan intranet:grundbestand --no-ansi
 
-chown -R www-data:www-data storage bootstrap/cache
+# Bereits Gelöschtes bleibt gelöscht, auch wenn eben eine Sicherung zurückgespielt wurde; ohne lesbares Register kein Start
+php artisan eduksx:loeschregister --einrichten --no-ansi
+php artisan eduksx:loeschregister --anwenden --no-ansi
+
+chown -R www-data:www-data storage bootstrap/cache "$EDUKSX_ERASURE_PATH"
 
 exec "$@"

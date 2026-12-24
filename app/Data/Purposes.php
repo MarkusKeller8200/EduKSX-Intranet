@@ -15,9 +15,9 @@ final class Purposes
                 'basis' => '§ 8 IDG, Organisation der Schule (VSG, LPG, GG) – ZU PRÜFEN',
                 'scope' => 'organization',
                 'subjects' => 'Mitarbeitende; Personen, die ein Text nennt',
-                'recipients' => 'Mitarbeitende der Organisation, je nach Zielgruppe',
-                'retention' => 'Nach Einstellung: Mitteilungen samt Bestätigungen und Termine 1 Jahr, Pinnwand 30 Tage nach Ablauf, Umfragen 1 Jahr nach Schluss (intranet:aufraeumen, täglich)',
-                'tables' => ['announcements', 'announcement_confirmations', 'calendar_events', 'pins', 'pin_comments', 'polls', 'poll_options', 'poll_participations'],
+                'recipients' => 'Mitarbeitende der Organisation, je nach Zielgruppe; zuständiges Archiv',
+                'retention' => 'Nach Einstellung: Mitteilungen 1 Jahr, danach bis zum Entscheid über das Archivangebot (ohne Bestätigungen), Termine 1 Jahr, Pinnwand 30 Tage nach Ablauf, Umfragen 1 Jahr nach Schluss (intranet:aufraeumen, täglich)',
+                'tables' => ['announcements', 'announcement_confirmations', 'archive_offers', 'calendar_events', 'pins', 'pin_comments', 'polls', 'poll_options', 'poll_participations'],
                 'operations' => ['announcements.publish', 'announcements.confirm', 'polls.vote'],
             ],
             'knowledge' => [

@@ -45,7 +45,7 @@ Die Datei entsteht beim ersten Start und kommt nie ins Repository. `NAME_FILE=/p
 | `APP_KEY` | im Volume erzeugt | Schlüssel der Anwendung; geht er verloren, sind die zweiten Faktoren verloren |
 | `SESSION_SECURE_COOKIE` | false lokal, sonst true | Cookies nur über HTTPS |
 | `EDUKSX_ORGANIZATION_ID` | Entwicklungswert | UUID der Schule, Pflicht im Echtbetrieb |
-| `EDUKSX_ERASURE_KEY` | leer | Schlüssel des Löschregisters, Pflicht im Echtbetrieb |
+| `EDUKSX_ERASURE_KEY` | im Volume erzeugt | Schlüssel des Löschregisters; im Echtbetrieb getrennt setzen und aufbewahren |
 | `INTRANET_MODULES_PRIVATE_NETWORK` | ausserhalb der Produktion an | EduKSX-Module auch über `http` und interne Adressen verbinden |
 
 Betreiber, Bereiche, Aufbewahrung und Verweise der Fusszeile stehen in der Anwendung unter Administration › Einstellungen.
@@ -85,13 +85,26 @@ den Kopfzeilen des Proxys; der Port des Containers darf darum nie direkt aus dem
 | Hochgeladene Dokumente | nichts von selbst; sie liegen in `storage/app/private` | Ordner zurückkopieren, passend zum Stand der Datenbank |
 | Schlüssel `storage/app/.app_key` | nichts von selbst | getrennt und geschützt aufbewahren |
 
+### Löschregister
+
+Damit eine zurückgespielte Sicherung keine gelöschten Personen wiederbringt, hält das Intranet jede endgültige Löschung verschlüsselt
+in einem eigenen Volume fest (`eduksx-intranet_intranet-loeschregister`). Beim Start wendet es das Register an, bevor es antwortet;
+lässt sich das Register nicht lesen, startet der Container nicht.
+
+- Eine Sicherung nur in das Volume der Datenbank zurückspielen, nie in das des Löschregisters.
+- `storage/app/.erasure_key` gehört zum Register: Geht der Schlüssel verloren, ist es nicht mehr lesbar.
+- Sicherungen aus der Zeit vor dem Stichtag kennt das Register nicht; ihn nennt
+  `docker exec eduksx-intranet php artisan eduksx:loeschregister --pruefen`.
+- Dateien von Dokumenten löscht das Register nicht: Wer das ganze Volume `intranet-storage` zurückspielt, entfernt seither gelöschte
+  Dateien von Hand.
+
 Die Kopien liegen im selben Volume wie die Datenbank und sind nicht verschlüsselt. Sie schützen vor einem misslungenen Update,
 nicht vor dem Verlust des Rechners. Das ganze Volume heisst `eduksx-intranet_intranet-storage`; `docker compose down -v` löscht es
-mit allen Daten.
+mit allen Daten, auch dem Löschregister.
 
 ## Laufende Arbeiten
 
-Der Container `eduksx-intranet-scheduler` führt aus: `intranet:aufraeumen` täglich um 03:20 (Löschfristen) und
+Der Container `eduksx-intranet-scheduler` führt aus: `intranet:aufraeumen` täglich um 03:20 (Löschfristen, Archivangebote) und
 `intranet:module-pruefen` stündlich (Steckbriefe der verbundenen Module), dazu die Aufgaben von `eduksx/core`.
 
 Überwachen: `/up` (läuft die Anwendung), `/health` (Datenbank und Prüfungen), Administration › System und Sicherungen.

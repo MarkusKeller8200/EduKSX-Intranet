@@ -115,6 +115,9 @@ die Redaktion. Geprüft wird auf dem Server, auch beim Herunterladen, in der Suc
 | E16 | Löschfristen                | Mitteilungen, Termine, Umfragen, Reservationen 365 Tage, Pinnwand 30 Tage nach Ablauf; einstellbar (#33)                        | BESCHLOSSEN |
 | E17 | Suche über Module           | später, zusammen mit EduKSX-Ident (#36)                                                                                         | BESCHLOSSEN |
 | E18 | Export des Verzeichnisses   | CSV und Druck, zusätzlich Excel (#35)                                                                                           | BESCHLOSSEN |
+| E19 | Archiv | anbieten, dann löschen: Mitteilungen gehen nach Ablauf der Frist als Paket (PDF/A, CSV) an die Administration, höchstens ein Angebot je Monat; gelöscht wird erst nach dem Entscheid (#39). Welche Unterlagen archivwürdig sind, klärt #2 | BESCHLOSSEN (Architektur DB B3) |
+| E20 | Auskunft an sich selbst | «Meine Daten» für jedes Konto, nur Angaben mit sicherem Bezug zum Konto (#40) | BESCHLOSSEN (Architektur DB B8) |
+| E21 | Löschregister | in eigenem Volume, bei jedem Start angewendet; ohne lesbares Register kein Start (#41) | BESCHLOSSEN (Architektur DB B3) |
 
 ## 5. Umsetzung
 
@@ -130,10 +133,12 @@ die Redaktion. Geprüft wird auf dem Server, auch beim Herunterladen, in der Suc
 Umgesetzt in den Meilensteinen 0.1.0 bis 0.5.0 (Tabelle in Kapitel 3). Kalender-Abo: #24 (Im Test).
 Nicht im Intranet, siehe Kapitel 2: #19 bis #22. Weitere Sprachen: #23 (Idee).
 Nach Entscheid: Schreibrechte #32, Fristen und Dateigrösse #33, Weisungen #34,
-Excel #35 (Im Test); Suche über Module #36 (`triage`). Vor dem Echtbetrieb: #2 (Datenschutz) und #26 (EduKSX-Ident).
+Excel #35 (Im Test); aus dem Abgleich mit der Architektur: Archivangebot #39, «Meine Daten» #40,
+Löschregister #41 (Im Test), Papierkorb #42 und eingeschränkte Bearbeitung #43 (`triage`); Suche über Module #36 (`triage`). Vor dem Echtbetrieb: #2 (Datenschutz) und #26 (EduKSX-Ident).
 
 ## 7. Verlauf
 
 - 2026-12-24: Konzept angelegt und umgesetzt.
 - 2026-12-24: Fragen F1 bis F12 entschieden, Kalender-Abo ergänzt.
 - 2026-12-24: Fragen F13 bis F21 entschieden, Schreibrechte, Löschfristen und Dateigrösse angepasst.
+- 2026-12-24: Abgleich mit der Architektur, E19 bis E21 ergänzt.

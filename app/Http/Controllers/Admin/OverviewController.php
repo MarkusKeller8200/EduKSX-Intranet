@@ -10,6 +10,7 @@ use App\Models\HandbookPage;
 use App\Models\Module;
 use App\Models\User;
 use App\Support\Organization;
+use EduKSX\Core\Archive\ArchiveOffer;
 use EduKSX\Core\Backup\BackupEntry;
 use EduKSX\Core\Backup\BackupStore;
 use EduKSX\Core\Security\SecurityLogReader;
@@ -37,6 +38,7 @@ class OverviewController extends Controller
                 'verbundene Module' => Module::query()->where('is_active', true)->count(),
             ],
             'failing' => Module::query()->where('is_active', true)->whereNotNull('last_error')->pluck('name'),
+            'archive' => ArchiveOffer::query()->where('organization_id', Organization::id())->where('status', 'offered')->count(),
             'operator' => app(Settings::class)->string('operator.name') !== '',
         ]);
     }

@@ -80,6 +80,26 @@
       }
     },
     {
+      "id": "packagist:dompdf/dompdf",
+      "group": "laufzeit",
+      "name": "dompdf/dompdf",
+      "use": "Mitteilungen als PDF/A für das Archiv, mit Schrift DejaVu Sans",
+      "license": "LGPL-2.1",
+      "url": "https://github.com/dompdf/dompdf",
+      "check": {
+        "type": "packagist",
+        "package": "dompdf/dompdf"
+      },
+      "checked": {
+        "version": "3.1.6",
+        "license": "LGPL-2.1",
+        "date": "2026-12-24"
+      },
+      "vermarkten": {
+        "stufe": "bedingungen"
+      }
+    },
+    {
       "id": "packagist:laravel/tinker",
       "group": "laufzeit",
       "name": "laravel/tinker",

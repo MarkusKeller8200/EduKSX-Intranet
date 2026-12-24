@@ -257,6 +257,21 @@
         "ability": "persons.read_sensitive"
     },
     {
+        "id": "admin-archive",
+        "path": "/admin/archiv",
+        "label": "Archiv",
+        "group": "Administration",
+        "icon": "Archive",
+        "ability": "archive.decide"
+    },
+    {
+        "id": "admin-archive-file",
+        "path": "/admin/archiv/{offer}/datei",
+        "label": "Archivangebot herunterladen",
+        "group": "Administration",
+        "via": "Archiv › Herunterladen"
+    },
+    {
         "id": "admin-log",
         "path": "/admin/sicherheitsprotokoll",
         "label": "Sicherheitsprotokoll",
@@ -365,6 +380,13 @@
         "id": "password",
         "path": "/passwort",
         "label": "Passwort ändern",
+        "group": "Anmeldung",
+        "via": "im Menü beim eigenen Namen"
+    },
+    {
+        "id": "own-data",
+        "path": "/meine-daten",
+        "label": "Meine Daten",
         "group": "Anmeldung",
         "via": "im Menü beim eigenen Namen"
     },

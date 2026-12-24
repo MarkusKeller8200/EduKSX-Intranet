@@ -21,6 +21,7 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 | [eduksx/core](https://github.com/MarkusKeller8200/EduKSX-Core)            | Bibliothek der Plattform: Rechte, Protokolle, API-Regeln, Einstellungen | MIT                     | ✅ frei            |
 | [inertiajs/inertia-laravel](https://github.com/inertiajs/inertia-laravel) | Verbindung von Server und Oberfläche                                    | MIT                     | ✅ frei            |
 | [laravel/framework](https://laravel.com)                                  | Framework des Servers                                                   | MIT                     | ✅ frei            |
+| [dompdf/dompdf](https://github.com/dompdf/dompdf)                         | Mitteilungen als PDF/A für das Archiv, mit Schrift DejaVu Sans          | LGPL-2.1                | 🔶 mit Bedingungen |
 | [laravel/tinker](https://github.com/laravel/tinker)                       | Konsole für den Betrieb                                                 | MIT                     | ✅ frei            |
 | [@eduksx/ui](https://www.npmjs.com/package/@eduksx/ui)                    | Bausteine und Farben der Oberfläche                                     | MIT                     | ✅ frei            |
 | [@inertiajs/react](https://www.npmjs.com/package/@inertiajs/react)        | Verbindung von Server und Oberfläche                                    | MIT                     | ✅ frei            |

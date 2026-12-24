@@ -8,6 +8,7 @@
 | `administration.access` | Administration öffnen | `intranet:administration.admin` | privileged |  |  | ✓ | ✓ |
 | `announcements.write` | Mitteilungen veröffentlichen (andere Module) | `intranet:announcements.write` | normal |  | ✓ | ✓ | ✓ |
 | `apps.write` | Fachanwendungen und EduKSX-Module verbinden | `intranet:apps.admin` | privileged |  |  | ✓ | ✓ |
+| `archive.decide` | Archivangebote herunterladen und entscheiden | `intranet:archive.admin` | privileged |  |  | ✓ | ✓ |
 | `catalogs.write` | Gruppen, Kategorien und Standorte pflegen | `intranet:catalogs.admin` | privileged |  |  | ✓ | ✓ |
 | `content.create` | Mitteilungen, Termine und Handbuchseiten schreiben, eigene ändern | `intranet:content.write` | normal | ✓ | ✓ | ✓ | ✓ |
 | `content.read` | Inhalte der eigenen Zielgruppen lesen | `intranet:content.read` | normal | ✓ | ✓ | ✓ | ✓ |

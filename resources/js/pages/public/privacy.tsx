@@ -57,7 +57,13 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         <strong>Weisungen:</strong> wann Sie auf «Gelesen»
                         gedrückt haben. Das Öffnen einer Mitteilung speichert
                         das Intranet nie. Die Bestätigung sehen Redaktion und
-                        Administration; sie verschwindet mit der Mitteilung.
+                        Administration; sie verschwindet, sobald die Mitteilung
+                        ihre Frist erreicht. Ins Archiv kommt nur die Zahl.
+                    </li>
+                    <li>
+                        <strong>Löschregister:</strong> nach einer Löschung nur
+                        Art, Kennung, Zeitpunkt und Grund, damit eine
+                        zurückgespielte Sicherung nichts wiederbringt.
                     </li>
                     <li>
                         <strong>Protokolle:</strong> Anmeldungen, Exporte und
@@ -93,7 +99,11 @@ export default function Privacy({ operator, retention }: PublicProps) {
                 </p>
             </InfoSection>
             <InfoSection title="Aufbewahrung">
-                <p>Danach löscht das Intranet automatisch:</p>
+                <p>
+                    Danach löscht das Intranet automatisch, Mitteilungen erst,
+                    wenn die Schule sie dem Archiv angeboten und entschieden
+                    hat:
+                </p>
                 <ul className="list-disc space-y-2 pl-6">
                     <li>
                         Mitteilungen: {retention.announcements} Tage nach dem
@@ -118,6 +128,10 @@ export default function Privacy({ operator, retention }: PublicProps) {
                 </p>
             </InfoSection>
             <InfoSection title="Ihre Rechte">
+                <p>
+                    Unter «Meine Daten», im Menü bei Ihrem Namen, sehen und
+                    speichern Sie die Angaben zu Ihrem Konto selbst.
+                </p>
                 <p>
                     Sie können Auskunft über Ihre Angaben, deren Berichtigung
                     und, wo zulässig, deren Löschung verlangen

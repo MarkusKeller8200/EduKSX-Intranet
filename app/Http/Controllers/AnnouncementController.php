@@ -7,6 +7,7 @@ use App\Content\ContentView;
 use App\Content\Lists;
 use App\Models\Announcement;
 use App\Models\User;
+use App\Privacy\AnnouncementArchive;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,8 @@ use Inertia\Response;
 /** Mitteilungen: Alle schreiben, eigene ändern sie selbst, anheften und fremde ändern nur die Redaktion. */
 class AnnouncementController extends Controller
 {
+    public function __construct(private readonly AnnouncementArchive $archive) {}
+
     public function index(#[CurrentUser] User $user): Response
     {
         $query = Announcement::query()->with('category')->visibleTo($user)->publishedFor($user);
@@ -35,7 +38,7 @@ class AnnouncementController extends Controller
         $query = Announcement::query()->with(['category', 'author'])->visibleTo($user)->publishedFor($user);
         $model = $query->findOrFail($announcement);
 
-        return Inertia::render('announcements/show', ['announcement' => [...ContentView::announcement($model, true), 'editable' => $model->isEditableBy($user), 'confirmation' => Confirmations::for($model, $user)], ...$this->lists($user)]);
+        return Inertia::render('announcements/show', ['announcement' => [...ContentView::announcement($model, true), 'editable' => $model->isEditableBy($user) && ! $this->archive->isOffered($model), 'confirmation' => Confirmations::for($model, $user)], ...$this->lists($user)]);
     }
 
     public function store(Request $request, #[CurrentUser] User $user): RedirectResponse
@@ -49,6 +52,7 @@ class AnnouncementController extends Controller
     {
         $model = Announcement::query()->findOrFail($announcement);
         $model->assertEditableBy($user);
+        $this->archive->assertNotOffered($model);
         $data = $this->validated($request, $user, $model);
         $model->assertLockVersion($request->input('lock_version'));
         $model->update($data);
@@ -70,6 +74,7 @@ class AnnouncementController extends Controller
     {
         $model = Announcement::query()->findOrFail($announcement);
         $model->assertEditableBy($user);
+        $this->archive->assertNotOffered($model);
         $model->delete();
 
         return redirect('/mitteilungen')->with('status', 'Die Mitteilung ist gelöscht.');

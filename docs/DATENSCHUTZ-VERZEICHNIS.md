@@ -54,10 +54,10 @@ Keine externen Dienste, keine KI-Dienste, keine Schriften oder Scripts von fremd
 
 | Recht | Umsetzung im Modul | Status |
 | --- | --- | --- |
-| Auskunft | Administration › Auskunft an Personen, Datei zum Herausgeben | Im Test |
+| Auskunft | «Meine Daten» für das eigene Konto; weitergehend Administration › Auskunft an Personen, Datei zum Herausgeben | Im Test |
 | Berichtigung | Verzeichnis und Konten durch Redaktion bzw. Administration, eigene Beiträge selbst | Im Test |
 | Löschung | nach Frist automatisch, vorzeitig durch Redaktion oder die Person selbst | Im Test |
-| Einschränkung | Konto sperren; ein eigenes Merkmal fehlt | Offen |
+| Einschränkung | Konto sperren; ein eigenes Merkmal fehlt (#43) | Offen |
 
 ## 6. Verlauf
 

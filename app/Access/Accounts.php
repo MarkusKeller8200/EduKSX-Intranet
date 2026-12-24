@@ -8,6 +8,7 @@ use App\Models\PinComment;
 use App\Models\PollParticipation;
 use App\Models\Reservation;
 use App\Models\User;
+use App\Privacy\Erasure;
 use App\Support\Organization;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Data\Actor;
@@ -104,6 +105,7 @@ final class Accounts
             throw ValidationException::withMessages(['action' => 'Bitte das Konto zuerst sperren.']);
         }
         DB::transaction(function () use ($user): void {
+            Erasure::recordAccount($user);
             PinComment::query()->where('created_by_id', $user->id)->delete();
             Pin::query()->where('created_by_id', $user->id)->delete();
             Reservation::query()->where('user_id', $user->id)->delete();

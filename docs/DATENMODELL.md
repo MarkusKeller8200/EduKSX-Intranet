@@ -16,8 +16,8 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 | Tabelle | Zweck | Datenklasse | Löschfrist (Vorgabe) |
 | --- | --- | --- | --- |
 | `audience_groups`, `categories`, `locations` | Gruppen, Kategorien mit Farbe, Standorte | intern | bleibt |
-| `announcements` | Mitteilungen mit Zielgruppe, Anheften, Start und Ende | intern (Verfasser:in: Personendaten) | 365 Tage nach Veröffentlichung |
-| `announcement_confirmations` | Bestätigung «Gelesen» je Konto und Weisung, ohne Änderungsverlauf | vertraulich (Personendaten) | mit der Mitteilung oder dem Konto |
+| `announcements` | Mitteilungen mit Zielgruppe, Anheften, Start und Ende | intern (Verfasser:in: Personendaten) | 365 Tage nach Veröffentlichung, dann Archivangebot und Entscheid |
+| `announcement_confirmations` | Bestätigung «Gelesen» je Konto und Weisung, ohne Änderungsverlauf | vertraulich (Personendaten) | mit dem Archivangebot, der Mitteilung oder dem Konto |
 | `calendar_events` | Termine, eigene und solche aus EduKSX-Planner (`external_id`) | intern | 365 Tage nach dem Termin |
 | `pins`, `pin_comments` | Pinnwand und Kommentare | intern (Personendaten) | 30 Tage nach Ablauf |
 | `polls`, `poll_options`, `poll_participations` | Umfragen, Summe je Antwort, Teilnahme je Konto | vertraulich (Personendaten) | 365 Tage nach Schluss |
@@ -29,10 +29,12 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 | `apps` | Fachanwendungen (nur Adressen, keine Zugangsdaten) | intern | bleibt |
 | `modules` | verbundene EduKSX-Module mit Menü aus dem Steckbrief | intern | bleibt |
 | `users` | lokale Konten mit Rolle und Gruppen, Zeitpunkt «Glocke gesehen», Hash der Adresse des Kalender-Abos | vertraulich (Personendaten) | von Hand durch die Administration |
+| `archive_offers` | Archivangebote; das Paket liegt bis zum Entscheid in `storage/app/private/archivangebote` | vertraulich (Paket: Personendaten) | Paket mit dem Entscheid, Eintrag bleibt als Nachweis |
 | `service_accounts` und Tokens | Zugänge anderer Module, Token nur als Hash | intern | von Hand |
 | `security_events`, `data_changes`, `settings` und weitere aus `eduksx/core` | Sicherheitsprotokoll, Änderungen, Einstellungen | vertraulich | nach Vorgabe des Core |
 
-Die Fristen stehen unter Administration › Einstellungen. `intranet:aufraeumen` löscht täglich.
+Die Fristen stehen unter Administration › Einstellungen. `intranet:aufraeumen` löscht täglich und bietet Mitteilungen an.
+Endgültig Gelöschtes steht mit Art, Kennung, Zeitpunkt und Grund im Löschregister (`App\Privacy\Erasure`), ausserhalb der Datenbank.
 
 ## Besonderheiten
 
