@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $end_time
  * @property string|null $external_id
  */
-class CalendarEvent extends IntranetModel
+class CalendarEvent extends TrashableModel
 {
     use HasAudience;
 

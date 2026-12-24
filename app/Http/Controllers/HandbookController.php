@@ -62,7 +62,7 @@ class HandbookController extends Controller
         }
         $model->delete();
 
-        return redirect('/handbuch')->with('status', 'Die Seite ist gelöscht.');
+        return redirect('/handbuch')->with('status', 'Die Seite liegt im Papierkorb.');
     }
 
     private function render(HandbookPage $page, ?HandbookVersion $version, User $user): Response

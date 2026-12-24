@@ -6,6 +6,7 @@ use App\Content\Lists;
 use App\Models\Pin;
 use App\Models\PinComment;
 use App\Models\User;
+use App\Privacy\Purge;
 use App\Support\Today;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Container\Attributes\CurrentUser;
@@ -25,7 +26,7 @@ class PinController extends Controller
     {
         return Inertia::render('pins', [
             'pins' => Pin::query()->with(['category', 'location', 'author', 'comments.author'])->where('expires_on', '>=', Today::date())->orderByDesc('created_at')->limit(200)->get()->map(fn (Pin $p): array => [
-                'id' => $p->id, 'title' => $p->title, 'body' => $p->body, 'category' => $p->category?->only(['name', 'color']), 'category_id' => $p->category_id, 'location' => $p->location?->name, 'location_id' => $p->location_id,
+                'id' => $p->id, 'title' => $p->title, 'body' => $p->body, 'category' => $p->category?->only(['name', 'color']), 'category_id' => $p->category?->id, 'location' => $p->location?->name, 'location_id' => $p->location?->id,
                 'author' => $p->author->name ?? 'ehemaliges Konto', 'own' => $p->created_by_id === $user->id, 'created_at' => $p->created_at?->toIso8601String(), 'expires_on' => $p->expires_on, 'lock_version' => $p->lock_version,
                 'comments' => $p->comments->map(fn (PinComment $c): array => ['id' => $c->id, 'body' => $c->body, 'author' => $c->author->name ?? 'ehemaliges Konto', 'own' => $c->created_by_id === $user->id, 'created_at' => $c->created_at?->toIso8601String()]),
             ]),
@@ -59,7 +60,7 @@ class PinController extends Controller
         $this->mayRemove($user, $model);
         $model->delete();
 
-        return back()->with('status', 'Der Beitrag ist entfernt.');
+        return back()->with('status', 'Der Beitrag liegt im Papierkorb.');
     }
 
     public function comment(Request $request, string $pin): RedirectResponse
@@ -75,7 +76,7 @@ class PinController extends Controller
     {
         $model = PinComment::query()->findOrFail($comment);
         $this->mayRemove($user, $model);
-        $model->delete();
+        Purge::entries('pin_comments', [$model->id], 'request');
 
         return back()->with('status', 'Der Kommentar ist entfernt.');
     }

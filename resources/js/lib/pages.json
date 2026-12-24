@@ -177,6 +177,14 @@
         "feature": "apps"
     },
     {
+        "id": "trash",
+        "path": "/papierkorb",
+        "label": "Papierkorb",
+        "group": "Papierkorb",
+        "icon": "Trash2",
+        "ability": "trash.restore"
+    },
+    {
         "id": "admin",
         "path": "/admin",
         "label": "Cockpit",

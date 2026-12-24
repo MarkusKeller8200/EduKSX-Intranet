@@ -137,7 +137,7 @@ export default function Pins({
                                             size="sm"
                                             itemKind="Beitrag"
                                             itemName={pin.title}
-                                            consequence="Auch die Kommentare verschwinden."
+                                            consequence="Mit den Kommentaren. Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                             onDelete={() =>
                                                 router.delete(
                                                     `/pinnwand/${pin.id}`,

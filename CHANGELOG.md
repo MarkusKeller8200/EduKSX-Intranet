@@ -27,7 +27,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   einmal im Monat ein Paket mit PDF/A, CSV und Prüfsummen an; gelöscht wird erst nach dem Entscheid unter Administration › Archiv.
 - **Meine Daten (#40):** Jede Person sieht und speichert die Angaben zum eigenen Konto, im Menü beim eigenen Namen.
 - **Löschregister (#41):** Gelöschte Konten und Einträge bleiben gelöscht, auch wenn der Betrieb eine ältere Sicherung zurückspielt.
+- **Papierkorb (#42):** Gelöschte Inhalte lassen sich 30 Tage lang zurückholen, danach sind sie samt Datei und Verlauf weg. Die
+  Administration stellt die Frist ein, löscht auf Wunsch sofort und bestimmt, ob die Redaktion den Papierkorb nutzt.
 - **Doku:** Konzept, Datenmodell, Betrieb, Entwürfe zum Datenschutz, gesammelte Fragen.
+
+### Behoben
+
+- **Archiv im Menü (#39):** Der Eintrag Administration › Archiv fehlte im Menü; die Seite war nur über die Adresse und das Cockpit
+  erreichbar.
 
 ### Geändert
 

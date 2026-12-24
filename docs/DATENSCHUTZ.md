@@ -35,6 +35,8 @@ Token der Administration Termine ohne Zielgruppe.
 Vorschlag: Fristen nach [DATENMODELL](DATENMODELL.md), tägliche Löschung samt Änderungsverlauf. Dokumente, Handbuch und
 Verzeichnis pflegt die Redaktion von Hand. Mitteilungen gehen vor dem Löschen als Paket an die Administration, die sie dem Archiv
 anbietet (#39). Zu klären: Fristen je Schule, zuständiges Archiv, welche weiteren Inhalte Unterlagen sind.
+Von Hand Gelöschtes liegt 30 Tage im Papierkorb (#42), sichtbar mit Titel für Redaktion und Administration; verlangt eine Person die
+Löschung, geht es sofort. Zu klären: ob eine von Hand gelöschte Mitteilung zuerst dem Archiv anzubieten ist; heute geschieht das nicht.
 
 ## 3. Zugriffskonzept
 

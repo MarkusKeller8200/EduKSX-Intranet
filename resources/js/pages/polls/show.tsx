@@ -38,7 +38,7 @@ export default function PollPage({ poll }: { poll: PollDetail }) {
                         <DeleteButton
                             itemKind="Umfrage"
                             itemName={poll.title}
-                            consequence="Auch alle Antworten werden gelöscht."
+                            consequence="Mit allen Antworten. Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                             onDelete={() =>
                                 router.delete(`/umfragen/${poll.id}`)
                             }

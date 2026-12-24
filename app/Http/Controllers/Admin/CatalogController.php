@@ -49,13 +49,13 @@ class CatalogController extends Controller
         return back()->with('status', 'Gespeichert.');
     }
 
-    /** Kategorien und Standorte: Inhalte bleiben, nur die Zuordnung entfällt. Gruppen lassen sich nur ausschalten. */
+    /** Kategorien und Standorte: Inhalte bleiben, die Zuordnung ruht, solange der Eintrag im Papierkorb liegt. Gruppen lassen sich nur ausschalten. */
     public function destroy(string $catalog, string $id): RedirectResponse
     {
         abort_if($catalog === 'gruppen', 404);
         self::CATALOGS[$catalog]::query()->findOrFail($id)->delete();
 
-        return back()->with('status', 'Gelöscht.');
+        return back()->with('status', 'Der Eintrag liegt im Papierkorb.');
     }
 
     /** @return array<string, mixed> */
@@ -63,6 +63,9 @@ class CatalogController extends Controller
     {
         $table = (new (self::CATALOGS[$catalog]))->getTable();
         $unique = Rule::unique($table, 'name')->where('organization_id', Organization::id())->ignore($current?->id);
+        if ($catalog !== 'gruppen') {
+            $unique->withoutTrashed();
+        }
         $data = $request->validate([
             'name' => ['required', 'string', 'max:80', $catalog === 'kategorien' ? $unique->where('area', $request->input('area')) : $unique], 'position' => ['nullable', 'integer', 'min:0', 'max:9999'],
             ...match ($catalog) {

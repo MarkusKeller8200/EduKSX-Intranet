@@ -12,7 +12,12 @@ export type Operator = Record<
 export type PublicProps = {
     operator: Operator;
     retention: Record<
-        'announcements' | 'events' | 'pins' | 'polls' | 'reservations',
+        | 'announcements'
+        | 'events'
+        | 'pins'
+        | 'polls'
+        | 'reservations'
+        | 'trash',
         number
     >;
     repository: string;

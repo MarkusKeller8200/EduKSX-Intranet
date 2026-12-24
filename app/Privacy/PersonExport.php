@@ -18,11 +18,13 @@ use App\Models\User;
 use App\Support\Organization;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
  * Angaben zu einer Person für Auskunft und Herausgabe: Konto, Verzeichnis, eigene Beiträge, Reservationen, Teilnahmen
- * und Texte, die den Namen nennen. Wer die Auskunft gibt, prüft Treffer gleichen Namens und Rechte Dritter.
+ * und Texte, die den Namen nennen, auch aus dem Papierkorb. Wer die Auskunft gibt, prüft Treffer gleichen Namens und Rechte Dritter.
  */
 final class PersonExport
 {
@@ -33,9 +35,9 @@ final class PersonExport
         $ids = array_values($users->pluck('id')->all());
 
         return $this->result($name, [
-            ...$this->account($users, $this->mentioning(Contact::query(), ['name', 'function_title', 'note'], $name), $ids),
-            'Texte, die den Namen nennen' => collect([...$this->mentioning(Announcement::query(), ['title', 'body'], $name), ...$this->mentioning(CalendarEvent::query(), ['title', 'description'], $name), ...$this->mentioning(HandbookPage::query(), ['title', 'body'], $name), ...$this->mentioning(Pin::query()->where(fn ($q) => $q->whereNull('created_by_id')->orWhereNotIn('created_by_id', $ids)), ['title', 'body'], $name)])
-                ->map(fn (Model $m): array => ['title' => $m->getAttribute('title'), 'body' => $m->getAttribute('body') ?? $m->getAttribute('description')]),
+            ...$this->account($users, $this->mentioning(Contact::withTrashed(), ['name', 'function_title', 'note'], $name), $ids),
+            'Texte, die den Namen nennen' => collect([...$this->mentioning(Announcement::withTrashed(), ['title', 'body'], $name), ...$this->mentioning(CalendarEvent::withTrashed(), ['title', 'description'], $name), ...$this->mentioning(HandbookPage::withTrashed(), ['title', 'body'], $name), ...$this->mentioning(Pin::withTrashed()->where(fn ($q) => $q->whereNull('created_by_id')->orWhereNotIn('created_by_id', $ids)), ['title', 'body'], $name)])
+                ->map(fn (Model $m): array => ['title' => $m->getAttribute('title'), 'body' => $m->getAttribute('body') ?? $m->getAttribute('description'), ...$this->trash($m)]),
         ]);
     }
 
@@ -47,7 +49,7 @@ final class PersonExport
      */
     public function own(User $user): array
     {
-        $contacts = Contact::query()->whereNotNull('email')->get()->filter(fn (Contact $c): bool => mb_strtolower((string) $c->email) === mb_strtolower($user->email));
+        $contacts = Contact::withTrashed()->whereNotNull('email')->get()->filter(fn (Contact $c): bool => mb_strtolower((string) $c->email) === mb_strtolower($user->email));
 
         return $this->result($user->name, $this->account(new Collection([$user]), $contacts, [$user->id]));
     }
@@ -64,11 +66,11 @@ final class PersonExport
 
         return [
             'Konten' => $users->map(fn (User $u): array => ['title' => $u->name, 'email' => $u->email, 'role' => $u->role, 'groups' => $u->groups, 'last_login_on' => $u->last_login_on, 'calendar_subscribed' => $u->calendar_token_hash !== null]),
-            'Verzeichnis' => $contacts->map(fn (Contact $c): array => ['title' => $c->name, ...$c->only(['function_title', 'email', 'phone', 'mobile', 'note', 'groups'])]),
+            'Verzeichnis' => $contacts->map(fn (Contact $c): array => ['title' => $c->name, ...$c->only(['function_title', 'email', 'phone', 'mobile', 'note', 'groups']), ...$this->trash($c)]),
             'Reservationen' => Reservation::query()->with('resource')->whereIn('user_id', $ids)->orderBy('starts_at')->get()->map(fn (Reservation $r): array => ['title' => $r->resource->name, 'starts_at' => $r->starts_at->toIso8601String(), 'ends_at' => $r->ends_at->toIso8601String(), 'purpose' => $r->purpose, 'status' => $r->status, 'decision_note' => $r->decision_note]),
             'Teilnahmen an Umfragen' => PollParticipation::query()->whereIn('user_id', $ids)->join('polls', 'polls.id', '=', 'poll_participations.poll_id')->get(['poll_participations.*', 'polls.title as poll_title'])->map(fn (PollParticipation $p): array => ['title' => $p->getAttribute('poll_title'), 'anonymous' => $p->option_ids === null, 'answers' => $p->option_ids === null ? null : array_map(fn (string $id): string => $labels[$id] ?? '', $p->option_ids), 'at' => $p->created_at?->toIso8601String()]),
             'Bestätigte Weisungen' => AnnouncementConfirmation::query()->whereIn('user_id', $ids)->join('announcements', 'announcements.id', '=', 'announcement_confirmations.announcement_id')->get(['announcement_confirmations.*', 'announcements.title as announcement_title'])->map(fn (AnnouncementConfirmation $c): array => ['title' => $c->getAttribute('announcement_title'), 'at' => $c->created_at?->toIso8601String()]),
-            'Eigene Beiträge und Kommentare' => Pin::query()->whereIn('created_by_id', $ids)->get()->map(fn (Pin $p): array => ['title' => $p->title, 'body' => $p->body, 'at' => $p->created_at?->toIso8601String()])->concat(PinComment::query()->whereIn('created_by_id', $ids)->get()->map(fn (PinComment $c): array => ['title' => 'Kommentar', 'body' => $c->body, 'at' => $c->created_at?->toIso8601String()])),
+            'Eigene Beiträge und Kommentare' => Pin::withTrashed()->whereIn('created_by_id', $ids)->get()->map(fn (Pin $p): array => ['title' => $p->title, 'body' => $p->body, 'at' => $p->created_at?->toIso8601String(), ...$this->trash($p)])->concat(PinComment::query()->whereIn('created_by_id', $ids)->get()->map(fn (PinComment $c): array => ['title' => 'Kommentar', 'body' => $c->body, 'at' => $c->created_at?->toIso8601String()])),
             'Erfasste Inhalte' => $this->created([Announcement::class => 'Mitteilung', CalendarEvent::class => 'Termin', Poll::class => 'Umfrage', HandbookPage::class => 'Handbuch', Document::class => 'Dokument'], $ids),
         ];
     }
@@ -90,14 +92,16 @@ final class PersonExport
      *
      * @param  array<class-string<Model>, string>  $types
      * @param  list<string>  $ids
-     * @return Collection<int, array{title: mixed, type: string, at: mixed}>
+     * @return Collection<int, array<string, mixed>>
      */
     private function created(array $types, array $ids): Collection
     {
         $found = [];
         foreach ($types as $class => $type) {
-            foreach ($class::query()->whereIn('created_by_id', $ids)->get() as $entry) {
-                $found[] = ['title' => $entry->getAttribute('title'), 'type' => $type, 'at' => $entry->getAttribute('created_at')?->toIso8601String()];
+            foreach ($class::query()->withoutGlobalScope(SoftDeletingScope::class)->whereIn('created_by_id', $ids)->get() as $entry) {
+                /** @var array<string, mixed> $item */
+                $item = ['title' => $entry->getAttribute('title'), 'type' => $type, 'at' => $entry->getAttribute('created_at')?->toIso8601String(), ...$this->trash($entry)];
+                $found[] = $item;
             }
         }
 
@@ -123,6 +127,14 @@ final class PersonExport
         }
 
         return new Collection($found);
+    }
+
+    /** @return array{in_trash_since?: string} */
+    private function trash(Model $entry): array
+    {
+        $at = $entry->getAttribute('deleted_at');
+
+        return $at instanceof Carbon ? ['in_trash_since' => $at->toIso8601String()] : [];
     }
 
     private function contains(string $text, string $name): bool

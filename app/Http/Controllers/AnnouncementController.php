@@ -77,7 +77,7 @@ class AnnouncementController extends Controller
         $this->archive->assertNotOffered($model);
         $model->delete();
 
-        return redirect('/mitteilungen')->with('status', 'Die Mitteilung ist gelöscht.');
+        return redirect('/mitteilungen')->with('status', 'Die Mitteilung liegt im Papierkorb.');
     }
 
     /** @return array<string, mixed> */

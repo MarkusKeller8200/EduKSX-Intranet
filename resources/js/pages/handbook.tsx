@@ -156,7 +156,7 @@ export default function Handbook({
                                     <DeleteButton
                                         itemKind="Seite"
                                         itemName={page.title}
-                                        consequence="Auch alle früheren Fassungen werden gelöscht."
+                                        consequence="Mit allen früheren Fassungen. Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                         onDelete={() =>
                                             router.delete(
                                                 `/handbuch/${page.id}`,

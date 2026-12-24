@@ -131,6 +131,12 @@ export default function Help() {
                     speichern oder auf später planen. Jede Änderung am Handbuch
                     ergibt eine neue Fassung.
                 </p>
+                <p>
+                    Gelöschtes liegt zuerst im «Papierkorb», in der Regel 30
+                    Tage. Dort holt die Redaktion es mit «Wiederherstellen»
+                    zurück. Danach ist es endgültig weg. Haben Sie etwas aus
+                    Versehen gelöscht, melden Sie sich bei der Redaktion.
+                </p>
             </InfoSection>
             <InfoSection
                 id="administration"
@@ -148,6 +154,12 @@ export default function Help() {
                     Alte Mitteilungen warten unter «Archiv»: Paket
                     herunterladen, dem zuständigen Archiv anbieten und den
                     Entscheid festhalten. Erst danach löscht das Intranet sie.
+                </p>
+                <p>
+                    Im «Papierkorb» löscht die Administration einen Eintrag auf
+                    Wunsch sofort endgültig, zum Beispiel wenn eine Person es
+                    verlangt. Frist und Zugang der Redaktion stehen unter
+                    «Einstellungen».
                 </p>
             </InfoSection>
         </InfoLayout>

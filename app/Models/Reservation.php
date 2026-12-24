@@ -36,7 +36,8 @@ class Reservation extends IntranetModel
     /** @return BelongsTo<Bookable, $this> */
     public function resource(): BelongsTo
     {
-        return $this->belongsTo(Bookable::class, 'resource_id');
+        // Vergangene Reservationen behalten den Namen, auch wenn der Raum im Papierkorb liegt
+        return $this->belongsTo(Bookable::class, 'resource_id')->withTrashed();
     }
 
     /** @return BelongsTo<User, $this> */

@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Models\CalendarEvent;
+use App\Privacy\Purge;
 use App\Support\Dates;
 use EduKSX\Core\Events\PlatformEventReceived;
 use Illuminate\Support\Str;
@@ -19,7 +20,8 @@ class ReceivePlannerEvent
             return;
         }
         if ((bool) ($data['cancelled'] ?? false)) {
-            CalendarEvent::query()->where('external_id', $id)->first()?->delete();
+            // ohne Papierkorb: Massgebend ist EduKSX-Planner
+            Purge::entries('calendar_events', array_values(CalendarEvent::query()->where('external_id', $id)->pluck('id')->all()), 'source');
 
             return;
         }

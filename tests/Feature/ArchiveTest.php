@@ -123,6 +123,8 @@ final class ArchiveTest extends TestCase
 
         app(Accounts::class)->delete($person);
         $this->delete("/verzeichnis/{$contact->id}")->assertSessionHasNoErrors();
+        $this->assertSame(['account' => 1], ErasureRegister::verify()['kinds'], 'Der Papierkorb ist noch keine endgültige Löschung.');
+        $this->delete("/papierkorb/contacts/{$contact->id}")->assertSessionHasNoErrors();
         $this->assertSame(['account' => 1, 'contacts' => 1], ErasureRegister::verify()['kinds']);
 
         foreach ($before as $table => $row) {

@@ -9,7 +9,7 @@ namespace App\Models;
  * @property string|null $address
  * @property int $position
  */
-class Location extends IntranetModel
+class Location extends TrashableModel
 {
     protected $table = 'locations';
 

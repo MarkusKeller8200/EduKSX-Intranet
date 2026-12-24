@@ -187,6 +187,7 @@ export default function Events({
                             <DeleteButton
                                 itemKind="Termin"
                                 itemName={selected.title}
+                                consequence="Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                 onDelete={() =>
                                     router.delete(`/termine/${selected.id}`, {
                                         preserveScroll: true,

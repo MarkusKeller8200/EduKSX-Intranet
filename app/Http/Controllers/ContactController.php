@@ -63,7 +63,7 @@ class ContactController extends Controller
     {
         Contact::query()->findOrFail($contact)->delete();
 
-        return back()->with('status', 'Der Eintrag ist gelöscht.');
+        return back()->with('status', 'Der Eintrag liegt im Papierkorb.');
     }
 
     /** @return array<string, mixed> */

@@ -46,12 +46,14 @@ return [
             'users.manage' => ['scope_action' => 'admin', 'label' => 'Konten, Rollen und Gruppen verwalten'],
             'settings.write' => ['scope_action' => 'admin', 'label' => 'Einstellungen ändern'],
             'archive.decide' => ['scope_action' => 'admin', 'label' => 'Archivangebote herunterladen und entscheiden'],
+            'trash.restore' => ['scope_action' => 'write', 'label' => 'Gelöschte Inhalte aus dem Papierkorb zurückholen'],
+            'trash.purge' => ['scope_action' => 'admin', 'label' => 'Einträge im Papierkorb sofort endgültig löschen'],
             'persons.read_sensitive' => ['scope_action' => 'read', 'label' => 'Auskunft: Angaben zu einer Person zusammenstellen', 'class' => 'privileged', 'sensitive' => true],
         ],
         'roles' => [
             'reader' => ['content.read', 'events.read', 'participation.write', 'content.create'],
-            'editor' => ['reader', 'content.write', 'announcements.write', 'resources.write'],
-            'admin' => ['editor', 'catalogs.write', 'apps.write', 'administration.access', 'users.manage', 'settings.write', 'archive.decide', 'persons.read_sensitive'],
+            'editor' => ['reader', 'content.write', 'announcements.write', 'resources.write', 'trash.restore'],
+            'admin' => ['editor', 'catalogs.write', 'apps.write', 'administration.access', 'users.manage', 'settings.write', 'archive.decide', 'trash.purge', 'persons.read_sensitive'],
         ],
     ],
 

@@ -60,7 +60,12 @@ export default function PersonData({
                         <h3 className="font-medium">{s.label}</h3>
                         <ul className="list-disc pl-5 text-sm">
                             {s.items.map((item, index) => (
-                                <li key={index}>{item.title}</li>
+                                <li key={index}>
+                                    {item.title}
+                                    {item.in_trash_since
+                                        ? ' (im Papierkorb)'
+                                        : null}
+                                </li>
                             ))}
                         </ul>
                     </div>

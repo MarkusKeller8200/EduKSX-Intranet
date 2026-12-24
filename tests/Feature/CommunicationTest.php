@@ -211,7 +211,7 @@ final class CommunicationTest extends TestCase
 
         $this->signIn('editor');
         $this->delete("/pinnwand/{$pin->id}")->assertSessionHasNoErrors();
-        $this->assertSame(0, DB::table('pin_comments')->count());
+        $this->get('/pinnwand')->assertInertia(fn ($page) => $page->where('pins', []));
     }
 
     public function test_anonymous_poll_never_links_person_and_answer(): void

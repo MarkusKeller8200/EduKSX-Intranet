@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $needs_approval
  * @property bool $is_active
  */
-class Bookable extends IntranetModel
+class Bookable extends TrashableModel
 {
     protected $table = 'resources';
 

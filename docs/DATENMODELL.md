@@ -8,7 +8,9 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 - UUID als Schlüssel, `organization_id` in jeder Zeile. Der globale Filter im Modell trennt die Organisationen.
 - `lock_version` gegen gleichzeitiges Überschreiben: Wer einen veralteten Stand speichert, erhält einen Hinweis.
 - CHECK-Regeln für alle festen Wertelisten, auf SQLite und PostgreSQL gleich (`StrictSchema::harden`).
-- Änderungen stehen in `data_changes` (wer, wann, alt, neu) und verschwinden mit dem Eintrag beim Aufräumen.
+- Änderungen stehen in `data_changes` (wer, wann, alt, neu) und verschwinden mit der endgültigen Löschung des Eintrags.
+- `deleted_at`, `deleted_by_id` bei Hauptobjekten (`App\Models\TrashableModel`): im Papierkorb. Der globale Filter blendet sie aus;
+  `DB::table()` sieht sie. Eindeutige Namen gelten nur unter den vorhandenen Einträgen. Endgültig löscht nur `App\Privacy\Purge`.
 - `audience`: Gruppen, die einen Inhalt sehen; leer heisst alle. Geprüft wird auf dem Server (`App\Models\Concerns`).
 
 ## Tabellen
@@ -33,7 +35,8 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 | `service_accounts` und Tokens | Zugänge anderer Module, Token nur als Hash | intern | von Hand |
 | `security_events`, `data_changes`, `settings` und weitere aus `eduksx/core` | Sicherheitsprotokoll, Änderungen, Einstellungen | vertraulich | nach Vorgabe des Core |
 
-Die Fristen stehen unter Administration › Einstellungen. `intranet:aufraeumen` löscht täglich und bietet Mitteilungen an.
+Die Fristen stehen unter Administration › Einstellungen. `intranet:aufraeumen` löscht täglich, leert den Papierkorb
+(30 Tage nach dem Löschen) und bietet Mitteilungen an.
 Endgültig Gelöschtes steht mit Art, Kennung, Zeitpunkt und Grund im Löschregister (`App\Privacy\Erasure`), ausserhalb der Datenbank.
 
 ## Besonderheiten

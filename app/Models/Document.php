@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $file_type
  * @property int|null $file_size
  */
-class Document extends IntranetModel
+class Document extends TrashableModel
 {
     use HasAudience;
 

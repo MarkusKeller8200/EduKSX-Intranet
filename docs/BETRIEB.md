@@ -95,6 +95,7 @@ lässt sich das Register nicht lesen, startet der Container nicht.
 - `storage/app/.erasure_key` gehört zum Register: Geht der Schlüssel verloren, ist es nicht mehr lesbar.
 - Sicherungen aus der Zeit vor dem Stichtag kennt das Register nicht; ihn nennt
   `docker exec eduksx-intranet php artisan eduksx:loeschregister --pruefen`.
+- Was nur im Papierkorb liegt, steht noch nicht im Register: Eine ältere Sicherung bringt es als vorhandenen Eintrag zurück.
 - Dateien von Dokumenten löscht das Register nicht: Wer das ganze Volume `intranet-storage` zurückspielt, entfernt seither gelöschte
   Dateien von Hand.
 
@@ -104,7 +105,7 @@ mit allen Daten, auch dem Löschregister.
 
 ## Laufende Arbeiten
 
-Der Container `eduksx-intranet-scheduler` führt aus: `intranet:aufraeumen` täglich um 03:20 (Löschfristen, Archivangebote) und
+Der Container `eduksx-intranet-scheduler` führt aus: `intranet:aufraeumen` täglich um 03:20 (Löschfristen, Papierkorb, Archivangebote) und
 `intranet:module-pruefen` stündlich (Steckbriefe der verbundenen Module), dazu die Aufgaben von `eduksx/core`.
 
 Überwachen: `/up` (läuft die Anwendung), `/health` (Datenbank und Prüfungen), Administration › System und Sicherungen.

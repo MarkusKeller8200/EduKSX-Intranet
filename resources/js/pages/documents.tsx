@@ -232,6 +232,7 @@ export default function Documents({
                                                         : 'Link'
                                                 }
                                                 itemName={d.title}
+                                                consequence="Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                                 onDelete={() =>
                                                     router.delete(
                                                         `/dokumente/${d.id}`,

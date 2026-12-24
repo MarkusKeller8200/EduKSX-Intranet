@@ -56,6 +56,10 @@ final class KnowledgeTest extends TestCase
 
         $this->signIn('editor');
         $this->delete("/dokumente/{$document->id}")->assertSessionHasNoErrors();
+        $this->get("/dokumente/{$document->id}/datei")->assertNotFound();
+        Storage::assertExists((string) $document->file_path);
+        $this->signIn();
+        $this->delete("/papierkorb/documents/{$document->id}")->assertSessionHasNoErrors();
         Storage::assertMissing((string) $document->file_path);
     }
 
@@ -90,7 +94,7 @@ final class KnowledgeTest extends TestCase
         $this->delete("/handbuch/{$chapter->id}")->assertSessionHasErrors('action');
         $this->delete("/handbuch/{$child->id}")->assertSessionHasNoErrors();
         $this->delete("/handbuch/{$chapter->id}")->assertSessionHasNoErrors();
-        $this->assertSame(0, DB::table('handbook_versions')->where('page_id', $chapter->id)->count());
+        $this->assertNull(HandbookPage::query()->find($chapter->id));
     }
 
     public function test_contacts_are_exported_with_a_trace_and_without_formulas(): void

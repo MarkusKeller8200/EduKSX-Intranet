@@ -205,7 +205,7 @@ export default function Catalogs({
                                                 size="sm"
                                                 itemKind={text.kind}
                                                 itemName={e.name}
-                                                consequence="Inhalte bleiben bestehen, nur die Zuordnung entfällt."
+                                                consequence="Inhalte bleiben bestehen, die Zuordnung ruht. Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                                 onDelete={() =>
                                                     router.delete(
                                                         `/admin/grundlagen/${catalog}/${e.id}`,

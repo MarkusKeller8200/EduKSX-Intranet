@@ -33,6 +33,7 @@ const ACTIONS: Record<string, string> = {
     'module.connected': 'Modul verbunden',
     'module.disconnected': 'Modul getrennt',
     'retention.applied': 'Alte Inhalte gelöscht',
+    'trash.purged': 'Eintrag im Papierkorb endgültig gelöscht',
     'mfa.reset': 'Zweiter Faktor zurückgesetzt',
     'calendar.subscribed': 'Adresse für Kalender-Abo erstellt',
     'calendar.unsubscribed': 'Kalender-Abo beendet',

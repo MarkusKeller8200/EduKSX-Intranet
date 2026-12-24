@@ -138,6 +138,7 @@ export default function AdminApps({
                                             size="sm"
                                             itemKind="Anwendung"
                                             itemName={a.name}
+                                            consequence="Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                             onDelete={() =>
                                                 router.delete(
                                                     `/admin/anwendungen/${a.id}`,

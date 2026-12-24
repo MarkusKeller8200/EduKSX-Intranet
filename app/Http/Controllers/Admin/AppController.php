@@ -42,14 +42,14 @@ class AppController extends Controller
     {
         App::query()->findOrFail($app)->delete();
 
-        return back()->with('status', 'Die Anwendung ist entfernt.');
+        return back()->with('status', 'Die Anwendung liegt im Papierkorb.');
     }
 
     /** @return array<string, mixed> */
     private function validated(Request $request, ?App $current): array
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:80', Rule::unique('apps')->where('organization_id', Organization::id())->ignore($current?->id)], 'description' => ['nullable', 'string', 'max:300'],
+            'name' => ['required', 'string', 'max:80', Rule::unique('apps')->where('organization_id', Organization::id())->withoutTrashed()->ignore($current?->id)], 'description' => ['nullable', 'string', 'max:300'],
             'url' => ['required', 'string', 'max:2000', 'url:https', fn (string $attribute, mixed $value, \Closure $fail) => is_string(parse_url((string) $value, PHP_URL_USER)) ? $fail('Die Adresse darf keine Zugangsdaten enthalten.') : null],
             'category_id' => Lists::categoryRule('app'), 'open_mode' => ['required', Rule::in(array_keys(App::MODES))], 'position' => ['nullable', 'integer', 'min:0', 'max:9999'], 'is_active' => ['boolean'], ...Lists::audienceRules(),
         ], ['url.url' => 'Bitte eine vollständige Adresse mit https:// angeben.']);

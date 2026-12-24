@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $expires_on
  * @property string|null $source_module
  */
-class Announcement extends IntranetModel
+class Announcement extends TrashableModel
 {
     use HasAudience;
 

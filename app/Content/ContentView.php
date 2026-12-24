@@ -36,7 +36,7 @@ final class ContentView
         return [
             'id' => $a->id, 'title' => $a->title, 'excerpt' => self::excerpt($a->body), 'category' => self::category($a->category), 'audience' => $a->audience,
             'is_pinned' => $a->is_pinned, 'needs_confirmation' => $a->needs_confirmation, 'published_at' => $a->published_at?->toIso8601String(), 'expires_on' => $a->expires_on, 'state' => $a->state(),
-            ...($full ? ['body' => $a->body, 'category_id' => $a->category_id, 'author' => $a->author?->name, 'lock_version' => $a->lock_version] : []),
+            ...($full ? ['body' => $a->body, 'category_id' => $a->category?->id, 'author' => $a->author?->name, 'lock_version' => $a->lock_version] : []),
         ];
     }
 
@@ -44,7 +44,7 @@ final class ContentView
     public static function event(CalendarEvent $e): array
     {
         return [
-            'id' => $e->id, 'title' => $e->title, 'description' => $e->description, 'place' => $e->place, 'category' => self::category($e->category), 'category_id' => $e->category_id, 'audience' => $e->audience,
+            'id' => $e->id, 'title' => $e->title, 'description' => $e->description, 'place' => $e->place, 'category' => self::category($e->category), 'category_id' => $e->category?->id, 'audience' => $e->audience,
             'starts_on' => $e->starts_on, 'ends_on' => $e->ends_on, 'start_time' => $e->start_time, 'end_time' => $e->end_time, 'read_only' => $e->external_id !== null, 'lock_version' => $e->lock_version,
         ];
     }
@@ -53,7 +53,7 @@ final class ContentView
     public static function document(Document $d): array
     {
         return [
-            'id' => $d->id, 'title' => $d->title, 'description' => $d->description, 'category' => self::category($d->category), 'category_id' => $d->category_id, 'audience' => $d->audience, 'kind' => $d->kind, 'is_template' => $d->is_template,
+            'id' => $d->id, 'title' => $d->title, 'description' => $d->description, 'category' => self::category($d->category), 'category_id' => $d->category?->id, 'audience' => $d->audience, 'kind' => $d->kind, 'is_template' => $d->is_template,
             'url' => $d->kind === 'link' ? $d->url : "/dokumente/{$d->id}/datei", 'file_name' => $d->file_name, 'file_type' => $d->file_type, 'file_size' => $d->file_size, 'updated_at' => $d->updated_at?->toIso8601String(), 'lock_version' => $d->lock_version,
         ];
     }
@@ -63,7 +63,7 @@ final class ContentView
     {
         return [
             'id' => $c->id, 'kind' => $c->kind, 'name' => $c->name, 'function_title' => $c->function_title, 'email' => $c->email, 'phone' => $c->phone, 'mobile' => $c->mobile, 'note' => $c->note,
-            'groups' => $c->groups, 'location' => $c->location?->name, 'location_id' => $c->location_id, 'position' => $c->position, 'lock_version' => $c->lock_version,
+            'groups' => $c->groups, 'location' => $c->location?->name, 'location_id' => $c->location?->id, 'position' => $c->position, 'lock_version' => $c->lock_version,
         ];
     }
 
@@ -71,7 +71,7 @@ final class ContentView
     public static function app(App $a): array
     {
         return [
-            'id' => $a->id, 'name' => $a->name, 'description' => $a->description, 'url' => $a->url, 'category' => self::category($a->category), 'category_id' => $a->category_id, 'audience' => $a->audience,
+            'id' => $a->id, 'name' => $a->name, 'description' => $a->description, 'url' => $a->url, 'category' => self::category($a->category), 'category_id' => $a->category?->id, 'audience' => $a->audience,
             'open_mode' => $a->open_mode, 'is_active' => $a->is_active, 'position' => $a->position, 'lock_version' => $a->lock_version,
         ];
     }

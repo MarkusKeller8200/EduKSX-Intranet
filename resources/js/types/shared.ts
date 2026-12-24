@@ -10,6 +10,9 @@ export type Rule =
     | 'administration.access'
     | 'users.manage'
     | 'settings.write'
+    | 'archive.decide'
+    | 'trash.restore'
+    | 'trash.purge'
     | 'persons.read_sensitive';
 
 export type Feature =
