@@ -33,7 +33,12 @@ abstract class IntranetModel extends Model
 
     protected static function booted(): void
     {
-        static::deleting(fn (self $model) => Erasure::record($model->getTable(), [$model->id], 'request'));
+        static::deleting(function (self $model): void {
+            // Erst die endgültige Löschung gehört ins Löschregister, nicht der Weg in den Papierkorb
+            if (! $model instanceof TrashableModel || $model->isForceDeleting()) {
+                Erasure::record($model->getTable(), [$model->id], 'request');
+            }
+        });
     }
 
     /** Eigene Beiträge ändert die Person selbst, fremde nur die Redaktion. */

@@ -82,6 +82,7 @@ Ereignis (`planner.event.changed`) und zeigt sie nur zum Lesen.
 | Fachanwendungen | im Portal oder in neuem Tab öffnen                                         | – (Administration pflegt sie)                                         | #14   | Im Test |
 | Suche, Glocke   | alles durchsuchen, was man sehen darf; Neues seit dem letzten Blick        | –                                                                     | #15   | Im Test |
 | EduKSX-Module   | aus dem Menü und vom Start ins Modul springen                              | – (Administration verbindet sie)                                      | #16   | Im Test |
+| Papierkorb      | –                                                                          | Gelöschtes 30 Tage lang zurückholen                                   | #42   | Im Test |
 | Administration  | –                                                                          | Konten, Gruppen, Kategorien, Standorte, Einstellungen, Auskunft       | #17   | Im Test |
 | API und Betrieb | –                                                                          | –                                                                     | #18   | Im Test |
 
@@ -118,6 +119,8 @@ die Redaktion. Geprüft wird auf dem Server, auch beim Herunterladen, in der Suc
 | E19 | Archiv | anbieten, dann löschen: Mitteilungen gehen nach Ablauf der Frist als Paket (PDF/A, CSV) an die Administration, höchstens ein Angebot je Monat; gelöscht wird erst nach dem Entscheid (#39). Welche Unterlagen archivwürdig sind, klärt #2 | BESCHLOSSEN (Architektur DB B3) |
 | E20 | Auskunft an sich selbst | «Meine Daten» für jedes Konto, nur Angaben mit sicherem Bezug zum Konto (#40) | BESCHLOSSEN (Architektur DB B8) |
 | E21 | Löschregister | in eigenem Volume, bei jedem Start angewendet; ohne lesbares Register kein Start (#41) | BESCHLOSSEN (Architektur DB B3) |
+| E22 | Papierkorb | alle Hauptobjekte ausser Gruppen (nur ausschaltbar), Modulverbindungen und Reservationen (nur absagbar): 30 Tage, einstellbar; zurückholen darf die Redaktion, die Administration kann ihr das entziehen; sofort endgültig löschen nur die Administration (#42) | BESCHLOSSEN (Architektur DB B3) |
+| E23 | Konten im Papierkorb | Sperren ist die vorläufige Löschung (Anmeldung zu, Sitzungen beendet, umkehrbar), Löschen ist sofort endgültig; eine automatische Löschung gesperrter Konten nach Frist fehlt und wird mit EduKSX-Ident geklärt (#26) | OFFEN |
 
 ## 5. Umsetzung
 
@@ -134,7 +137,7 @@ Umgesetzt in den Meilensteinen 0.1.0 bis 0.5.0 (Tabelle in Kapitel 3). Kalender-
 Nicht im Intranet, siehe Kapitel 2: #19 bis #22. Weitere Sprachen: #23 (Idee).
 Nach Entscheid: Schreibrechte #32, Fristen und Dateigrösse #33, Weisungen #34,
 Excel #35 (Im Test); aus dem Abgleich mit der Architektur: Archivangebot #39, «Meine Daten» #40,
-Löschregister #41 (Im Test), Papierkorb #42 und eingeschränkte Bearbeitung #43 (`triage`); Suche über Module #36 (`triage`). Vor dem Echtbetrieb: #2 (Datenschutz) und #26 (EduKSX-Ident).
+Löschregister #41, Papierkorb #42 (Im Test) und eingeschränkte Bearbeitung #43 (`triage`); Suche über Module #36 (`triage`). Vor dem Echtbetrieb: #2 (Datenschutz) und #26 (EduKSX-Ident).
 
 ## 7. Verlauf
 
@@ -142,3 +145,4 @@ Löschregister #41 (Im Test), Papierkorb #42 und eingeschränkte Bearbeitung #43
 - 2026-12-24: Fragen F1 bis F12 entschieden, Kalender-Abo ergänzt.
 - 2026-12-24: Fragen F13 bis F21 entschieden, Schreibrechte, Löschfristen und Dateigrösse angepasst.
 - 2026-12-24: Abgleich mit der Architektur, E19 bis E21 ergänzt.
+- 2026-12-24: Papierkorb umgesetzt, E22 und E23 ergänzt.

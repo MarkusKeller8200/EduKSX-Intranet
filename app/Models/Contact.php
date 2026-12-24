@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Location|null $location
  * @property int $position
  */
-class Contact extends IntranetModel
+class Contact extends TrashableModel
 {
     protected $table = 'contacts';
 

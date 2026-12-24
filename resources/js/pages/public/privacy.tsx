@@ -120,6 +120,12 @@ export default function Privacy({ operator, retention }: PublicProps) {
                     Dokumente, Handbuch und Verzeichnis bleiben, bis jemand sie
                     löscht.
                 </p>
+                <p>
+                    Von Hand Gelöschtes liegt noch {retention.trash} Tage im
+                    Papierkorb. Dort sehen es nur Redaktion und Administration.
+                    Auf Wunsch löscht die Administration es sofort. Kommentare
+                    und gelöschte Konten kommen nicht in den Papierkorb.
+                </p>
             </InfoSection>
             <InfoSection title="Cookies">
                 <p>

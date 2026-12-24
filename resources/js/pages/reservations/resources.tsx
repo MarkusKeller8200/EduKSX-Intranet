@@ -144,7 +144,7 @@ export default function Resources({
                                                     : 'Gerät'
                                             }
                                             itemName={r.name}
-                                            consequence="Auch vergangene Reservationen werden gelöscht."
+                                            consequence="Vergangene Reservationen bleiben vorerst sichtbar. Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                                             onDelete={() =>
                                                 router.delete(
                                                     `/reservationen/ressourcen/${r.id}`,

@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $is_active
  * @property int $position
  */
-class App extends IntranetModel
+class App extends TrashableModel
 {
     use HasAudience;
 

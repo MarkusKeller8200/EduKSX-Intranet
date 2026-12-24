@@ -2,6 +2,7 @@
 
 namespace App\Data;
 
+use App\Content\Trash;
 use EduKSX\Core\Data\DataClass;
 use EduKSX\Core\Data\DataClasses;
 use EduKSX\Core\Data\Descriptions;
@@ -285,6 +286,9 @@ final class Dictionary
             }
             foreach (self::STANDARD as $column) {
                 $data[$column] ??= in_array($column, ['created_by_id', 'updated_by_id'], true) ? DataClass::Personal : DataClass::Internal;
+            }
+            if (isset(Trash::KINDS[$table])) {
+                $data += ['deleted_at' => DataClass::Internal, 'deleted_by_id' => DataClass::Personal];
             }
             $descriptions[$table] = ['table' => $definition['about'], 'columns' => $columns];
             $classes[$table] = $data;

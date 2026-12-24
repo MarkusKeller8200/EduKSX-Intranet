@@ -1,5 +1,6 @@
 <?php
 
+use App\Content\Trash;
 use App\Http\Controllers\Admin\AppController as AdminAppController;
 use App\Http\Controllers\Admin\ArchiveController;
 use App\Http\Controllers\Admin\CatalogController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\StartController;
+use App\Http\Controllers\TrashController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -158,6 +160,13 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
     Route::prefix('anwendungen')->middleware('feature:apps')->group(function (): void {
         Route::get('/', [AppController::class, 'index'])->name('apps');
         Route::get('/{app}', [AppController::class, 'show'])->whereUuid('app')->name('apps.show');
+    });
+
+    // ---- Papierkorb ------------------------------------------------------------------------------------------------------
+    Route::prefix('papierkorb')->middleware('can:trash.restore')->group(function (): void {
+        Route::get('/', [TrashController::class, 'index'])->name('trash');
+        Route::post('/{kind}/{id}', [TrashController::class, 'restore'])->whereIn('kind', array_keys(Trash::KINDS))->whereUuid('id');
+        Route::delete('/{kind}/{id}', [TrashController::class, 'purge'])->whereIn('kind', array_keys(Trash::KINDS))->whereUuid('id')->middleware(['can:trash.purge', 'two-factor.fresh']);
     });
 
     // ---- Administration --------------------------------------------------------------------------------------------------

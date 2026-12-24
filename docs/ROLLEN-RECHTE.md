@@ -18,6 +18,8 @@
 | `persons.read_sensitive` | Auskunft: Angaben zu einer Person zusammenstellen | `intranet:persons.read` | privileged, besonders schützenswert |  |  | ✓ | – |
 | `resources.write` | Räume und Geräte pflegen, Anfragen entscheiden | `intranet:resources.write` | normal |  | ✓ | ✓ | ✓ |
 | `settings.write` | Einstellungen ändern | `intranet:settings.admin` | privileged |  |  | ✓ | ✓ |
+| `trash.purge` | Einträge im Papierkorb sofort endgültig löschen | `intranet:trash.admin` | privileged |  |  | ✓ | ✓ |
+| `trash.restore` | Gelöschte Inhalte aus dem Papierkorb zurückholen | `intranet:trash.write` | normal |  | ✓ | ✓ | ✓ |
 | `users.manage` | Konten, Rollen und Gruppen verwalten | `intranet:users.admin` | privileged |  |  | ✓ | ✓ |
 
 Schutzklassen: `normal`; `privileged` verlangt den zweiten Faktor; `system` nur Super-Admin.

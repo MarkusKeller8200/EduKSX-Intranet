@@ -75,6 +75,6 @@ class PollController extends Controller
     {
         Poll::query()->findOrFail($poll)->delete();
 
-        return redirect('/umfragen')->with('status', 'Die Umfrage ist gelöscht.');
+        return redirect('/umfragen')->with('status', 'Die Umfrage liegt im Papierkorb.');
     }
 }

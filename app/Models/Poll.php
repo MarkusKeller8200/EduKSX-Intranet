@@ -21,7 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Collection<int, PollOption> $options
  * @property Collection<int, PollParticipation> $participations
  */
-class Poll extends IntranetModel
+class Poll extends TrashableModel
 {
     use HasAudience;
 

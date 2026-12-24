@@ -51,7 +51,7 @@ class EventController extends Controller
     {
         $this->editable($event, $user)->delete();
 
-        return back()->with('status', 'Der Termin ist gelöscht.');
+        return back()->with('status', 'Der Termin liegt im Papierkorb.');
     }
 
     private function editable(string $id, User $user): CalendarEvent

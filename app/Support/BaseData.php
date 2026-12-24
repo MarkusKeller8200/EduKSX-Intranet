@@ -32,11 +32,11 @@ final class BaseData
     {
         return DB::transaction(fn (): array => [
             'Gruppen' => AudienceGroup::query()->exists() ? 0 : $this->groups(),
-            'Kategorien' => Category::query()->exists() ? 0 : $this->categories(),
-            'Standorte' => Location::query()->exists() ? 0 : count([Location::query()->create(['name' => 'Schulhaus', 'position' => 1])]),
-            'Notfallnummern' => Contact::query()->exists() ? 0 : $this->emergency(),
-            'Handbuchseiten' => HandbookPage::query()->exists() ? 0 : $this->handbook(),
-            'Fachanwendungen' => App::query()->exists() ? 0 : count([App::query()->create(['name' => 'Lehrplan 21', 'description' => 'Zürcher Lehrplan 21', 'url' => 'https://zh.lehrplan.ch/', 'category_id' => Category::query()->where('area', 'app')->where('name', 'Unterricht')->value('id'), 'audience' => [], 'open_mode' => 'tab', 'is_active' => true, 'position' => 1])]),
+            'Kategorien' => Category::withTrashed()->exists() ? 0 : $this->categories(),
+            'Standorte' => Location::withTrashed()->exists() ? 0 : count([Location::query()->create(['name' => 'Schulhaus', 'position' => 1])]),
+            'Notfallnummern' => Contact::withTrashed()->exists() ? 0 : $this->emergency(),
+            'Handbuchseiten' => HandbookPage::withTrashed()->exists() ? 0 : $this->handbook(),
+            'Fachanwendungen' => App::withTrashed()->exists() ? 0 : count([App::query()->create(['name' => 'Lehrplan 21', 'description' => 'Zürcher Lehrplan 21', 'url' => 'https://zh.lehrplan.ch/', 'category_id' => Category::query()->where('area', 'app')->where('name', 'Unterricht')->value('id'), 'audience' => [], 'open_mode' => 'tab', 'is_active' => true, 'position' => 1])]),
         ]);
     }
 

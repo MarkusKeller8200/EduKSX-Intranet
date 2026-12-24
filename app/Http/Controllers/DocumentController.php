@@ -61,15 +61,12 @@ class DocumentController extends Controller
         return back()->with('status', 'Das Dokument ist gespeichert.');
     }
 
+    /** Die Datei bleibt, bis App\Privacy\Purge den Eintrag endgültig löscht. */
     public function destroy(string $document): RedirectResponse
     {
-        $model = Document::query()->findOrFail($document);
-        $model->delete();
-        if ($model->file_path !== null) {
-            Storage::delete($model->file_path);
-        }
+        Document::query()->findOrFail($document)->delete();
 
-        return back()->with('status', 'Das Dokument ist gelöscht.');
+        return back()->with('status', 'Das Dokument liegt im Papierkorb.');
     }
 
     /** @return array{}|array{file_path: string, file_name: string, file_type: string, file_size: int} */

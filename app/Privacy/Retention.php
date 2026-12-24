@@ -2,17 +2,14 @@
 
 namespace App\Privacy;
 
+use App\Content\Trash;
 use App\Models\Announcement;
 use App\Models\CalendarEvent;
 use App\Models\Pin;
-use App\Models\PinComment;
 use App\Models\Poll;
-use App\Models\PollOption;
-use App\Models\PollParticipation;
 use App\Models\Reservation;
 use App\Support\Organization;
 use App\Support\Today;
-use EduKSX\Core\Data\DataChanges;
 use EduKSX\Core\Security\SecurityLog;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Support\Carbon;
@@ -36,25 +33,18 @@ final class Retention
         foreach ($queries as [$label, $query]) {
             $counts[$label] = (clone $query)->count();
         }
+        $trash = Trash::expired();
+        $counts['Einträge aus dem Papierkorb'] = array_sum(array_map(count(...), $trash));
         if ($preview || array_sum($counts) === 0) {
             return $counts;
         }
-        DB::transaction(function () use ($queries): void {
-            foreach ($queries as $key => [, $query]) {
+        DB::transaction(function () use ($queries, $trash): void {
+            foreach ($queries as [, $query]) {
                 $ids = (clone $query)->pluck('id');
-                foreach ($ids->chunk(500) as $part) {
-                    $list = array_values($part->all());
-                    Erasure::record($key === 'events' ? 'calendar_events' : $key, $list, 'retention');
-                    if ($key === 'pins') {
-                        $this->forget('pin_comments', array_values(PinComment::query()->whereIn('pin_id', $list)->pluck('id')->all()));
-                    }
-                    if ($key === 'polls') {
-                        $this->forget('poll_options', array_values(PollOption::query()->whereIn('poll_id', $list)->pluck('id')->all()));
-                        $this->forget('poll_participations', array_values(PollParticipation::query()->whereIn('poll_id', $list)->pluck('id')->all()));
-                    }
-                    $this->forget($query->getModel()->getTable(), $list);
-                    $query->getModel()->newQuery()->whereIn('id', $list)->toBase()->delete();
-                }
+                Purge::entries($query->getModel()->getTable(), array_values($ids->all()), 'retention');
+            }
+            foreach ($trash as $table => $ids) {
+                Purge::entries($table, $ids, 'request');
             }
         });
         SecurityLog::step('retention.applied', null, 'ok', Organization::id(), $counts);
@@ -69,23 +59,11 @@ final class Retention
      */
     public function deleteAnnouncements(array $ids): void
     {
-        foreach (array_chunk($ids, 500) as $part) {
-            Erasure::record('announcements', $part, 'retention');
-            $this->forget('announcements', $part);
-            Announcement::query()->whereIn('id', $part)->toBase()->delete();
-        }
+        Purge::entries('announcements', $ids, 'retention');
     }
 
     private function before(string $key): string
     {
         return Carbon::parse(Today::date())->subDays($this->settings->int('retention.'.$key.'_days'))->toDateString();
-    }
-
-    /** @param  list<string>  $ids Historie der gelöschten Einträge entfernen */
-    private function forget(string $table, array $ids): void
-    {
-        foreach (array_chunk($ids, 500) as $part) {
-            DB::table(DataChanges::table())->where('subject_type', $table)->whereIn('subject_id', $part)->delete();
-        }
     }
 }

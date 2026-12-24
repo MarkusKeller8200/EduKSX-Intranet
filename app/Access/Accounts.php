@@ -9,6 +9,7 @@ use App\Models\PollParticipation;
 use App\Models\Reservation;
 use App\Models\User;
 use App\Privacy\Erasure;
+use App\Privacy\Purge;
 use App\Support\Organization;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Data\Actor;
@@ -106,9 +107,10 @@ final class Accounts
         }
         DB::transaction(function () use ($user): void {
             Erasure::recordAccount($user);
-            PinComment::query()->where('created_by_id', $user->id)->delete();
-            Pin::query()->where('created_by_id', $user->id)->delete();
-            Reservation::query()->where('user_id', $user->id)->delete();
+            // auch aus dem Papierkorb; im Löschregister steht dafür das Konto
+            Purge::entries('pin_comments', array_values(PinComment::query()->where('created_by_id', $user->id)->pluck('id')->all()));
+            Purge::entries('pins', array_values(Pin::withTrashed()->where('created_by_id', $user->id)->pluck('id')->all()));
+            Purge::entries('reservations', array_values(Reservation::query()->where('user_id', $user->id)->pluck('id')->all()));
             AnnouncementConfirmation::query()->where('user_id', $user->id)->delete();
             PollParticipation::query()->where('user_id', $user->id)->delete();
             $user->delete();

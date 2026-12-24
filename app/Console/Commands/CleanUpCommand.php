@@ -9,7 +9,7 @@ class CleanUpCommand extends Command
 {
     protected $signature = 'intranet:aufraeumen {--vorschau : Nur zählen, nichts löschen}';
 
-    protected $description = 'Nach Ablauf der Aufbewahrung alte Mitteilungen dem Archiv anbieten, Termine, Beiträge, Umfragen und Reservationen löschen (täglich)';
+    protected $description = 'Nach Ablauf der Aufbewahrung alte Mitteilungen dem Archiv anbieten, Termine, Beiträge, Umfragen und Reservationen löschen, Papierkorb leeren (täglich)';
 
     public function handle(Retention $retention): int
     {

@@ -58,6 +58,7 @@ export default function AnnouncementPage({
                         <DeleteButton
                             itemKind="Mitteilung"
                             itemName={a.title}
+                            consequence="Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                             onDelete={() =>
                                 router.delete(`/mitteilungen/${a.id}`)
                             }

@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $review_on
  * @property int $version_number
  */
-class HandbookPage extends IntranetModel
+class HandbookPage extends TrashableModel
 {
     protected $table = 'handbook_pages';
 

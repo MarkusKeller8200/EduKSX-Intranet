@@ -26,7 +26,11 @@ final class IntranetSettings
         'pins' => ['Beiträge der Pinnwand löschen nach (Tage seit Ablauf)', 30, 0],
         'polls' => ['Umfragen löschen nach (Tage seit Schluss)', 365, 30],
         'reservations' => ['Reservationen löschen nach (Tage seit dem Ende)', 365, 30],
+        'trash' => ['Papierkorb leeren nach (Tage seit dem Löschen)', 30, 1],
     ];
+
+    /** Fristen und Recht zum Wiederherstellen legt die Administration fest (DB-Standard B3). */
+    public const TRASH_EDITORS = 'trash.editors';
 
     public const SEARCH_INDEX = 'search_index.enabled';
 
@@ -46,7 +50,7 @@ final class IntranetSettings
             ...self::OPERATOR,
             ...array_map(fn (string $k): string => "features.{$k}", array_keys(self::FEATURES)),
             ...array_map(fn (string $k): string => "retention.{$k}_days", array_keys(self::RETENTION)),
-            self::SEARCH_INDEX, ...self::LINKS,
+            self::TRASH_EDITORS, self::SEARCH_INDEX, ...self::LINKS,
             Appearance::DEFAULT_THEME, ...array_map(fn (string $k): string => Appearance::THEME_PREFIX.$k, array_values(array_diff(array_keys(Appearance::THEMES), [Appearance::STANDARD]))),
         ];
     }
@@ -70,6 +74,8 @@ final class IntranetSettings
         foreach (self::RETENTION as $key => [$label, $default, $min]) {
             $settings->define("retention.{$key}_days", ['type' => 'int', 'label' => $label, 'default' => $default, 'min' => $min, 'max' => 3650, 'group' => 'Aufbewahrung', 'hint' => '']);
         }
+
+        $settings->define(self::TRASH_EDITORS, ['type' => 'bool', 'label' => 'Redaktion darf den Papierkorb nutzen', 'default' => true, 'group' => 'Aufbewahrung', 'hint' => 'Ausgeschaltet stellt nur die Administration Gelöschtes wieder her.']);
 
         $settings->define('links.pages', $url('Projektseite', 'Verweise', 'Link «GitHub Pages» in der Fusszeile; leer = kein Link.', ''));
         $settings->define('links.donate', $url('Spendenlink', 'Verweise', 'Einfacher Link ohne eingebettete Inhalte; leer = kein Link.', 'https://ko-fi.com/markussxch'));

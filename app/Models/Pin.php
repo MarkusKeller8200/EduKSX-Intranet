@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $expires_on
  * @property Collection<int, PinComment> $comments
  */
-class Pin extends IntranetModel
+class Pin extends TrashableModel
 {
     protected $table = 'pins';
 

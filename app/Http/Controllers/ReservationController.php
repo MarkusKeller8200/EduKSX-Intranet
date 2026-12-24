@@ -124,20 +124,20 @@ class ReservationController extends Controller
         }
         $model->delete();
 
-        return back()->with('status', 'Gelöscht.');
+        return back()->with('status', 'Der Eintrag liegt im Papierkorb.');
     }
 
     /** @return array<string, mixed> */
     private function resource(Bookable $r): array
     {
-        return [...$r->only(['id', 'kind', 'name', 'description', 'capacity', 'location_id', 'needs_approval', 'is_active', 'lock_version']), 'location' => $r->location?->name];
+        return [...$r->only(['id', 'kind', 'name', 'description', 'capacity', 'needs_approval', 'is_active', 'lock_version']), 'location_id' => $r->location?->id, 'location' => $r->location?->name];
     }
 
     /** @return array<string, mixed> */
     private function validatedResource(Request $request, ?Bookable $current): array
     {
         $data = $request->validate([
-            'kind' => ['required', Rule::in(array_keys(Bookable::KINDS))], 'name' => ['required', 'string', 'max:120', Rule::unique('resources')->where('organization_id', Organization::id())->ignore($current?->id)], 'description' => ['nullable', 'string', 'max:1000'], 'capacity' => ['nullable', 'integer', 'min:1', 'max:5000'],
+            'kind' => ['required', Rule::in(array_keys(Bookable::KINDS))], 'name' => ['required', 'string', 'max:120', Rule::unique('resources')->where('organization_id', Organization::id())->withoutTrashed()->ignore($current?->id)], 'description' => ['nullable', 'string', 'max:1000'], 'capacity' => ['nullable', 'integer', 'min:1', 'max:5000'],
             'location_id' => Lists::locationRule(), 'needs_approval' => ['boolean'], 'is_active' => ['boolean'],
         ]);
 

@@ -10,7 +10,7 @@ namespace App\Models;
  * @property string $color
  * @property int $position
  */
-class Category extends IntranetModel
+class Category extends TrashableModel
 {
     protected $table = 'categories';
 

@@ -128,6 +128,7 @@ export default function Contacts({
                 size="sm"
                 itemKind="Eintrag"
                 itemName={contact.name}
+                consequence="Der Eintrag kommt in den Papierkorb und lässt sich dort eine Zeit lang zurückholen."
                 onDelete={() =>
                     router.delete(`/verzeichnis/${contact.id}`, {
                         preserveScroll: true,
