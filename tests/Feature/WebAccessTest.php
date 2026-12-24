@@ -96,6 +96,21 @@ final class WebAccessTest extends TestCase
         $this->assertSame(0, User::query()->where('email', 'neu@schule.example')->count());
     }
 
+    public function test_temporary_password_must_be_replaced(): void
+    {
+        $user = $this->signIn('reader');
+        $user->forceFill(['password' => 'einmal-passwort-123', 'password_is_temporary' => true])->save();
+        $this->get('/')->assertRedirect('/passwort');
+        $this->getJson('/api/v1/events')->assertForbidden();
+        $this->get('/passwort')->assertOk();
+        $new = ['password' => 'mein eigener langer Satz', 'password_confirmation' => 'mein eigener langer Satz'];
+        $this->post('/passwort', ['current_password' => 'falsch', ...$new])->assertSessionHasErrors('current_password');
+        $this->post('/passwort', ['current_password' => 'einmal-passwort-123', 'password' => 'kurz', 'password_confirmation' => 'kurz'])->assertSessionHasErrors('password');
+        $this->post('/passwort', ['current_password' => 'einmal-passwort-123', 'password' => 'einmal-passwort-123', 'password_confirmation' => 'einmal-passwort-123'])->assertSessionHasErrors('password');
+        $this->post('/passwort', ['current_password' => 'einmal-passwort-123', ...$new])->assertRedirect('/');
+        $this->get('/')->assertOk();
+    }
+
     public function test_account_is_created_locked_and_deleted(): void
     {
         $this->signIn();

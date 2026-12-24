@@ -17,6 +17,12 @@ Nichts mergen, nur main holen und ausrollen.
 .PARAMETER Zweig
 Diesen Zweig ausrollen statt main, zum Ansehen vor dem Merge. Mergt nicht.
 
+.PARAMETER Konto
+E-Mail eines Administrationskontos, das ohne Rückfrage entsteht. Besteht es schon, erhält es ein neues Einmal-Passwort.
+
+.PARAMETER Beispiele
+Beispielinhalte mit erfundenen Angaben ohne Rückfrage anlegen.
+
 .PARAMETER Ordner
 Ordner des Klons. Ohne Angabe der Ordner dieses Scripts bzw. .\EduKSX-Intranet.
 #>
@@ -26,6 +32,8 @@ param(
     [switch]$OhneMerge,
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._/-]*$')]
     [string]$Zweig = 'main',
+    [string]$Konto = '',
+    [switch]$Beispiele,
     [string]$Ordner = ''
 )
 
@@ -225,16 +233,35 @@ function Publish-Intranet {
     throw 'Der neue Stand startet nicht, der vorherige läuft wieder. Meldungen stehen oben; die Sicherung liegt im Volume unter storage/app/backups.'
 }
 
-# Erstes Konto und Beispiele, solange es noch kein Konto gibt
+# Konto anlegen bzw. zurücksetzen; das Einmal-Passwort steht danach auch in docker\einmal-passwort.txt (nie im Repository)
+function Write-Konto([string[]]$Angaben) {
+    $ausgabe = Get-Ausgabe 'docker' (@('exec', '-u', 'www-data', $Name, 'php', 'artisan', 'intranet:konto-anlegen') + $Angaben)
+    if ($null -eq $ausgabe) { return $false }
+    $datei = Join-Path (Get-Location).Path 'einmal-passwort.txt'
+    $adresse = "http://localhost:$(Get-Port)"
+    $text = "EduKSX-Intranet: $adresse`n`n$ausgabe`n`nDiese Datei nach der ersten Anmeldung löschen.`n" -replace "`r?`n", [Environment]::NewLine
+    [System.IO.File]::WriteAllText($datei, $text, (New-Object System.Text.UTF8Encoding $true))
+    Write-Host "Das Einmal-Passwort steht in $datei. Nach der ersten Anmeldung löschen."
+    return $true
+}
+
+function Get-Port { return "$(Get-Ausgabe 'docker' @('compose', 'port', 'app', '80'))" -replace '^.*:', '' }
+
+# Erstes Konto und Beispiele, solange es noch kein Konto gibt; mit -Konto auch später
 function Initialize-Konto {
-    if ((Get-Ausgabe 'docker' @('exec', '-u', 'www-data', $Name, 'php', 'artisan', 'intranet:konten')) -ne '0') { return }
-    Write-Schritt 'Erstes Konto anlegen (Administration)'
-    $mail = (Read-Host 'E-Mail (leer = später)').Trim()
-    if ($mail) {
-        $anzeige = (Read-Host 'Name').Trim()
-        if (-not (Invoke-Artisan @('intranet:konto-anlegen', $mail, "--name=$anzeige", '--rolle=admin'))) { Write-Host 'Das Konto ist nicht angelegt. Das Script nochmals starten.' -ForegroundColor Yellow }
+    $leer = (Get-Ausgabe 'docker' @('exec', '-u', 'www-data', $Name, 'php', 'artisan', 'intranet:konten')) -eq '0'
+    if (-not $leer -and -not $Konto) { return }
+    Write-Schritt 'Konto anlegen (Administration)'
+    $angelegt = $true
+    if ($Konto) {
+        # Besteht das Konto schon, gibt es ein neues Einmal-Passwort
+        if (-not (Write-Konto @($Konto, '--zuruecksetzen'))) { $angelegt = Write-Konto @($Konto, '--rolle=admin') }
+    } else {
+        $mail = (Read-Host 'E-Mail (leer = später)').Trim()
+        if ($mail) { $angelegt = Write-Konto @($mail, "--name=$((Read-Host 'Name').Trim())", '--rolle=admin') }
     }
-    if (Read-Ja 'Beispielinhalte mit erfundenen Angaben anlegen?') {
+    if (-not $angelegt) { Write-Host 'Das Konto ist nicht angelegt. Stimmt die E-Mail? Das Script nochmals starten.' -ForegroundColor Yellow }
+    if ($leer -and ($Beispiele -or (-not $Konto -and (Read-Ja 'Beispielinhalte mit erfundenen Angaben anlegen?')))) {
         [void](Invoke-Artisan @('intranet:demo'))
     }
 }
@@ -254,8 +281,7 @@ try {
     Assert-NameFrei
     Publish-Intranet
     Initialize-Konto
-    $port = "$(Get-Ausgabe 'docker' @('compose', 'port', 'app', '80'))" -replace '^.*:', ''
-    Write-Schritt "Fertig: EduKSX-Intranet läuft auf http://localhost:$port"
+    Write-Schritt "Fertig: EduKSX-Intranet läuft auf http://localhost:$(Get-Port)"
 } catch {
     Write-Host "`nAbbruch: $($_.Exception.Message)" -ForegroundColor Red
     $ende = 1

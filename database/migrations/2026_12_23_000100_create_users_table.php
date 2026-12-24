@@ -19,6 +19,7 @@ return new class extends Migration
             $t->string('name', 120);
             $t->string('email', 254)->unique();
             $t->string('password');
+            $t->boolean('password_is_temporary');
             $t->string('role', 20);
             $t->json('groups');
             $t->timestamp('notifications_seen_at')->nullable();

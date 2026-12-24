@@ -362,6 +362,13 @@
         "via": "nach dem Einrichten"
     },
     {
+        "id": "password",
+        "path": "/passwort",
+        "label": "Passwort ändern",
+        "group": "Anmeldung",
+        "via": "im Menü beim eigenen Namen"
+    },
+    {
         "id": "step-up",
         "path": "/bestaetigen",
         "label": "Aktion bestätigen",

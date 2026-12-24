@@ -21,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property string $email
  * @property string $password
+ * @property bool $password_is_temporary
  * @property string $role
  * @property list<string> $groups
  * @property Carbon|null $notifications_seen_at
@@ -45,13 +46,14 @@ class User extends Authenticatable
     protected $hidden = ['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'];
 
     /** @var array<string, mixed> */
-    protected $attributes = ['groups' => '[]', 'lock_version' => 1];
+    protected $attributes = ['groups' => '[]', 'password_is_temporary' => true, 'lock_version' => 1];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'password' => 'hashed',
+            'password_is_temporary' => 'boolean',
             'groups' => 'array',
             'notifications_seen_at' => 'datetime',
             'two_factor_secret' => 'encrypted',

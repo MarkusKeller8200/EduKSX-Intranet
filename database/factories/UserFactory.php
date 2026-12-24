@@ -14,7 +14,7 @@ class UserFactory extends Factory
 
     public function definition(): array
     {
-        return ['name' => 'Test Person', 'email' => Str::lower(Str::random(12)).'@schule.example', 'password' => 'nur-fuer-tests-passwort', 'role' => 'editor', 'groups' => []];
+        return ['name' => 'Test Person', 'email' => Str::lower(Str::random(12)).'@schule.example', 'password' => 'nur-fuer-tests-passwort', 'password_is_temporary' => false, 'role' => 'editor', 'groups' => []];
     }
 
     public function role(string $role): static

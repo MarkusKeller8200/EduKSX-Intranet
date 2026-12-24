@@ -110,6 +110,12 @@ export default function AppLayout({
                                 detail={auth.user.role}
                                 items={[
                                     {
+                                        id: 'password',
+                                        label: 'Passwort ändern',
+                                        onSelect: () =>
+                                            router.visit('/passwort'),
+                                    },
+                                    {
                                         id: 'help',
                                         label: 'Hilfe',
                                         onSelect: () => router.visit('/hilfe'),

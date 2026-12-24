@@ -25,6 +25,7 @@ final class Dictionary
                 'name' => ['Name', DataClass::Personal],
                 'email' => ['E-Mail-Adresse (Anmeldename)', DataClass::Personal],
                 'password' => ['Passwort als Hash', DataClass::Secret],
+                'password_is_temporary' => ['Einmal-Passwort, beim ersten Anmelden zu ersetzen', DataClass::Internal],
                 'role' => ['Rolle in der Software', DataClass::Internal],
                 'groups' => ['Gruppen', DataClass::Personal, 'Bestimmen, welche Inhalte die Person sieht'],
                 'notifications_seen_at' => ['Glocke zuletzt geöffnet', DataClass::Personal, 'Nur der Zeitpunkt, keine gelesenen Inhalte'],

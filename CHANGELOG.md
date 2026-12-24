@@ -8,7 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- **Grundgerüst (#4):** Anmeldung mit lokalem Konto und Pflicht zum zweiten Faktor, Rollen und Zielgruppen, Darstellung hell und dunkel.
+- **Grundgerüst (#4):** Anmeldung mit lokalem Konto und Pflicht zum zweiten Faktor und zum
+  Ersetzen des Einmal-Passworts, Rollen und Zielgruppen, Darstellung hell und dunkel.
 - **Kommunikation (#5 bis #9):** Start mit Überblick, Mitteilungen, Termine mit Kalender, Pinnwand, Umfragen (anonym oder namentlich).
 - **Wissen (#10, #11, #12, #15):** Dokumente und Links, Handbuch mit Fassungen und Prüfdatum, Verzeichnis mit Notfallnummern,
   gemeinsame Suche und Glocke.

@@ -11,7 +11,9 @@ Mergen aus dem Script.
 2. holt `main` und bricht ab, wenn es eigene, nicht eingecheckte Änderungen gibt,
 3. baut das Image `eduksx-intranet:local`,
 4. ersetzt den Container `eduksx-intranet`; dabei entsteht zuerst eine Sicherung der Datenbank,
-5. legt beim ersten Mal das Administrationskonto an, zeigt das Einmal-Passwort und bietet Beispielinhalte an.
+5. legt beim ersten Mal das Administrationskonto an, schreibt das Einmal-Passwort nach `docker\einmal-passwort.txt` und bietet
+   Beispielinhalte an. Die Datei bleibt auf dem Rechner (steht in `.gitignore`); nach der ersten Anmeldung löschen.
+   Dort richtet man den zweiten Faktor ein und ersetzt das Einmal-Passwort durch ein eigenes.
 
 Startet der neue Stand nicht, läuft danach wieder der vorherige.
 
@@ -22,6 +24,8 @@ legen und die `.cmd` starten: Der Klon entsteht daneben im Ordner `EduKSX-Intran
 | --- | --- |
 | `intranet-aktualisieren.cmd -PullRequest 28` | diesen Pull Request vorschlagen |
 | `intranet-aktualisieren.cmd -OhneMerge` | nur `main` holen und ausrollen |
+| `intranet-aktualisieren.cmd -Konto name@schule.example` | Konto ohne Rückfrage anlegen; besteht es, neues Einmal-Passwort |
+| `intranet-aktualisieren.cmd -Beispiele` | mit `-Konto` beim ersten Mal: Beispielinhalte ohne Rückfrage |
 | `intranet-aktualisieren.cmd -Zweig <name>` | einen anderen Zweig ansehen, ohne zu mergen |
 
 Ohne Script, zum Beispiel unter Linux: `cd docker && docker compose up -d --build`, danach

@@ -43,11 +43,19 @@ final class Accounts
         $this->log('roles.changed', $user, ['from' => $previous, 'to' => $role]);
     }
 
+    /** Eigenes Passwort der Person; andere Sitzungen enden, die laufende erneuert der Controller. */
+    public function changePassword(User $user, string $password): void
+    {
+        $user->forceFill(['password' => $password, 'password_is_temporary' => false])->save();
+        $this->endSessions($user);
+        $this->log('password.changed', $user);
+    }
+
     /** Neues Passwort; der zweite Faktor wird beim nächsten Anmelden neu eingerichtet und alle Sitzungen enden. */
     public function reset(User $user): string
     {
         $password = $this->password();
-        $user->forceFill(['password' => $password, 'two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null, 'disabled_at' => null])->save();
+        $user->forceFill(['password' => $password, 'password_is_temporary' => true, 'two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null, 'disabled_at' => null])->save();
         $this->endSessions($user);
         $this->log('password.reset', $user);
         $this->log('mfa.reset', $user);

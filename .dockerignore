@@ -14,3 +14,4 @@ storage/app/database
 **/.env
 **/*.sqlite
 tests
+**/einmal-passwort.txt

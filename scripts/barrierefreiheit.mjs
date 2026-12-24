@@ -58,6 +58,8 @@ async function check(name, scheme) {
         // Schriftzüge der Marke: Logos sind nach WCAG 1.4.3 vom Kontrast ausgenommen
         .exclude('[aria-label^="EduKSX"]')
         .exclude('[data-tone]')
+        // Eingebettete Fachanwendung: fremde Seite, hier nicht zu beheben
+        .exclude('iframe[sandbox]')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
     for (const v of result.violations) {
@@ -90,6 +92,15 @@ await page.fill('input[autocomplete=one-time-code]', totp(secret));
 await page.click('button[type=submit]');
 await page.waitForURL('**/wiederherstellungscodes');
 await check('Wiederherstellungscodes', 'hell');
+await page.goto(`${base}/`);
+await page.waitForURL('**/passwort');
+await check('Eigenes Passwort', 'hell');
+const own = page.locator('input[type=password]');
+await own.nth(0).fill(password);
+await own.nth(1).fill(`${password}-eigenes`);
+await own.nth(2).fill(`${password}-eigenes`);
+await page.click('button[type=submit]');
+await page.waitForURL(`${base}/`);
 
 // Seiten mit Platzhalter: den ersten passenden Link der Übersicht nehmen
 const details = {

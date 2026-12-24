@@ -68,7 +68,7 @@ export default function Users({
         setForm({
             title: 'Konto anlegen',
             description:
-                'Das Passwort erscheint danach einmal. Beim ersten Anmelden richtet die Person den zweiten Faktor ein.',
+                'Das Einmal-Passwort erscheint danach einmal. Beim ersten Anmelden richtet die Person den zweiten Faktor ein und setzt ein eigenes Passwort.',
             url: '/admin/konten',
             submit: 'Anlegen',
             fields: [

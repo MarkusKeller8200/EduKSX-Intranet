@@ -13,6 +13,7 @@ use App\Support\Today;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /** Mitteilungen, Termine, Pinnwand, Umfragen. */
@@ -81,7 +82,7 @@ final class CommunicationTest extends TestCase
         $this->post('/termine', [...$input, 'end_time' => '11:00'])->assertSessionHasNoErrors();
         $event = CalendarEvent::query()->firstOrFail();
         $this->assertSame($day, $event->ends_on);
-        $event->update(['external_id' => 'planner-1']);
+        $event->update(['external_id' => (string) Str::uuid7()]);
         $this->delete("/termine/{$event->id}")->assertSessionHasErrors('action');
         $this->assertSame(1, CalendarEvent::query()->count());
     }

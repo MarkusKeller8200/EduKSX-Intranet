@@ -219,7 +219,9 @@ return new class extends Migration
     private function table(string $name, Closure $columns, array $checks = []): void
     {
         Schema::create($name, function (Blueprint $t) use ($columns): void {
-            $t->uuid('id')->primary();
+            $t->uuid('id');
+            // Vor den Fremdschlüsseln: PostgreSQL braucht den Schlüssel für Verweise auf dieselbe Tabelle
+            $t->primary('id');
             $t->uuid('organization_id')->index();
             $columns($t);
             $t->integer('lock_version')->default(1);

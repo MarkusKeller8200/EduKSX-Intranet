@@ -55,6 +55,6 @@ class CreateAccountCommand extends Command
     {
         $this->info("Konto: {$email}");
         $this->line("Einmal-Passwort: {$password}");
-        $this->line('Es erscheint nur jetzt. Den zweiten Faktor richten Sie beim ersten Anmelden ein.');
+        $this->line('Beim ersten Anmelden richten Sie den zweiten Faktor ein und setzen ein eigenes Passwort.');
     }
 }

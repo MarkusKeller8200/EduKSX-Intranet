@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DocumentController;
@@ -47,6 +48,8 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function (): void {
     Route::post('/abmelden', [LoginController::class, 'destroy'])->name('logout')->withoutMiddleware('can:content.read');
     Route::get('/anmelden/wiederherstellungscodes', [TwoFactorController::class, 'codes'])->name('two-factor.codes');
+    Route::get('/passwort', [PasswordController::class, 'edit'])->name('password');
+    Route::post('/passwort', [PasswordController::class, 'update'])->middleware('throttle:10,1')->name('password.update');
     Route::get('/bestaetigen', [TwoFactorController::class, 'stepUp'])->name('step-up');
     Route::post('/bestaetigen', [TwoFactorController::class, 'confirmStepUp'])->middleware('throttle:10,1');
     Route::get('/sitemap', fn () => Inertia::render('sitemap'))->name('sitemap');
