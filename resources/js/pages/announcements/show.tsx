@@ -37,12 +37,19 @@ export default function AnnouncementPage({
                 .filter(Boolean)
                 .join(' · ')}
             actions={
-                can('content.write') ? (
+                a.editable ? (
                     <>
                         <Button
                             variant="outline"
                             onClick={() =>
-                                setForm(announcementForm(categories, groups, a))
+                                setForm(
+                                    announcementForm(
+                                        categories,
+                                        groups,
+                                        can('content.write'),
+                                        a,
+                                    ),
+                                )
                             }
                         >
                             Bearbeiten
@@ -61,10 +68,10 @@ export default function AnnouncementPage({
             {a.state === 'published' ? null : (
                 <Alert variant="info">
                     {a.state === 'draft'
-                        ? 'Entwurf: Nur die Redaktion sieht diese Mitteilung.'
+                        ? 'Entwurf: Nur die Verfasser:in und die Redaktion sehen diese Mitteilung.'
                         : a.state === 'planned'
-                          ? 'Geplant: Bis zum Erscheinen sieht nur die Redaktion diese Mitteilung.'
-                          : 'Abgelaufen: Nur die Redaktion sieht diese Mitteilung noch.'}
+                          ? 'Geplant: Bis zum Erscheinen sehen nur die Verfasser:in und die Redaktion diese Mitteilung.'
+                          : 'Abgelaufen: Nur die Verfasser:in und die Redaktion sehen diese Mitteilung noch.'}
                 </Alert>
             )}
             <div className="flex flex-wrap gap-2 empty:hidden">

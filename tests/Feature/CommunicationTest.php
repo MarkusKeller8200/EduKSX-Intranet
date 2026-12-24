@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Content\Handbook;
 use App\Models\Announcement;
 use App\Models\CalendarEvent;
 use App\Models\Pin;
@@ -56,6 +57,38 @@ final class CommunicationTest extends TestCase
         $this->get('/mitteilungen')->assertInertia(fn ($page) => $page->has('announcements', 0));
         $this->signIn('editor');
         $this->get('/mitteilungen')->assertInertia(fn ($page) => $page->has('announcements', 3));
+    }
+
+    public function test_staff_writes_and_changes_only_its_own(): void
+    {
+        $foreign = $this->announce([]);
+        $event = CalendarEvent::query()->create(['title' => 'Fremd', 'starts_on' => Today::date(), 'ends_on' => Today::date(), 'audience' => []]);
+        $page = Handbook::save(null, ['parent_id' => null, 'title' => 'Fremd', 'body' => 'Text', 'position' => 0, 'responsible' => null, 'review_on' => null], null);
+        $this->signIn('reader');
+        $input = ['title' => 'Eigene', 'body' => 'Text', 'audience' => ['lehrpersonen'], 'is_pinned' => true, 'publish' => 'draft'];
+        $this->post('/mitteilungen', $input)->assertSessionHasNoErrors();
+        $own = Announcement::query()->where('title', 'Eigene')->firstOrFail();
+        // Anheften bleibt der Redaktion; Entwurf und fremde Zielgruppe sieht die Verfasser:in trotzdem
+        $this->assertFalse($own->is_pinned);
+        $this->get("/mitteilungen/{$own->id}")->assertInertia(fn ($p) => $p->where('announcement.editable', true));
+        $this->get("/mitteilungen/{$foreign->id}")->assertInertia(fn ($p) => $p->where('announcement.editable', false));
+        $this->put("/mitteilungen/{$own->id}", [...$input, 'title' => 'Geändert', 'lock_version' => $own->lock_version])->assertSessionHasNoErrors();
+        $this->assertSame('Geändert', $own->refresh()->title);
+        $this->post('/termine', ['title' => 'Mein Termin', 'starts_on' => Today::date(), 'audience' => []])->assertSessionHasNoErrors();
+        $this->post('/handbuch', ['title' => 'Meine Seite', 'body' => 'Text', 'parent_id' => $page->id])->assertSessionHasNoErrors();
+
+        foreach (["/mitteilungen/{$foreign->id}" => $input, "/termine/{$event->id}" => ['title' => 'x', 'starts_on' => Today::date(), 'audience' => []], "/handbuch/{$page->id}" => ['title' => 'x', 'body' => 'x']] as $path => $data) {
+            $this->put($path, [...$data, 'lock_version' => 1])->assertSessionHasErrors('action');
+            $this->delete($path)->assertSessionHasErrors('action');
+        }
+        $this->assertModelExists($foreign);
+        $this->assertSame(['Fremd', 'Fremd'], [$event->refresh()->title, $page->refresh()->title]);
+
+        $this->signIn('reader');
+        $this->get("/mitteilungen/{$own->id}")->assertNotFound();
+        $this->signIn('editor');
+        $this->put("/mitteilungen/{$own->id}", [...$input, 'publish' => 'now', 'lock_version' => $own->lock_version])->assertSessionHasNoErrors();
+        $this->assertTrue($own->refresh()->is_pinned);
     }
 
     public function test_publishing_keeps_the_date_and_detects_parallel_changes(): void

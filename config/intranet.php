@@ -11,7 +11,7 @@ return [
     | nie im Browser angezeigt.
     */
     'documents' => [
-        'max_kilobytes' => 20 * 1024,
+        'max_kilobytes' => 100 * 1024,
         'types' => ['pdf', 'docx', 'xlsx', 'pptx', 'dotx', 'xltx', 'potx', 'odt', 'ods', 'odp', 'txt', 'csv', 'png', 'jpg', 'jpeg', 'webp', 'zip'],
     ],
 

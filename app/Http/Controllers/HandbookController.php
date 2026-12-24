@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Content\Handbook;
 use App\Models\HandbookPage;
 use App\Models\HandbookVersion;
+use App\Models\User;
 use App\Support\Today;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -21,16 +23,16 @@ class HandbookController extends Controller
         return Inertia::render('handbook', ['tree' => Handbook::tree(), 'page' => null, 'version' => null, 'versions' => [], 'today' => Today::date()]);
     }
 
-    public function show(string $page): Response
+    public function show(#[CurrentUser] User $user, string $page): Response
     {
-        return $this->render(HandbookPage::query()->findOrFail($page), null);
+        return $this->render(HandbookPage::query()->findOrFail($page), null, $user);
     }
 
-    public function version(string $page, int $number): Response
+    public function version(#[CurrentUser] User $user, string $page, int $number): Response
     {
         $model = HandbookPage::query()->findOrFail($page);
 
-        return $this->render($model, $model->versions()->where('version_number', $number)->firstOrFail());
+        return $this->render($model, $model->versions()->where('version_number', $number)->firstOrFail(), $user);
     }
 
     public function store(Request $request): RedirectResponse
@@ -40,9 +42,10 @@ class HandbookController extends Controller
         return redirect("/handbuch/{$page->id}")->with('status', 'Die Seite ist angelegt.');
     }
 
-    public function update(Request $request, string $page): RedirectResponse
+    public function update(Request $request, #[CurrentUser] User $user, string $page): RedirectResponse
     {
         $model = HandbookPage::query()->findOrFail($page);
+        $model->assertEditableBy($user);
         $data = $this->validated($request);
         $model->assertLockVersion($request->input('lock_version'));
         Handbook::save($model, ...$data);
@@ -50,9 +53,10 @@ class HandbookController extends Controller
         return redirect("/handbuch/{$model->id}")->with('status', 'Die Seite ist gespeichert.');
     }
 
-    public function destroy(string $page): RedirectResponse
+    public function destroy(#[CurrentUser] User $user, string $page): RedirectResponse
     {
         $model = HandbookPage::query()->findOrFail($page);
+        $model->assertEditableBy($user);
         if (HandbookPage::query()->where('parent_id', $model->id)->exists()) {
             throw ValidationException::withMessages(['action' => 'Diese Seite hat Unterseiten. Bitte zuerst diese verschieben oder löschen.']);
         }
@@ -61,11 +65,11 @@ class HandbookController extends Controller
         return redirect('/handbuch')->with('status', 'Die Seite ist gelöscht.');
     }
 
-    private function render(HandbookPage $page, ?HandbookVersion $version): Response
+    private function render(HandbookPage $page, ?HandbookVersion $version, User $user): Response
     {
         return Inertia::render('handbook', [
             'tree' => Handbook::tree(), 'today' => Today::date(),
-            'page' => [...$page->only(['id', 'parent_id', 'title', 'body', 'position', 'responsible', 'review_on', 'version_number', 'lock_version']), 'updated_at' => $page->updated_at?->toIso8601String()],
+            'page' => [...$page->only(['id', 'parent_id', 'title', 'body', 'position', 'responsible', 'review_on', 'version_number', 'lock_version']), 'updated_at' => $page->updated_at?->toIso8601String(), 'editable' => $page->isEditableBy($user)],
             'version' => $version?->only(['version_number', 'title', 'body']),
             'versions' => $page->versions()->with('author')->get()->map(fn (HandbookVersion $v): array => ['version_number' => $v->version_number, 'change_note' => $v->change_note, 'created_at' => $v->created_at?->toIso8601String(), 'author' => $v->author?->name]),
         ]);

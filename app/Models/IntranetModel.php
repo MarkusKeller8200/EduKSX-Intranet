@@ -6,6 +6,7 @@ use App\Models\Concerns\BelongsToOrganization;
 use App\Models\Concerns\TracksEditor;
 use EduKSX\Core\Data\RecordsDataChanges;
 use EduKSX\Core\Eloquent\OptimisticLocking;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -15,6 +16,7 @@ use Illuminate\Support\Carbon;
  *
  * @property string $id
  * @property string $organization_id
+ * @property string|null $created_by_id
  * @property int $lock_version
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -27,4 +29,17 @@ abstract class IntranetModel extends Model
 
     /** @var array<string, mixed> */
     protected $attributes = ['lock_version' => 1];
+
+    /** Eigene Beiträge ändert die Person selbst, fremde nur die Redaktion. */
+    public function isEditableBy(User $user): bool
+    {
+        return $this->created_by_id === $user->id || $user->can('content.write');
+    }
+
+    public function assertEditableBy(User $user): void
+    {
+        if (! $this->isEditableBy($user)) {
+            throw new AuthorizationException('Diesen Beitrag kann nur ändern, wer ihn verfasst hat, oder die Redaktion.');
+        }
+    }
 }

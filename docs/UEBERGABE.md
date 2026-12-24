@@ -1,17 +1,18 @@
 # Übergabe an einen neuen Chat – EduKSX-Intranet
 
-Stand: **2026-12-24 (04:00)** – alle Bereiche auf `main` und im Beta-Test, Kalender-Abo im Pull Request, noch kein Release.
+Stand: **2026-12-24 (11:50)** – alle Bereiche auf `main` und im Beta-Test, Schreibrechte, Fristen und Dateigrösse im Pull Request, noch kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Start nächster Chat (Übergabe 2026-12-24, 04:00)
+## Start nächster Chat (Übergabe 2026-12-24, 11:50)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → [KONZEPT-INTRANET.md](KONZEPT-INTRANET.md).
 
 **Stand Code und CI**
 
-- `main` = `87bd23e` (ganzes Portal, PR 28). Der Zweig `claude/project-thread-5f21j6` enthält das Kalender-Abo (#24) und die Entscheide F1 bis F12.
+- `main` = `e08a39a` (Portal PR 28, Kalender-Abo PR 30). Der Zweig `claude/project-thread-5f21j6` enthält #32, #33 und die Entscheide
+  F13 bis F21.
 - Kein Release. Nächstes nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check`; Image und Barrierefreiheit laufen in GitHub Actions, sobald der Pull Request «Bereit zur Prüfung» ist.
 
@@ -22,13 +23,16 @@ danach wird er geschlossen.
 | #4 bis #18 | 0.1.0 bis 0.5.0 | Im Test | Umfang aus dem Konzept, Testliste je Issue |
 | #2 | 0.1.0 – Grundgerüst | `triage` | DSFA bzw. Vorabkontrolle klären |
 | #26 | 0.5.0 – Betrieb | `triage` | Anmeldung über EduKSX-Ident vor dem Echtbetrieb |
-| #24 | Verbesserungen | in Arbeit, nach dem Merge Im Test | Kalender-Abo, Testliste im Issue |
-| #19 bis #22 | Funktionen | `triage` | entschieden: nicht im Intranet; Schliessen entscheidet Projektverantwortliche:r |
+| #24 | Verbesserungen | Im Test | Kalender-Abo, Testliste im Issue |
+| #32, #33 | Verbesserungen | in Arbeit, nach dem Merge Im Test | Schreibrechte; Löschfrist und Dateigrösse |
+| #34, #36 | Funktionen | `triage` | Lesebestätigung bei Weisungen; Suche über Module (mit EduKSX-Ident) |
+| #35 | Verbesserungen | `triage` | Verzeichnis als Excel-Datei, Bibliothek klären |
+| #19 bis #22 | Funktionen | `triage` | entschieden: nicht im Intranet; bleiben offen, #22 ausdrücklich |
 | #23 | Verbesserungen | `triage` | weitere Sprachen, bleibt als Idee |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
-**Aufgaben für die nächste Version:** Antworten F13 bis F21 nachführen, sobald sie da sind (siehe Entscheide).
+**Aufgaben für die nächste Version:** #34 bis #36 nach Freigabe. Alle Fragen F1 bis F21 sind entschieden.
 
 **Abgelegte Dateien aus Chats:** [entscheide/2026-12-24-offene-fragen.md](entscheide/2026-12-24-offene-fragen.md)
 
@@ -63,7 +67,7 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 - Architektur und sek-intranet gelesen, Blueprint angewendet, Konzept, Meilensteine und Issues angelegt.
 - #4 bis #18 umgesetzt; im Container mit Browser geprüft (Abläufe, Handy, dunkel, Barrierefreiheit), Script mit PowerShell 7 geprüft.
 - PR 28 gemergt, erster Start auf Windows bestätigt. Fragen F1 bis F12 entschieden, Kalender-Abo (#24) umgesetzt.
-- Offen: Fragen F13 bis F21.
+- PR 30 gemergt. F13 bis F21 entschieden, #32 und #33 umgesetzt.
 
 ## Entscheide
 

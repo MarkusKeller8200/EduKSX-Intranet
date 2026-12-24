@@ -2,6 +2,7 @@ import type { FooterLink } from '@eduksx/ui';
 
 export type Rule =
     | 'participation.write'
+    | 'content.create'
     | 'content.write'
     | 'resources.write'
     | 'catalogs.write'

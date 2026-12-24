@@ -24,6 +24,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Schreibrechte (#32):** Alle Mitarbeitenden schreiben Mitteilungen, Termine und Handbuchseiten und ändern die eigenen. Fremde
+  Beiträge ändert und anheften darf nur die Redaktion.
+- **Löschfrist und Dateigrösse (#33):** Mitteilungen und Termine verschwinden nach 1 Jahr statt nach 2, Dokumente dürfen bis 100 MB
+  gross sein.
 - **Einstellungen auf GitHub (#25):** Das Secret `BLUEPRINT_ADMIN_TOKEN` ist eingetragen, «Einstellungen anwenden» hat
   Rulesets, Actions-Richtlinie, Umgebungen und Dependabot gesetzt. Die Einstellungen von Hand sind erledigt und in
   `.github/blueprint.toml` unter `von_hand_erledigt` festgehalten.

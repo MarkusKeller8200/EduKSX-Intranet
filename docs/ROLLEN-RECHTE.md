@@ -9,8 +9,9 @@
 | `announcements.write` | Mitteilungen veröffentlichen (andere Module) | `intranet:announcements.write` | normal |  | ✓ | ✓ | ✓ |
 | `apps.write` | Fachanwendungen und EduKSX-Module verbinden | `intranet:apps.admin` | privileged |  |  | ✓ | ✓ |
 | `catalogs.write` | Gruppen, Kategorien und Standorte pflegen | `intranet:catalogs.admin` | privileged |  |  | ✓ | ✓ |
+| `content.create` | Mitteilungen, Termine und Handbuchseiten schreiben, eigene ändern | `intranet:content.write` | normal | ✓ | ✓ | ✓ | ✓ |
 | `content.read` | Inhalte der eigenen Zielgruppen lesen | `intranet:content.read` | normal | ✓ | ✓ | ✓ | ✓ |
-| `content.write` | Mitteilungen, Termine, Umfragen, Dokumente, Handbuch und Verzeichnis pflegen | `intranet:content.write` | normal |  | ✓ | ✓ | ✓ |
+| `content.write` | Alle Inhalte pflegen: Mitteilungen, Termine, Umfragen, Dokumente, Handbuch und Verzeichnis | `intranet:content.write` | normal |  | ✓ | ✓ | ✓ |
 | `events.read` | Termine ohne Zielgruppe lesen (andere Module) | `intranet:events.read` | normal | ✓ | ✓ | ✓ | ✓ |
 | `participation.write` | Pinnwand, Umfragen und Reservationen nutzen | `intranet:participation.write` | normal | ✓ | ✓ | ✓ | ✓ |
 | `persons.read_sensitive` | Auskunft: Angaben zu einer Person zusammenstellen | `intranet:persons.read` | privileged, besonders schützenswert |  |  | ✓ | – |

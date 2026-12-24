@@ -1,8 +1,7 @@
 # Offene Fragen zum Intranet, gesammelt am 2026-12-24
 
 Auftrag: «Fragen entscheidest du selber und sammelst diese auf, damit ich diese später entscheiden kann.» Jede Frage war
-vorläufig entschieden und so umgesetzt. Projektverantwortliche:r entscheidet sie seither einzeln; ohne Antwort bleibt es bei der
-vorläufigen Umsetzung. Status: Offen, In Arbeit, Im Test, Erledigt 🟢.
+vorläufig entschieden und so umgesetzt. Projektverantwortliche:r hat am 2026-12-24 alle entschieden (Spalte «Entscheid»). Status: Offen, In Arbeit, Im Test, Erledigt 🟢.
 
 ## A. Zuerst entscheiden (vor dem Echtbetrieb)
 
@@ -22,7 +21,7 @@ vorläufigen Umsetzung. Status: Offen, In Arbeit, Im Test, Erledigt 🟢.
 | F7 | Wohin gehören Geräteausgabe und Rücknahme? (#19) | nicht umgesetzt | Intranet oder eigenes Modul | nicht im Intranet: Die Angaben kommen später aus der Inventarisierung (z. B. Inventory360) über eine Schnittstelle (#19) | Erledigt 🟢 |
 | F8 | Wohin gehören Inspektionsmanager und Defektmeldung? (#20) | nicht umgesetzt | EduKSX-Flow oder Intranet | in EduKSX-Flow, das Intranet verlinkt (#20) | Erledigt 🟢 |
 | F9 | Wohin gehören Kurse und Wahlfächer? (#21) | nicht umgesetzt | Portal oder Planner | in EduKSX-Portal (#21) | Erledigt 🟢 |
-| F10 | Braucht es Serienbriefe? (#22) | nicht umgesetzt, Vorlagen lassen sich als Dokument ablegen | eigenes Modul | nein, Vorlagen unter «Dokumente» genügen (#22) | Erledigt 🟢 |
+| F10 | Braucht es Serienbriefe? (#22) | nicht umgesetzt, Vorlagen lassen sich als Dokument ablegen | eigenes Modul | nein, Vorlagen unter «Dokumente» genügen (#22 bleibt offen) | Erledigt 🟢 |
 | F11 | Weitere Sprachen? (#23) | nur Deutsch | Englisch oder Französisch ergänzen | nur Deutsch; #23 bleibt als Idee | Erledigt 🟢 |
 | F12 | Kalender abonnieren? (#24) | nicht umgesetzt, weil eine Abo-Adresse ohne Anmeldung lesbar ist | Abo mit geheimer Adresse je Konto | ja, nur Termine für alle, geheime Adresse je Konto (#24) | Im Test |
 
@@ -30,15 +29,15 @@ vorläufigen Umsetzung. Status: Offen, In Arbeit, Im Test, Erledigt 🟢.
 
 | Nr. | Frage | Vorläufig so umgesetzt | Andere Möglichkeit | Entscheid 2026-12-24 | Status |
 | --- | --- | --- | --- | --- | --- |
-| F13 | Wer darf Mitteilungen, Termine und Handbuch schreiben? | nur Redaktion und Administration | alle Lehrpersonen | – | Offen |
-| F14 | Soll man sehen, wer eine Mitteilung gelesen hat? | nein | Bestätigung nur bei Weisungen | – | Offen |
-| F15 | Sind Umfragen anonym? | Vorgabe anonym, Ergebnis nach Schluss und ab drei Teilnahmen; namentlich wählbar | immer namentlich | – | Offen |
-| F16 | Wer sieht, wer einen Raum reserviert hat? | alle sehen Name und Zeit, den Zweck nur die Person und die Redaktion | auch den Namen verbergen | – | Offen |
-| F17 | Wie lange bleiben Inhalte? | Mitteilungen und Termine 730 Tage, Umfragen und Reservationen 365, Pinnwand 30 nach Ablauf | andere Fristen in den Einstellungen | – | Offen |
-| F18 | E-Mail bei Neuem? | nein, die Glocke zeigt es | Zusammenfassung per E-Mail | – | Offen |
-| F19 | Verzeichnis als Excel-Datei? | CSV (öffnet in Excel) und Druckansicht | zusätzlich echtes Excel-Format, bräuchte eine weitere Bibliothek | – | Offen |
-| F20 | Soll die Suche auch andere EduKSX-Module durchsuchen? | nein, nur das Intranet; Module erscheinen im Menü | Suche über die API der Module, sobald diese sie anbieten | – | Offen |
-| F21 | Dateigrösse und Dateitypen? | bis 20 MB, Office, PDF, Bilder, Text, ZIP; kein Virenscanner | grössere Dateien oder Virenscanner im Betrieb | – | Offen |
+| F13 | Wer darf Mitteilungen, Termine und Handbuch schreiben? | nur Redaktion und Administration | alle Lehrpersonen | alle Mitarbeitenden, eigene Beiträge ändern sie selbst, die Redaktion alle (#32) | Im Test |
+| F14 | Soll man sehen, wer eine Mitteilung gelesen hat? | nein | Bestätigung nur bei Weisungen | nur bei Weisungen, mit Klick auf «Gelesen» (#34, noch nicht umgesetzt) | Offen |
+| F15 | Sind Umfragen anonym? | Vorgabe anonym, Ergebnis nach Schluss und ab drei Teilnahmen; namentlich wählbar | immer namentlich | anonym als Vorgabe, namentlich wählbar | Erledigt 🟢 |
+| F16 | Wer sieht, wer einen Raum reserviert hat? | alle sehen Name und Zeit, den Zweck nur die Person und die Redaktion | auch den Namen verbergen | alle sehen Name und Zeit, den Zweck nur die Person und die Redaktion | Erledigt 🟢 |
+| F17 | Wie lange bleiben Inhalte? | Mitteilungen und Termine 730 Tage, Umfragen und Reservationen 365, Pinnwand 30 nach Ablauf | andere Fristen in den Einstellungen | Mitteilungen und Termine 365 Tage, übrige wie umgesetzt (#33) | Im Test |
+| F18 | E-Mail bei Neuem? | nein, die Glocke zeigt es | Zusammenfassung per E-Mail | nein, die Glocke genügt | Erledigt 🟢 |
+| F19 | Verzeichnis als Excel-Datei? | CSV (öffnet in Excel) und Druckansicht | zusätzlich echtes Excel-Format, bräuchte eine weitere Bibliothek | zusätzlich Excel (#35, noch nicht umgesetzt) | Offen |
+| F20 | Soll die Suche auch andere EduKSX-Module durchsuchen? | nein, nur das Intranet; Module erscheinen im Menü | Suche über die API der Module, sobald diese sie anbieten | später, mit EduKSX-Ident (#36) | Offen |
+| F21 | Dateigrösse und Dateitypen? | bis 20 MB, Office, PDF, Bilder, Text, ZIP; kein Virenscanner | grössere Dateien oder Virenscanner im Betrieb | bis 100 MB, gleiche Dateitypen, ohne Virenscanner (#33) | Im Test |
 
 ## D. Hinweise zum Projekt
 

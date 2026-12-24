@@ -36,7 +36,8 @@ return [
             'content.read' => ['scope_action' => 'read', 'label' => 'Inhalte der eigenen Zielgruppen lesen'],
             'events.read' => ['scope_action' => 'read', 'label' => 'Termine ohne Zielgruppe lesen (andere Module)'],
             'participation.write' => ['scope_action' => 'write', 'label' => 'Pinnwand, Umfragen und Reservationen nutzen'],
-            'content.write' => ['scope_action' => 'write', 'label' => 'Mitteilungen, Termine, Umfragen, Dokumente, Handbuch und Verzeichnis pflegen'],
+            'content.create' => ['scope_action' => 'write', 'label' => 'Mitteilungen, Termine und Handbuchseiten schreiben, eigene ändern'],
+            'content.write' => ['scope_action' => 'write', 'label' => 'Alle Inhalte pflegen: Mitteilungen, Termine, Umfragen, Dokumente, Handbuch und Verzeichnis'],
             'announcements.write' => ['scope_action' => 'write', 'label' => 'Mitteilungen veröffentlichen (andere Module)'],
             'resources.write' => ['scope_action' => 'write', 'label' => 'Räume und Geräte pflegen, Anfragen entscheiden'],
             'catalogs.write' => ['scope_action' => 'admin', 'label' => 'Gruppen, Kategorien und Standorte pflegen'],
@@ -47,7 +48,7 @@ return [
             'persons.read_sensitive' => ['scope_action' => 'read', 'label' => 'Auskunft: Angaben zu einer Person zusammenstellen', 'class' => 'privileged', 'sensitive' => true],
         ],
         'roles' => [
-            'reader' => ['content.read', 'events.read', 'participation.write'],
+            'reader' => ['content.read', 'events.read', 'participation.write', 'content.create'],
             'editor' => ['reader', 'content.write', 'announcements.write', 'resources.write'],
             'admin' => ['editor', 'catalogs.write', 'apps.write', 'administration.access', 'users.manage', 'settings.write', 'persons.read_sensitive'],
         ],

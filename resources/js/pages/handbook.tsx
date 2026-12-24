@@ -36,6 +36,7 @@ type PageDetail = {
     version_number: number;
     lock_version: number;
     updated_at: string;
+    editable: boolean;
 };
 type Version = {
     version_number: number;
@@ -139,7 +140,7 @@ export default function Handbook({
                             Drucken
                         </Button>
                     ) : null}
-                    {can('content.write') && page && !version ? (
+                    {can('content.create') && page && !version ? (
                         <>
                             <Button
                                 variant="outline"
@@ -147,20 +148,26 @@ export default function Handbook({
                             >
                                 Unterseite
                             </Button>
-                            <Button onClick={() => edit(page)}>
-                                Bearbeiten
-                            </Button>
-                            <DeleteButton
-                                itemKind="Seite"
-                                itemName={page.title}
-                                consequence="Auch alle früheren Fassungen werden gelöscht."
-                                onDelete={() =>
-                                    router.delete(`/handbuch/${page.id}`)
-                                }
-                            />
+                            {page.editable ? (
+                                <>
+                                    <Button onClick={() => edit(page)}>
+                                        Bearbeiten
+                                    </Button>
+                                    <DeleteButton
+                                        itemKind="Seite"
+                                        itemName={page.title}
+                                        consequence="Auch alle früheren Fassungen werden gelöscht."
+                                        onDelete={() =>
+                                            router.delete(
+                                                `/handbuch/${page.id}`,
+                                            )
+                                        }
+                                    />
+                                </>
+                            ) : null}
                         </>
                     ) : null}
-                    {can('content.write') && !page ? (
+                    {can('content.create') && !page ? (
                         <Button onClick={() => edit(null)}>
                             Seite anlegen
                         </Button>

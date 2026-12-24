@@ -20,6 +20,7 @@ export type AnnouncementDetail = Announcement & {
     body: string;
     category_id: string | null;
     author: string | null;
+    editable: boolean;
     lock_version: number;
 };
 

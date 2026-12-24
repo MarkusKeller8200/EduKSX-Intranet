@@ -23,7 +23,7 @@ werden, steht im [Verzeichnis der Bearbeitungen](DATENSCHUTZ-VERZEICHNIS.md).
 
 | Risiko | Wahrscheinlichkeit | Schwere | Massnahmen | Restrisiko | Status |
 | --- | --- | --- | --- | --- | --- |
-| Heikle Angaben in Texten und Dateien (Personelles, Lernende, Gesundheit) | mittel | hoch | Hinweise in Formularen und Handbuch, Löschen durch Redaktion; Weisung der Schule nötig | mittel | Offen |
+| Heikle Angaben in Texten und Dateien (Personelles, Lernende, Gesundheit) | mittel | hoch | Hinweise in Formularen und Handbuch, Löschen durch Redaktion; Weisung der Schule nötig, zumal alle Mitarbeitenden veröffentlichen (#32) | mittel | Offen |
 | Zugriff mit gestohlenem Konto | mittel | mittel | zweiter Faktor für alle, erneute Bestätigung für heikle Aktionen | tief | Im Test |
 | Inhalt an falsche Zielgruppe | mittel | mittel | Zielgruppe im Formular und am Inhalt sichtbar, Prüfung auf dem Server, Tests | tief | Im Test |
 | Überwachung von Mitarbeitenden | tief | mittel | keine Auswertung je Person, kein Leseprotokoll | tief | Im Test |
