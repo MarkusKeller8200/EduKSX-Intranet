@@ -1,0 +1,80 @@
+import { router } from '@inertiajs/react';
+import { Alert, Button, DeleteButton, Markdown } from '@eduksx/ui';
+import { useState } from 'react';
+import FormDialog from '@/components/form-dialog';
+import type { FormSpec } from '@/components/form-dialog';
+import { AudienceBadges, CategoryBadge } from '@/components/labels';
+import AppLayout from '@/layouts/app-layout';
+import { announcementForm } from '@/lib/announcement-form';
+import { dateTime, day } from '@/lib/format';
+import { useCan } from '@/lib/use-can';
+import type {
+    AnnouncementDetail,
+    CategoryChoice,
+    Choice,
+} from '@/types/intranet';
+
+export default function AnnouncementPage({
+    announcement: a,
+    categories,
+    groups,
+}: {
+    announcement: AnnouncementDetail;
+    categories: CategoryChoice[];
+    groups: Choice[];
+}) {
+    const can = useCan();
+    const [form, setForm] = useState<FormSpec | null>(null);
+
+    return (
+        <AppLayout
+            title={a.title}
+            description={[
+                a.published_at ? dateTime(a.published_at) : 'Entwurf',
+                a.author,
+                a.expires_on ? `sichtbar bis ${day(a.expires_on)}` : null,
+            ]
+                .filter(Boolean)
+                .join(' · ')}
+            actions={
+                can('content.write') ? (
+                    <>
+                        <Button
+                            variant="outline"
+                            onClick={() =>
+                                setForm(announcementForm(categories, groups, a))
+                            }
+                        >
+                            Bearbeiten
+                        </Button>
+                        <DeleteButton
+                            itemKind="Mitteilung"
+                            itemName={a.title}
+                            onDelete={() =>
+                                router.delete(`/mitteilungen/${a.id}`)
+                            }
+                        />
+                    </>
+                ) : undefined
+            }
+        >
+            {a.state === 'published' ? null : (
+                <Alert variant="info">
+                    {a.state === 'draft'
+                        ? 'Entwurf: Nur die Redaktion sieht diese Mitteilung.'
+                        : a.state === 'planned'
+                          ? 'Geplant: Bis zum Erscheinen sieht nur die Redaktion diese Mitteilung.'
+                          : 'Abgelaufen: Nur die Redaktion sieht diese Mitteilung noch.'}
+                </Alert>
+            )}
+            <div className="flex flex-wrap gap-2 empty:hidden">
+                <CategoryBadge category={a.category} />
+                <AudienceBadges audience={a.audience} groups={groups} />
+            </div>
+            <article className="max-w-3xl">
+                <Markdown source={a.body} />
+            </article>
+            <FormDialog form={form} onClose={() => setForm(null)} />
+        </AppLayout>
+    );
+}

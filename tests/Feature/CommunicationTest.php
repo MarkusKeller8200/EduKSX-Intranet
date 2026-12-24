@@ -1,0 +1,161 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Announcement;
+use App\Models\CalendarEvent;
+use App\Models\Pin;
+use App\Models\Poll;
+use App\Models\PollParticipation;
+use App\Models\User;
+use App\Support\BaseData;
+use App\Support\Today;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+/** Mitteilungen, Termine, Pinnwand, Umfragen. */
+final class CommunicationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        app(BaseData::class)->install();
+    }
+
+    /** @param  array<string, mixed>  $data */
+    private function announce(array $data = []): Announcement
+    {
+        return Announcement::query()->create(['title' => 'Titel', 'body' => 'Text', 'audience' => [], 'is_pinned' => false, 'published_at' => now()->subHour(), ...$data]);
+    }
+
+    public function test_audience_limits_who_sees_an_announcement(): void
+    {
+        $all = $this->announce(['title' => 'Für alle']);
+        $teachers = $this->announce(['title' => 'Nur Lehrpersonen', 'audience' => ['lehrpersonen']]);
+        $this->signIn('reader', ['hausdienst']);
+        $this->get('/mitteilungen')->assertInertia(fn ($page) => $page->has('announcements', 1)->where('announcements.0.id', $all->id));
+        $this->get("/mitteilungen/{$teachers->id}")->assertNotFound();
+        $this->getJson("/api/v1/announcements/{$teachers->id}")->assertNotFound();
+        $this->get('/suche?q=lehrpersonen')->assertInertia(fn ($page) => $page->where('results', fn ($results) => ! str_contains((string) json_encode($results), 'Nur Lehrpersonen')));
+
+        $this->signIn('reader', ['lehrpersonen']);
+        $this->get('/mitteilungen')->assertInertia(fn ($page) => $page->has('announcements', 2));
+    }
+
+    public function test_drafts_planned_and_expired_stay_with_the_editorial(): void
+    {
+        $this->announce(['published_at' => null]);
+        $this->announce(['published_at' => now()->addDay()]);
+        $this->announce(['expires_on' => Carbon::parse(Today::date())->subDay()->toDateString()]);
+        $this->signIn('reader');
+        $this->get('/mitteilungen')->assertInertia(fn ($page) => $page->has('announcements', 0));
+        $this->signIn('editor');
+        $this->get('/mitteilungen')->assertInertia(fn ($page) => $page->has('announcements', 3));
+    }
+
+    public function test_publishing_keeps_the_date_and_detects_parallel_changes(): void
+    {
+        $this->signIn('editor');
+        $input = ['title' => 'Neu', 'body' => '**Text**', 'category_id' => null, 'audience' => [], 'is_pinned' => true, 'publish' => 'now'];
+        $this->post('/mitteilungen', $input)->assertSessionHasNoErrors();
+        $model = Announcement::query()->firstOrFail();
+        $before = $model->published_at;
+        $this->travel(2)->hours();
+        $this->put("/mitteilungen/{$model->id}", [...$input, 'title' => 'Korrigiert', 'lock_version' => $model->lock_version])->assertSessionHasNoErrors();
+        $this->assertTrue($before?->equalTo($model->refresh()->published_at));
+        $this->put("/mitteilungen/{$model->id}", [...$input, 'title' => 'Veraltet', 'lock_version' => $model->lock_version - 1]);
+        $this->assertSame('Korrigiert', $model->refresh()->title);
+        $this->post('/mitteilungen', [...$input, 'audience' => ['gibt-es-nicht']])->assertSessionHasErrors('audience.0');
+    }
+
+    public function test_events_check_times_and_planner_events_are_read_only(): void
+    {
+        $this->signIn('editor');
+        $day = now()->addDays(3)->toDateString();
+        $input = ['title' => 'Sitzung', 'category_id' => null, 'audience' => [], 'starts_on' => $day, 'start_time' => '10:00', 'end_time' => '09:00'];
+        $this->post('/termine', $input)->assertSessionHasErrors('end_time');
+        $this->post('/termine', [...$input, 'end_time' => '11:00'])->assertSessionHasNoErrors();
+        $event = CalendarEvent::query()->firstOrFail();
+        $this->assertSame($day, $event->ends_on);
+        $event->update(['external_id' => 'planner-1']);
+        $this->delete("/termine/{$event->id}")->assertSessionHasErrors('action');
+        $this->assertSame(1, CalendarEvent::query()->count());
+    }
+
+    public function test_pins_belong_to_their_author(): void
+    {
+        $this->signIn('reader');
+        $input = ['title' => 'Suche Fahrrad', 'body' => 'Text', 'category_id' => null, 'location_id' => null, 'expires_on' => now()->addDays(10)->toDateString()];
+        $this->post('/pinnwand', $input)->assertSessionHasNoErrors();
+        $this->post('/pinnwand', [...$input, 'expires_on' => now()->addYear()->toDateString()])->assertSessionHasErrors('expires_on');
+        $pin = Pin::query()->firstOrFail();
+
+        $this->signIn('reader');
+        $this->put("/pinnwand/{$pin->id}", [...$input, 'title' => 'Fremd', 'lock_version' => $pin->lock_version])->assertSessionHasErrors('action');
+        $this->delete("/pinnwand/{$pin->id}")->assertSessionHasErrors('action');
+        $this->post("/pinnwand/{$pin->id}/kommentare", ['comment' => 'Ich habe eines.'])->assertSessionHasNoErrors();
+        $this->get('/pinnwand')->assertInertia(fn ($page) => $page->has('pins.0.comments', 1)->where('pins.0.own', false));
+
+        $this->signIn('editor');
+        $this->delete("/pinnwand/{$pin->id}")->assertSessionHasNoErrors();
+        $this->assertSame(0, DB::table('pin_comments')->count());
+    }
+
+    public function test_anonymous_poll_never_links_person_and_answer(): void
+    {
+        $this->signIn('editor');
+        $this->post('/umfragen', ['title' => 'Thema?', 'options' => "A\nB\nA", 'is_anonymous' => true, 'is_multiple' => false, 'closes_on' => now()->addDays(5)->toDateString(), 'audience' => []])->assertSessionHasNoErrors();
+        $poll = Poll::query()->with('options')->firstOrFail();
+        $this->assertCount(2, $poll->options);
+        $option = $poll->options->firstOrFail();
+
+        $voter = $this->signIn('reader');
+        $this->post("/umfragen/{$poll->id}/stimme", ['options' => $poll->options->pluck('id')->all()])->assertSessionHasErrors('options');
+        $this->post("/umfragen/{$poll->id}/stimme", ['options' => [$option->id]])->assertSessionHasNoErrors();
+        $this->post("/umfragen/{$poll->id}/stimme", ['options' => [$option->id]])->assertSessionHasErrors('action');
+
+        $this->assertSame(1, $option->refresh()->vote_count);
+        $this->assertNull(PollParticipation::query()->where('user_id', $voter->id)->firstOrFail()->option_ids);
+        $traces = (string) json_encode([DB::table('poll_participations')->get(), DB::table('data_changes')->where('subject_type', 'poll_participations')->get()]);
+        $this->assertStringNotContainsString($option->id, $traces);
+        $this->assertSame(0, DB::table('data_changes')->where('subject_type', 'poll_options')->where('action', 'updated')->count());
+        $this->assertSame(1, $option->lock_version);
+
+        // offen: niemand sieht das Ergebnis; geschlossen: erst ab drei Teilnahmen
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->has('poll.results.hidden'));
+        $this->signIn('editor');
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->has('poll.results.hidden'));
+        $this->post("/umfragen/{$poll->id}/schliessen")->assertSessionHasNoErrors();
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->has('poll.results.hidden'));
+        User::factory()->count(2)->create()->each(fn (User $u) => PollParticipation::query()->create(['poll_id' => $poll->id, 'user_id' => $u->id, 'option_ids' => null]));
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->where('poll.results.options.0.votes', 1)->where('poll.results.options.0.names', null));
+    }
+
+    public function test_named_poll_shows_names_to_the_editorial_only(): void
+    {
+        $this->signIn('editor');
+        $this->post('/umfragen', ['title' => 'Tag?', 'options' => "Freitag\nSamstag", 'is_anonymous' => false, 'is_multiple' => true, 'closes_on' => now()->addDays(5)->toDateString(), 'audience' => []]);
+        $poll = Poll::query()->with('options')->firstOrFail();
+        $this->signIn('reader');
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->has('poll.results.hidden'));
+        $this->post("/umfragen/{$poll->id}/stimme", ['options' => $poll->options->pluck('id')->all()])->assertSessionHasNoErrors();
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->where('poll.results.options.1.votes', 1)->where('poll.results.options.1.names', null));
+        $this->signIn('editor');
+        $this->get("/umfragen/{$poll->id}")->assertInertia(fn ($page) => $page->has('poll.results.options.1.names', 1));
+    }
+
+    public function test_bell_counts_until_it_is_opened(): void
+    {
+        $this->announce();
+        $user = $this->signIn('reader');
+        $this->get('/')->assertInertia(fn ($page) => $page->where('auth.notifications.0.unread', true));
+        $this->travel(1)->minutes();
+        $this->post('/benachrichtigungen/gesehen');
+        $user->refresh();
+        $this->get('/')->assertInertia(fn ($page) => $page->where('auth.notifications.0.unread', false));
+    }
+}

@@ -1,19 +1,22 @@
-# Datenschutz – EduKSX-Intranet
+# Datenschutz – EduKSX-Flow
 
 Arbeitsgrundlage für den Datenschutz in diesem Projekt (aus der Start-Checkliste des GitHub-Blueprints). Sie hält
 fest, was zu klären ist – sie ist **keine Aussage, dass das Projekt datenschutzkonform ist**. Jeder Punkt startet mit
 Status **OFFEN** und wird erst nach Klärung durch Projektverantwortliche:r auf **BESCHLOSSEN** gesetzt (mit Datum und
 Quelle bzw. Entscheid).
 
-| Grundlage         | Wert                |
-| ----------------- | ------------------- |
-| Daten             | Personendaten       |
-| Schutzbedarf      | vertraulich         |
-| Anwendbares Recht | IDG (Kanton Zürich) |
+| Grundlage         | Wert                    |
+| ----------------- | ----------------------- |
+| Daten             | besonders schützenswert |
+| Schutzbedarf      | vertraulich             |
+| Anwendbares Recht | IDG (Kanton Zürich)     |
 
 Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
-> **DSFA bzw. Vorabkontrolle:** Wegen der Bearbeitung durch ein öffentliches Organ ist zu klären, ob eine Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nötig ist – dazu gibt es das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären».
+> **DSFA bzw. Vorabkontrolle:** Wegen besonders schützenswerter Daten ist zu klären, ob eine Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nötig ist – dazu gibt es das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären».
+
+Ausgearbeitet in [DATENSCHUTZ-VERZEICHNIS](DATENSCHUTZ-VERZEICHNIS.md), [DATENSCHUTZ-FOLGENABSCHAETZUNG](DATENSCHUTZ-FOLGENABSCHAETZUNG.md)
+und [NACHWEIS-ISMS](NACHWEIS-ISMS.md) (Entwürfe vom 24.12.2026, nicht durch eine Fachperson geprüft).
 
 ## 1. Datenfluss
 

@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Privacy;
+
+use App\Models\Announcement;
+use App\Models\CalendarEvent;
+use App\Models\Contact;
+use App\Models\Document;
+use App\Models\HandbookPage;
+use App\Models\Pin;
+use App\Models\PinComment;
+use App\Models\Poll;
+use App\Models\PollParticipation;
+use App\Models\Reservation;
+use App\Models\User;
+use App\Support\Organization;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+
+/**
+ * Angaben zu einer Person für Auskunft und Herausgabe: Konto, Verzeichnis, eigene Beiträge, Reservationen, Teilnahmen
+ * und Texte, die den Namen nennen. Wer die Auskunft gibt, prüft Treffer gleichen Namens und Rechte Dritter.
+ */
+final class PersonExport
+{
+    /** @return array{name: string, created_at: string, sections: list<array{label: string, items: list<array<string, mixed>>}>} */
+    public function for(string $name): array
+    {
+        $users = User::query()->where('organization_id', Organization::id())->get()->filter(fn (User $u): bool => $this->contains($u->name, $name));
+        $ids = array_values($users->pluck('id')->all());
+        $sections = [
+            'Konten' => $users->map(fn (User $u): array => ['title' => $u->name, 'email' => $u->email, 'role' => $u->role, 'groups' => $u->groups, 'last_login_on' => $u->last_login_on]),
+            'Verzeichnis' => $this->mentioning(Contact::query(), ['name', 'function_title', 'note'], $name)->map(fn (Contact $c): array => ['title' => $c->name, ...$c->only(['function_title', 'email', 'phone', 'mobile', 'note', 'groups'])]),
+            'Reservationen' => Reservation::query()->with('resource')->whereIn('user_id', $ids)->orderBy('starts_at')->get()->map(fn (Reservation $r): array => ['title' => $r->resource->name, 'starts_at' => $r->starts_at->toIso8601String(), 'ends_at' => $r->ends_at->toIso8601String(), 'purpose' => $r->purpose, 'status' => $r->status, 'decision_note' => $r->decision_note]),
+            'Teilnahmen an Umfragen' => PollParticipation::query()->whereIn('user_id', $ids)->join('polls', 'polls.id', '=', 'poll_participations.poll_id')->get(['poll_participations.*', 'polls.title as poll_title'])->map(fn (PollParticipation $p): array => ['title' => $p->getAttribute('poll_title'), 'anonymous' => $p->option_ids === null, 'at' => $p->created_at?->toIso8601String()]),
+            'Eigene Beiträge und Kommentare' => Pin::query()->whereIn('created_by_id', $ids)->get()->map(fn (Pin $p): array => ['title' => $p->title, 'body' => $p->body, 'at' => $p->created_at?->toIso8601String()])->concat(PinComment::query()->whereIn('created_by_id', $ids)->get()->map(fn (PinComment $c): array => ['title' => 'Kommentar', 'body' => $c->body, 'at' => $c->created_at?->toIso8601String()])),
+            'Erfasste Inhalte' => $this->created([Announcement::class => 'Mitteilung', CalendarEvent::class => 'Termin', Poll::class => 'Umfrage', HandbookPage::class => 'Handbuch', Document::class => 'Dokument'], $ids),
+            'Texte, die den Namen nennen' => collect([...$this->mentioning(Announcement::query(), ['title', 'body'], $name), ...$this->mentioning(CalendarEvent::query(), ['title', 'description'], $name), ...$this->mentioning(HandbookPage::query(), ['title', 'body'], $name), ...$this->mentioning(Pin::query()->where(fn ($q) => $q->whereNull('created_by_id')->orWhereNotIn('created_by_id', $ids)), ['title', 'body'], $name)])
+                ->map(fn (Model $m): array => ['title' => $m->getAttribute('title'), 'body' => $m->getAttribute('body') ?? $m->getAttribute('description')]),
+        ];
+
+        return [
+            'name' => $name, 'created_at' => now()->toIso8601String(),
+            'sections' => array_map(fn (string $label, $items): array => ['label' => $label, 'items' => array_values($items->all())], array_keys($sections), $sections),
+        ];
+    }
+
+    /**
+     * Inhalte, bei denen die Person als Verfasser:in festgehalten ist; der Text selbst gehört der Schule.
+     *
+     * @param  array<class-string<Model>, string>  $types
+     * @param  list<string>  $ids
+     * @return Collection<int, array{title: mixed, type: string, at: mixed}>
+     */
+    private function created(array $types, array $ids): Collection
+    {
+        $found = [];
+        foreach ($types as $class => $type) {
+            foreach ($class::query()->whereIn('created_by_id', $ids)->get() as $entry) {
+                $found[] = ['title' => $entry->getAttribute('title'), 'type' => $type, 'at' => $entry->getAttribute('created_at')?->toIso8601String()];
+            }
+        }
+
+        return new Collection($found);
+    }
+
+    /**
+     * Gross- und Kleinschreibung mit Umlauten vergleicht PHP, nicht die Datenbank.
+     *
+     * @template T of Model
+     *
+     * @param  Builder<T>  $query
+     * @param  list<string>  $columns
+     * @return Collection<int, T>
+     */
+    private function mentioning(Builder $query, array $columns, string $name)
+    {
+        $found = [];
+        foreach ($query->get() as $entry) {
+            if (array_any($columns, fn (string $c): bool => $this->contains((string) $entry->getAttribute($c), $name))) {
+                $found[] = $entry;
+            }
+        }
+
+        return new Collection($found);
+    }
+
+    private function contains(string $text, string $name): bool
+    {
+        return mb_stripos($text, trim($name)) !== false;
+    }
+}

@@ -1,0 +1,371 @@
+[
+    {
+        "id": "start",
+        "path": "/",
+        "label": "Start",
+        "group": "Start",
+        "icon": "LayoutDashboard",
+        "ability": null
+    },
+    {
+        "id": "search",
+        "path": "/suche",
+        "label": "Suche in allen Bereichen",
+        "group": "Start",
+        "via": "Suchfeld im Kopf › Eingabe"
+    },
+    {
+        "id": "announcements",
+        "path": "/mitteilungen",
+        "label": "Mitteilungen",
+        "group": "Kommunikation",
+        "icon": "Megaphone",
+        "ability": null
+    },
+    {
+        "id": "announcement",
+        "path": "/mitteilungen/{announcement}",
+        "label": "Mitteilung lesen",
+        "group": "Kommunikation",
+        "via": "Mitteilungen › Titel"
+    },
+    {
+        "id": "events",
+        "path": "/termine",
+        "label": "Termine",
+        "group": "Kommunikation",
+        "icon": "CalendarDays",
+        "ability": null,
+        "feature": "events"
+    },
+    {
+        "id": "pins",
+        "path": "/pinnwand",
+        "label": "Pinnwand",
+        "group": "Kommunikation",
+        "icon": "Pin",
+        "ability": null,
+        "feature": "pins"
+    },
+    {
+        "id": "polls",
+        "path": "/umfragen",
+        "label": "Umfragen",
+        "group": "Kommunikation",
+        "icon": "Vote",
+        "ability": null,
+        "feature": "polls"
+    },
+    {
+        "id": "poll",
+        "path": "/umfragen/{poll}",
+        "label": "Umfrage mit Abstimmung und Ergebnis",
+        "group": "Kommunikation",
+        "via": "Umfragen › Titel",
+        "feature": "polls"
+    },
+    {
+        "id": "handbook",
+        "path": "/handbuch",
+        "label": "Handbuch",
+        "group": "Wissen",
+        "icon": "BookOpen",
+        "ability": null,
+        "feature": "handbook"
+    },
+    {
+        "id": "handbook-page",
+        "path": "/handbuch/{page}",
+        "label": "Seite des Handbuchs",
+        "group": "Wissen",
+        "via": "Handbuch › Inhalt",
+        "feature": "handbook"
+    },
+    {
+        "id": "handbook-version",
+        "path": "/handbuch/{page}/fassungen/{number}",
+        "label": "Frühere Fassung einer Seite",
+        "group": "Wissen",
+        "via": "Handbuch › Seite › Fassungen",
+        "feature": "handbook"
+    },
+    {
+        "id": "documents",
+        "path": "/dokumente",
+        "label": "Dokumente",
+        "group": "Wissen",
+        "icon": "FileText",
+        "ability": null,
+        "feature": "documents"
+    },
+    {
+        "id": "document-file",
+        "path": "/dokumente/{document}/datei",
+        "label": "Datei herunterladen",
+        "group": "Wissen",
+        "via": "Dokumente › Titel",
+        "feature": "documents"
+    },
+    {
+        "id": "contacts",
+        "path": "/verzeichnis",
+        "label": "Verzeichnis",
+        "group": "Wissen",
+        "icon": "BookUser",
+        "ability": null,
+        "feature": "contacts"
+    },
+    {
+        "id": "contacts-export",
+        "path": "/verzeichnis/datei",
+        "label": "Verzeichnis als CSV",
+        "group": "Wissen",
+        "via": "Verzeichnis › Exportieren",
+        "feature": "contacts"
+    },
+    {
+        "id": "reservations",
+        "path": "/reservationen",
+        "label": "Belegung und Reservation",
+        "group": "Reservationen",
+        "icon": "CalendarClock",
+        "ability": null,
+        "feature": "reservations"
+    },
+    {
+        "id": "reservations-own",
+        "path": "/reservationen/eigene",
+        "label": "Meine Reservationen",
+        "group": "Reservationen",
+        "icon": "CalendarCheck",
+        "ability": null,
+        "feature": "reservations"
+    },
+    {
+        "id": "reservations-requests",
+        "path": "/reservationen/anfragen",
+        "label": "Anfragen",
+        "group": "Reservationen",
+        "icon": "Inbox",
+        "ability": "resources.write",
+        "feature": "reservations"
+    },
+    {
+        "id": "resources",
+        "path": "/reservationen/ressourcen",
+        "label": "Räume und Geräte",
+        "group": "Reservationen",
+        "icon": "DoorOpen",
+        "ability": "resources.write",
+        "feature": "reservations"
+    },
+    {
+        "id": "apps",
+        "path": "/anwendungen",
+        "label": "Fachanwendungen",
+        "group": "Anwendungen",
+        "icon": "LayoutGrid",
+        "ability": null,
+        "feature": "apps"
+    },
+    {
+        "id": "app",
+        "path": "/anwendungen/{app}",
+        "label": "Eingebettete Anwendung",
+        "group": "Anwendungen",
+        "via": "Fachanwendungen › Kachel",
+        "feature": "apps"
+    },
+    {
+        "id": "admin",
+        "path": "/admin",
+        "label": "Cockpit",
+        "group": "Administration",
+        "icon": "Shield",
+        "ability": "administration.access"
+    },
+    {
+        "id": "admin-users",
+        "path": "/admin/konten",
+        "label": "Konten",
+        "group": "Administration",
+        "icon": "Users",
+        "ability": "users.manage"
+    },
+    {
+        "id": "admin-access",
+        "path": "/admin/modulzugaenge",
+        "label": "Modulzugänge",
+        "group": "Administration",
+        "icon": "KeyRound",
+        "ability": "users.manage"
+    },
+    {
+        "id": "admin-apps",
+        "path": "/admin/anwendungen",
+        "label": "Fachanwendungen pflegen",
+        "group": "Administration",
+        "icon": "LayoutGrid",
+        "ability": "apps.write"
+    },
+    {
+        "id": "admin-modules",
+        "path": "/admin/module",
+        "label": "EduKSX-Module",
+        "group": "Administration",
+        "icon": "Blocks",
+        "ability": "apps.write"
+    },
+    {
+        "id": "admin-groups",
+        "path": "/admin/grundlagen/gruppen",
+        "label": "Gruppen",
+        "group": "Administration",
+        "icon": "UsersRound",
+        "ability": "catalogs.write"
+    },
+    {
+        "id": "admin-categories",
+        "path": "/admin/grundlagen/kategorien",
+        "label": "Kategorien",
+        "group": "Administration",
+        "icon": "Tags",
+        "ability": "catalogs.write"
+    },
+    {
+        "id": "admin-locations",
+        "path": "/admin/grundlagen/standorte",
+        "label": "Standorte",
+        "group": "Administration",
+        "icon": "MapPin",
+        "ability": "catalogs.write"
+    },
+    {
+        "id": "admin-settings",
+        "path": "/admin/einstellungen",
+        "label": "Einstellungen",
+        "group": "Administration",
+        "icon": "Settings",
+        "ability": "settings.write"
+    },
+    {
+        "id": "admin-disclosure",
+        "path": "/admin/auskunft",
+        "label": "Auskunft an Personen",
+        "group": "Administration",
+        "icon": "Search",
+        "ability": "persons.read_sensitive"
+    },
+    {
+        "id": "admin-log",
+        "path": "/admin/sicherheitsprotokoll",
+        "label": "Sicherheitsprotokoll",
+        "group": "Administration",
+        "icon": "ScrollText",
+        "ability": "administration.access"
+    },
+    {
+        "id": "admin-system",
+        "path": "/admin/system",
+        "label": "System und Sicherungen",
+        "group": "Administration",
+        "icon": "Server",
+        "ability": "administration.access"
+    },
+    {
+        "id": "help",
+        "path": "/hilfe",
+        "label": "Hilfe",
+        "group": "Info"
+    },
+    {
+        "id": "versions",
+        "path": "/versionen",
+        "label": "Versionen",
+        "group": "Info"
+    },
+    {
+        "id": "privacy",
+        "path": "/datenschutz",
+        "label": "Datenschutz",
+        "group": "Info"
+    },
+    {
+        "id": "legal",
+        "path": "/rechtliches",
+        "label": "Rechtliches",
+        "group": "Info"
+    },
+    {
+        "id": "imprint",
+        "path": "/impressum",
+        "label": "Impressum",
+        "group": "Info"
+    },
+    {
+        "id": "ai",
+        "path": "/ki-hinweise",
+        "label": "KI-Hinweise",
+        "group": "Info"
+    },
+    {
+        "id": "developers",
+        "path": "/entwickler",
+        "label": "Entwickler",
+        "group": "Info"
+    },
+    {
+        "id": "api",
+        "path": "/api/docs",
+        "label": "API",
+        "group": "Info"
+    },
+    {
+        "id": "openapi",
+        "path": "/openapi/intranet-v1.json",
+        "label": "OpenAPI-Datei",
+        "group": "Info",
+        "via": "API › Datei öffnen"
+    },
+    {
+        "id": "sitemap",
+        "path": "/sitemap",
+        "label": "Sitemap",
+        "group": "Info"
+    },
+    {
+        "id": "login",
+        "path": "/anmelden",
+        "label": "Anmelden",
+        "group": "Anmeldung",
+        "via": "ohne Anmeldung automatisch"
+    },
+    {
+        "id": "login-code",
+        "path": "/anmelden/code",
+        "label": "Zweiter Faktor",
+        "group": "Anmeldung",
+        "via": "nach dem Passwort"
+    },
+    {
+        "id": "two-factor",
+        "path": "/anmelden/zwei-faktor",
+        "label": "Zweiten Faktor einrichten",
+        "group": "Anmeldung",
+        "via": "beim ersten Anmelden"
+    },
+    {
+        "id": "recovery",
+        "path": "/anmelden/wiederherstellungscodes",
+        "label": "Wiederherstellungscodes",
+        "group": "Anmeldung",
+        "via": "nach dem Einrichten"
+    },
+    {
+        "id": "step-up",
+        "path": "/bestaetigen",
+        "label": "Aktion bestätigen",
+        "group": "Anmeldung",
+        "via": "vor Änderungen in der Administration"
+    }
+]
