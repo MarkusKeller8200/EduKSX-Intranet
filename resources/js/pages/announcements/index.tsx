@@ -82,6 +82,19 @@ export default function Announcements({
                                 {a.is_pinned ? (
                                     <Badge variant="info">Wichtig</Badge>
                                 ) : null}
+                                {a.needs_confirmation ? (
+                                    <Badge
+                                        variant={
+                                            a.to_confirm
+                                                ? 'warning'
+                                                : 'secondary'
+                                        }
+                                    >
+                                        {a.to_confirm
+                                            ? 'Weisung, bitte bestätigen'
+                                            : 'Weisung'}
+                                    </Badge>
+                                ) : null}
                                 {a.state === 'published' ? null : (
                                     <Badge variant="warning">
                                         {STATES[a.state]}

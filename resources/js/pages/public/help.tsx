@@ -117,6 +117,11 @@ export default function Help() {
             </InfoSection>
             <InfoSection id="redaktion" title="Selber schreiben und pflegen">
                 <p>
+                    Bei einer Weisung verlangt die Redaktion eine Bestätigung.
+                    Lesen Sie den Text und drücken Sie darunter «Gelesen». Die
+                    Redaktion sieht, wer noch fehlt.
+                </p>
+                <p>
                     Alle Mitarbeitenden schreiben Mitteilungen, Termine und
                     Handbuchseiten und ändern die eigenen. Fremde Inhalte,
                     Umfragen, Dokumente und Verzeichnis pflegt die Redaktion;

@@ -20,6 +20,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Rückkehr zum vorherigen Stand.
 - **Kalender-Abo (#24):** Termine für alle in Outlook oder auf dem Telefon, über eine geheime Adresse je Konto. Sie lässt sich
   ersetzen und beenden.
+- **Weisungen (#34):** Die Redaktion verlangt bei einer Mitteilung eine Bestätigung und sieht, wer noch fehlt. Gespeichert wird
+  nur der Klick auf «Gelesen», nie das Öffnen.
+- **Verzeichnis als Excel-Datei (#35),** zusätzlich zu CSV und Druck. Das Image enthält dafür die PHP-Erweiterung zip.
 - **Doku:** Konzept, Datenmodell, Betrieb, Entwürfe zum Datenschutz, gesammelte Fragen.
 
 ### Geändert

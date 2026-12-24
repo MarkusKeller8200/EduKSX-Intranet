@@ -35,7 +35,7 @@ final class ContentView
     {
         return [
             'id' => $a->id, 'title' => $a->title, 'excerpt' => self::excerpt($a->body), 'category' => self::category($a->category), 'audience' => $a->audience,
-            'is_pinned' => $a->is_pinned, 'published_at' => $a->published_at?->toIso8601String(), 'expires_on' => $a->expires_on, 'state' => $a->state(),
+            'is_pinned' => $a->is_pinned, 'needs_confirmation' => $a->needs_confirmation, 'published_at' => $a->published_at?->toIso8601String(), 'expires_on' => $a->expires_on, 'state' => $a->state(),
             ...($full ? ['body' => $a->body, 'category_id' => $a->category_id, 'author' => $a->author?->name, 'lock_version' => $a->lock_version] : []),
         ];
     }

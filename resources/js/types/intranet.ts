@@ -4,6 +4,15 @@ export type Choice = { value: string; label: string };
 export type CategoryChoice = Choice & { color: ValueColor };
 export type Category = { name: string; color: ValueColor };
 
+export type ConfirmationState = {
+    expected: boolean;
+    confirmed_at: string | null;
+    people: {
+        confirmed: { name: string; at: string }[];
+        missing: string[];
+    } | null;
+};
+
 export type Announcement = {
     id: string;
     title: string;
@@ -11,6 +20,8 @@ export type Announcement = {
     category: Category | null;
     audience: string[];
     is_pinned: boolean;
+    needs_confirmation: boolean;
+    to_confirm?: boolean;
     published_at: string | null;
     expires_on: string | null;
     state: 'draft' | 'planned' | 'published' | 'expired';
@@ -21,6 +32,7 @@ export type AnnouncementDetail = Announcement & {
     category_id: string | null;
     author: string | null;
     editable: boolean;
+    confirmation: ConfirmationState | null;
     lock_version: number;
 };
 

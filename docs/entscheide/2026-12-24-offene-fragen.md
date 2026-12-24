@@ -30,12 +30,12 @@ vorläufig entschieden und so umgesetzt. Projektverantwortliche:r hat am 2026-12
 | Nr. | Frage | Vorläufig so umgesetzt | Andere Möglichkeit | Entscheid 2026-12-24 | Status |
 | --- | --- | --- | --- | --- | --- |
 | F13 | Wer darf Mitteilungen, Termine und Handbuch schreiben? | nur Redaktion und Administration | alle Lehrpersonen | alle Mitarbeitenden, eigene Beiträge ändern sie selbst, die Redaktion alle (#32) | Im Test |
-| F14 | Soll man sehen, wer eine Mitteilung gelesen hat? | nein | Bestätigung nur bei Weisungen | nur bei Weisungen, mit Klick auf «Gelesen» (#34, noch nicht umgesetzt) | Offen |
+| F14 | Soll man sehen, wer eine Mitteilung gelesen hat? | nein | Bestätigung nur bei Weisungen | nur bei Weisungen, mit Klick auf «Gelesen» (#34) | Im Test |
 | F15 | Sind Umfragen anonym? | Vorgabe anonym, Ergebnis nach Schluss und ab drei Teilnahmen; namentlich wählbar | immer namentlich | anonym als Vorgabe, namentlich wählbar | Erledigt 🟢 |
 | F16 | Wer sieht, wer einen Raum reserviert hat? | alle sehen Name und Zeit, den Zweck nur die Person und die Redaktion | auch den Namen verbergen | alle sehen Name und Zeit, den Zweck nur die Person und die Redaktion | Erledigt 🟢 |
 | F17 | Wie lange bleiben Inhalte? | Mitteilungen und Termine 730 Tage, Umfragen und Reservationen 365, Pinnwand 30 nach Ablauf | andere Fristen in den Einstellungen | Mitteilungen und Termine 365 Tage, übrige wie umgesetzt (#33) | Im Test |
 | F18 | E-Mail bei Neuem? | nein, die Glocke zeigt es | Zusammenfassung per E-Mail | nein, die Glocke genügt | Erledigt 🟢 |
-| F19 | Verzeichnis als Excel-Datei? | CSV (öffnet in Excel) und Druckansicht | zusätzlich echtes Excel-Format, bräuchte eine weitere Bibliothek | zusätzlich Excel (#35, noch nicht umgesetzt) | Offen |
+| F19 | Verzeichnis als Excel-Datei? | CSV (öffnet in Excel) und Druckansicht | zusätzlich echtes Excel-Format, bräuchte eine weitere Bibliothek | zusätzlich Excel (#35) | Im Test |
 | F20 | Soll die Suche auch andere EduKSX-Module durchsuchen? | nein, nur das Intranet; Module erscheinen im Menü | Suche über die API der Module, sobald diese sie anbieten | später, mit EduKSX-Ident (#36) | Offen |
 | F21 | Dateigrösse und Dateitypen? | bis 20 MB, Office, PDF, Bilder, Text, ZIP; kein Virenscanner | grössere Dateien oder Virenscanner im Betrieb | bis 100 MB, gleiche Dateitypen, ohne Virenscanner (#33) | Im Test |
 

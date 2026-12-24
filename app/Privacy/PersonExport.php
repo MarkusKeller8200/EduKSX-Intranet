@@ -3,6 +3,7 @@
 namespace App\Privacy;
 
 use App\Models\Announcement;
+use App\Models\AnnouncementConfirmation;
 use App\Models\CalendarEvent;
 use App\Models\Contact;
 use App\Models\Document;
@@ -34,6 +35,7 @@ final class PersonExport
             'Verzeichnis' => $this->mentioning(Contact::query(), ['name', 'function_title', 'note'], $name)->map(fn (Contact $c): array => ['title' => $c->name, ...$c->only(['function_title', 'email', 'phone', 'mobile', 'note', 'groups'])]),
             'Reservationen' => Reservation::query()->with('resource')->whereIn('user_id', $ids)->orderBy('starts_at')->get()->map(fn (Reservation $r): array => ['title' => $r->resource->name, 'starts_at' => $r->starts_at->toIso8601String(), 'ends_at' => $r->ends_at->toIso8601String(), 'purpose' => $r->purpose, 'status' => $r->status, 'decision_note' => $r->decision_note]),
             'Teilnahmen an Umfragen' => PollParticipation::query()->whereIn('user_id', $ids)->join('polls', 'polls.id', '=', 'poll_participations.poll_id')->get(['poll_participations.*', 'polls.title as poll_title'])->map(fn (PollParticipation $p): array => ['title' => $p->getAttribute('poll_title'), 'anonymous' => $p->option_ids === null, 'at' => $p->created_at?->toIso8601String()]),
+            'Bestätigte Weisungen' => AnnouncementConfirmation::query()->whereIn('user_id', $ids)->join('announcements', 'announcements.id', '=', 'announcement_confirmations.announcement_id')->get(['announcement_confirmations.*', 'announcements.title as announcement_title'])->map(fn (AnnouncementConfirmation $c): array => ['title' => $c->getAttribute('announcement_title'), 'at' => $c->created_at?->toIso8601String()]),
             'Eigene Beiträge und Kommentare' => Pin::query()->whereIn('created_by_id', $ids)->get()->map(fn (Pin $p): array => ['title' => $p->title, 'body' => $p->body, 'at' => $p->created_at?->toIso8601String()])->concat(PinComment::query()->whereIn('created_by_id', $ids)->get()->map(fn (PinComment $c): array => ['title' => 'Kommentar', 'body' => $c->body, 'at' => $c->created_at?->toIso8601String()])),
             'Erfasste Inhalte' => $this->created([Announcement::class => 'Mitteilung', CalendarEvent::class => 'Termin', Poll::class => 'Umfrage', HandbookPage::class => 'Handbuch', Document::class => 'Dokument'], $ids),
             'Texte, die den Namen nennen' => collect([...$this->mentioning(Announcement::query(), ['title', 'body'], $name), ...$this->mentioning(CalendarEvent::query(), ['title', 'description'], $name), ...$this->mentioning(HandbookPage::query(), ['title', 'body'], $name), ...$this->mentioning(Pin::query()->where(fn ($q) => $q->whereNull('created_by_id')->orWhereNotIn('created_by_id', $ids)), ['title', 'body'], $name)])

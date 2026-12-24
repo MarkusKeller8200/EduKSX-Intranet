@@ -1,6 +1,7 @@
 import { router } from '@inertiajs/react';
 import { Alert, Button, DeleteButton, Markdown } from '@eduksx/ui';
 import { useState } from 'react';
+import Confirmation from '@/components/confirmation';
 import FormDialog from '@/components/form-dialog';
 import type { FormSpec } from '@/components/form-dialog';
 import { AudienceBadges, CategoryBadge } from '@/components/labels';
@@ -81,6 +82,9 @@ export default function AnnouncementPage({
             <article className="max-w-3xl">
                 <Markdown source={a.body} />
             </article>
+            {a.confirmation ? (
+                <Confirmation id={a.id} state={a.confirmation} />
+            ) : null}
             <FormDialog form={form} onClose={() => setForm(null)} />
         </AppLayout>
     );
