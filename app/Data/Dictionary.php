@@ -33,6 +33,7 @@ final class Dictionary
                 'two_factor_recovery_codes' => ['Wiederherstellungscodes als Hash, verschlüsselt', DataClass::Secret],
                 'two_factor_confirmed_at' => ['Zweiter Faktor bestätigt am', DataClass::Internal],
                 'two_factor_last_step' => ['Zuletzt verwendeter Zeitschritt', DataClass::Secret, 'Verhindert die doppelte Verwendung eines Codes'],
+                'calendar_token_hash' => ['Geheime Adresse des Kalender-Abos als Hash', DataClass::Secret, 'Leer = kein Abo'],
                 'last_login_on' => ['Letzte Anmeldung (Tag)', DataClass::Personal],
                 'disabled_at' => ['Gesperrt am', DataClass::Internal],
             ],

@@ -27,7 +27,7 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 | `reservations` | Reservationen und Anfragen | intern (Personendaten); Zweck vertraulich | 365 Tage nach Ende |
 | `apps` | Fachanwendungen (nur Adressen, keine Zugangsdaten) | intern | bleibt |
 | `modules` | verbundene EduKSX-Module mit Menü aus dem Steckbrief | intern | bleibt |
-| `users` | lokale Konten mit Rolle und Gruppen, Zeitpunkt «Glocke gesehen» | vertraulich (Personendaten) | von Hand durch die Administration |
+| `users` | lokale Konten mit Rolle und Gruppen, Zeitpunkt «Glocke gesehen», Hash der Adresse des Kalender-Abos | vertraulich (Personendaten) | von Hand durch die Administration |
 | `service_accounts` und Tokens | Zugänge anderer Module, Token nur als Hash | intern | von Hand |
 | `security_events`, `data_changes`, `settings` und weitere aus `eduksx/core` | Sicherheitsprotokoll, Änderungen, Einstellungen | vertraulich | nach Vorgabe des Core |
 

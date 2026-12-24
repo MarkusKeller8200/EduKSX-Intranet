@@ -19,12 +19,12 @@ use Inertia\Response;
 /** Termine der Schule. */
 class EventController extends Controller
 {
-    public function index(#[CurrentUser] User $user): Response
+    public function index(Request $request, #[CurrentUser] User $user): Response
     {
         $from = Carbon::parse(Today::date())->subYear()->toDateString();
 
         return Inertia::render('events', [
-            'today' => Today::date(),
+            'today' => Today::date(), 'subscribed' => $user->calendar_token_hash !== null, 'subscription_url' => $request->session()->get('calendar_url'),
             'events' => CalendarEvent::query()->with('category')->visibleTo($user)->where('ends_on', '>=', $from)->orderBy('starts_on')->orderBy('start_time')->limit(2000)->get()->map(ContentView::event(...)),
             'categories' => Lists::categories('event'), 'groups' => $user->can('content.write') ? Lists::groups() : [],
         ]);

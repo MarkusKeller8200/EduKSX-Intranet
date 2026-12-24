@@ -1,7 +1,7 @@
 # EduKSX-Intranet – Projektstand
 
-> Stand 2026-12-24 (03:15): Alle Bereiche der Meilensteine 0.1.0 bis 0.5.0 sind umgesetzt und warten im Pull Request auf den
-> Merge. Danach Beta-Test durch Projektverantwortliche:r. Kein Release, kein Echtbetrieb.
+> Stand 2026-12-24 (04:00): Alle Bereiche der Meilensteine 0.1.0 bis 0.5.0 sind auf `main` und im Beta-Test durch
+> Projektverantwortliche:r. Kein Release, kein Echtbetrieb.
 
 ## Umgesetzt
 
@@ -12,12 +12,13 @@
 | Dokumente, Handbuch, Verzeichnis, Suche und Glocke (#10, #11, #12, #15) | im Beta-Test | 0.1.0 | Kapitel 3 |
 | Reservationen, Fachanwendungen, EduKSX-Module (#13, #14, #16) | im Beta-Test | 0.1.0 | Kapitel 3 |
 | Administration, API v1, Docker, Script für Windows (#17, #18) | im Beta-Test | 0.1.0 | Kapitel 3 und 5 |
+| Kalender-Abo (#24) | im Beta-Test nach dem Merge | 0.1.0 | E13 |
 
 ## Offen bzw. geplant
 
 - Datenschutz: DSFA bzw. Vorabkontrolle (#2), Anmeldung über EduKSX-Ident (#26), beide vor dem Echtbetrieb
-- Zu klären: Geräteausgabe (#19), Inspektion und Defekte (#20), Kurse (#21), Serienbriefe (#22)
-- Verbesserungen nach Freigabe: Sprachen (#23), Kalender-Abo (#24)
+- Entschieden, nicht im Intranet: Geräteausgabe (#19), Inspektion und Defekte (#20), Kurse (#21), Serienbriefe (#22)
+- Idee: weitere Sprachen (#23)
 - Gesammelte Fragen: [entscheide/2026-12-24-offene-fragen.md](entscheide/2026-12-24-offene-fragen.md)
 
 ## Technik

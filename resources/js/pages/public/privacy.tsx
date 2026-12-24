@@ -73,6 +73,11 @@ export default function Privacy({ operator, retention }: PublicProps) {
             </InfoSection>
             <InfoSection title="Weitergabe">
                 <p>
+                    Wenn Sie den Kalender abonnieren, ruft der Anbieter Ihres
+                    Kalenders die Termine für alle ab, mit Titel, Zeit und Ort.
+                    Das Intranet speichert dazu nur, dass es eine Adresse gibt.
+                </p>
+                <p>
                     Andere EduKSX-Module erhalten höchstens Termine, die für
                     alle bestimmt sind. Eine Fachanwendung lädt erst, wenn Sie
                     sie öffnen; dann gelten die Regeln des Anbieters. Es gibt

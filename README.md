@@ -11,7 +11,7 @@ Stand: Entwicklung, nur mit erfundenen Daten. Ein Echtbetrieb ist noch nicht fre
 | Bereich | Inhalt |
 | --- | --- |
 | Start | Neues, nächste Termine, offene Umfragen, eigene Reservationen, Anwendungen |
-| Kommunikation | Mitteilungen, Termine, Pinnwand, Umfragen |
+| Kommunikation | Mitteilungen, Termine (auch als Kalender-Abo), Pinnwand, Umfragen |
 | Wissen | Handbuch mit Fassungen, Dokumente und Links, Verzeichnis mit Notfallnummern |
 | Reservationen | Räume und Geräte, wöchentlich wiederholt, mit oder ohne Freigabe |
 | Anwendungen | Fachanwendungen und verbundene EduKSX-Module |

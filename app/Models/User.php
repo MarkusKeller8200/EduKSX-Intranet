@@ -29,6 +29,7 @@ use Illuminate\Support\Carbon;
  * @property list<string>|null $two_factor_recovery_codes
  * @property Carbon|null $two_factor_confirmed_at
  * @property int|null $two_factor_last_step
+ * @property string|null $calendar_token_hash
  * @property string|null $last_login_on
  * @property Carbon|null $disabled_at
  * @property int $lock_version
@@ -43,7 +44,7 @@ class User extends Authenticatable
     protected $guarded = ['id'];
 
     /** @var list<string> */
-    protected $hidden = ['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'];
+    protected $hidden = ['password', 'two_factor_secret', 'two_factor_recovery_codes', 'calendar_token_hash', 'remember_token'];
 
     /** @var array<string, mixed> */
     protected $attributes = ['groups' => '[]', 'password_is_temporary' => true, 'lock_version' => 1];
