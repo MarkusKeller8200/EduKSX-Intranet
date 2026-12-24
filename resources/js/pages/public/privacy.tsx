@@ -66,9 +66,10 @@ export default function Privacy({ operator, retention }: PublicProps) {
             <InfoSection title="Wer sieht was">
                 <p>
                     Mitarbeitende sehen Inhalte für alle und für ihre Gruppen.
-                    Den Zweck einer Reservation sehen nur die Person selbst und
-                    die Redaktion. Bei Umfragen mit Namen sieht die Redaktion,
-                    wer wie geantwortet hat; das steht vor dem Abstimmen.
+                    Eigene Entwürfe sehen nur Sie und die Redaktion. Den Zweck
+                    einer Reservation sehen nur die Person selbst und die
+                    Redaktion. Bei Umfragen mit Namen sieht die Redaktion, wer
+                    wie geantwortet hat; das steht vor dem Abstimmen.
                 </p>
             </InfoSection>
             <InfoSection title="Weitergabe">
@@ -99,7 +100,10 @@ export default function Privacy({ operator, retention }: PublicProps) {
                     <li>Umfragen: {retention.polls} Tage nach Schluss</li>
                     <li>Reservationen: {retention.reservations} Tage danach</li>
                 </ul>
-                <p>Dokumente, Handbuch und Verzeichnis pflegt die Redaktion.</p>
+                <p>
+                    Dokumente, Handbuch und Verzeichnis bleiben, bis jemand sie
+                    löscht.
+                </p>
             </InfoSection>
             <InfoSection title="Cookies">
                 <p>

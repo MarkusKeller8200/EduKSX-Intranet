@@ -64,7 +64,7 @@ final class WebAccessTest extends TestCase
         }
     }
 
-    public function test_staff_reads_and_takes_part_but_does_not_edit(): void
+    public function test_staff_reads_and_takes_part_but_does_not_maintain(): void
     {
         $this->signIn('reader');
         foreach (self::INTERNAL as $path) {
@@ -73,10 +73,9 @@ final class WebAccessTest extends TestCase
         foreach ([...self::EDITORIAL, ...self::ADMIN, '/admin/grundlagen/gruppen'] as $path) {
             $this->get($path)->assertForbidden();
         }
-        foreach (['/mitteilungen', '/termine', '/umfragen', '/dokumente', '/handbuch', '/verzeichnis', '/reservationen/ressourcen'] as $path) {
+        foreach (['/umfragen', '/dokumente', '/verzeichnis', '/reservationen/ressourcen'] as $path) {
             $this->post($path, ['title' => 'x', 'name' => 'x', 'body' => 'x'])->assertRedirect()->assertSessionHasErrors('action');
         }
-        $this->assertSame(0, Announcement::query()->count());
     }
 
     public function test_editorial_has_no_administration(): void

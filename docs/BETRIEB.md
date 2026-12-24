@@ -59,6 +59,11 @@ sie `http://host.docker.internal:<port>`; damit sie auch im Browser stimmt, muss
 Der umgekehrte Weg: Administration › Modulzugänge legt ein Token an. Damit liest ein Modul Termine
 (`GET /api/v1/module/events`) oder veröffentlicht Mitteilungen (`POST /api/v1/module/announcements`).
 
+### Grosse Dateien
+
+Dokumente dürfen bis 100 MB gross sein (`docker/php.ini`, `config/intranet.php`). Ein vorgeschalteter Reverse-Proxy muss Anfragen bis
+108 MB durchlassen, z. B. `client_max_body_size 108m` bei nginx. Speicherplatz und Sicherung des Volumes entsprechend planen.
+
 ### Kalender-Abo
 
 Kalender rufen `/kalender-abo/<geheim>.ics` ohne Anmeldung ab. Der Container protokolliert diese Abrufe nicht. Ein vorgeschalteter

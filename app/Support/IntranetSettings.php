@@ -21,8 +21,8 @@ final class IntranetSettings
 
     /** Aufbewahrung in Tagen: Schlüssel → [Bezeichnung, Vorgabe, Mindestwert] */
     public const RETENTION = [
-        'announcements' => ['Mitteilungen löschen nach (Tage seit Veröffentlichung)', 730, 30],
-        'events' => ['Termine löschen nach (Tage seit dem Termin)', 730, 30],
+        'announcements' => ['Mitteilungen löschen nach (Tage seit Veröffentlichung)', 365, 30],
+        'events' => ['Termine löschen nach (Tage seit dem Termin)', 365, 30],
         'pins' => ['Beiträge der Pinnwand löschen nach (Tage seit Ablauf)', 30, 0],
         'polls' => ['Umfragen löschen nach (Tage seit Schluss)', 365, 30],
         'reservations' => ['Reservationen löschen nach (Tage seit dem Ende)', 365, 30],

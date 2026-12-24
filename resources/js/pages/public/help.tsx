@@ -9,7 +9,7 @@ const TOPICS = [
     ['handbuch', 'Im Handbuch nachschlagen'],
     ['verzeichnis', 'Jemanden erreichen'],
     ['reservieren', 'Raum oder Gerät reservieren'],
-    ['redaktion', 'Inhalte pflegen (Redaktion)'],
+    ['redaktion', 'Selber schreiben und pflegen'],
     ['administration', 'Konten, Module und Bereiche (Administration)'],
 ] as const;
 
@@ -115,13 +115,16 @@ export default function Help() {
                     alt="Belegung der Räume und Geräte einer Woche"
                 />
             </InfoSection>
-            <InfoSection id="redaktion" title="Inhalte pflegen (Redaktion)">
+            <InfoSection id="redaktion" title="Selber schreiben und pflegen">
                 <p>
-                    Die Redaktion hat auf jeder Seite oben rechts einen Knopf
-                    zum Erfassen. Mit «Zielgruppen» bestimmen Sie, wer den
-                    Inhalt sieht. Mitteilungen lassen sich als Entwurf speichern
-                    oder auf später planen. Jede Änderung am Handbuch ergibt
-                    eine neue Fassung.
+                    Alle Mitarbeitenden schreiben Mitteilungen, Termine und
+                    Handbuchseiten und ändern die eigenen. Fremde Inhalte,
+                    Umfragen, Dokumente und Verzeichnis pflegt die Redaktion;
+                    nur sie heftet Mitteilungen zuoberst an. Der Knopf zum
+                    Erfassen steht oben rechts. Mit «Zielgruppen» bestimmen Sie,
+                    wer den Inhalt sieht. Mitteilungen lassen sich als Entwurf
+                    speichern oder auf später planen. Jede Änderung am Handbuch
+                    ergibt eine neue Fassung.
                 </p>
             </InfoSection>
             <InfoSection

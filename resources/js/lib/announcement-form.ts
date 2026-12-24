@@ -7,6 +7,7 @@ import type { AnnouncementDetail, Choice } from '@/types/intranet';
 export function announcementForm(
     categories: Choice[],
     groups: Choice[],
+    canPin: boolean,
     current?: AnnouncementDetail,
 ): FormSpec {
     return {
@@ -50,11 +51,15 @@ export function announcementForm(
                 type: 'date',
                 hint: 'Leer = unbefristet.',
             },
-            {
-                name: 'is_pinned',
-                label: 'Als wichtig zuoberst anheften',
-                type: 'checkbox',
-            },
+            ...(canPin
+                ? [
+                      {
+                          name: 'is_pinned',
+                          label: 'Als wichtig zuoberst anheften',
+                          type: 'checkbox' as const,
+                      },
+                  ]
+                : []),
         ],
         initial: current
             ? {

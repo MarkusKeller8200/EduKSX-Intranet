@@ -79,8 +79,8 @@ class DocumentController extends Controller
             return [];
         }
         $type = strtolower($file->getClientOriginalExtension());
-        $path = 'documents/'.Str::uuid7().'.'.$type;
-        Storage::put($path, $file->getContent()) ?: abort(500, 'Die Datei liess sich nicht speichern.');
+        // als Datenstrom ablegen: Grosse Dateien passen nicht in den Arbeitsspeicher
+        $path = Storage::putFileAs('documents', $file, Str::uuid7().'.'.$type) ?: abort(500, 'Die Datei liess sich nicht speichern.');
         $name = trim((string) preg_replace('/[\x00-\x1f\/\\\\:*?"<>|%]+/u', '-', $file->getClientOriginalName()));
 
         return ['file_path' => $path, 'file_name' => Str::limit(pathinfo($name, PATHINFO_FILENAME), 180, '').'.'.$type, 'file_type' => $type, 'file_size' => (int) $file->getSize()];
@@ -97,7 +97,7 @@ class DocumentController extends Controller
             'kind' => [$current === null ? 'required' : 'nullable', 'in:file,link'],
             'url' => ['nullable', 'required_if:kind,link', 'string', 'max:2000', 'url:https'],
             'file' => ['nullable', ...($current === null ? ['required_if:kind,file'] : []), 'file', 'max:'.config('intranet.documents.max_kilobytes'), "extensions:{$types}", "mimes:{$types}"],
-        ], ['url.url' => 'Bitte eine vollständige Adresse mit https:// angeben.', 'file.extensions' => 'Dieser Dateityp ist nicht erlaubt.', 'file.mimes' => 'Der Inhalt passt nicht zu einem erlaubten Dateityp.', 'file.max' => 'Die Datei ist grösser als 20 MB.', 'file.required_if' => 'Bitte eine Datei wählen.', 'file.uploaded' => 'Die Datei liess sich nicht hochladen. Erlaubt sind 20 MB.']);
+        ], ['url.url' => 'Bitte eine vollständige Adresse mit https:// angeben.', 'file.extensions' => 'Dieser Dateityp ist nicht erlaubt.', 'file.mimes' => 'Der Inhalt passt nicht zu einem erlaubten Dateityp.', 'file.max' => 'Die Datei ist grösser als 100 MB.', 'file.required_if' => 'Bitte eine Datei wählen.', 'file.uploaded' => 'Die Datei liess sich nicht hochladen. Erlaubt sind 100 MB.']);
         $kind = $current->kind ?? $data['kind'];
 
         return ['title' => $data['title'], 'description' => $data['description'] ?? null, 'category_id' => $data['category_id'] ?? null, 'is_template' => $request->boolean('is_template'), 'audience' => $data['audience'], 'kind' => $kind, ...($kind === 'link' ? ['url' => $data['url'] ?? $current?->url] : [])];

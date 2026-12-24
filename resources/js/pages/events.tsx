@@ -24,7 +24,13 @@ import {
     withVersion,
 } from '@/lib/form-fields';
 import { useCan } from '@/lib/use-can';
-import type { CategoryChoice, Choice, SchoolEvent } from '@/types/intranet';
+import type {
+    CategoryChoice,
+    Choice,
+    SchoolEvent as BaseEvent,
+} from '@/types/intranet';
+
+type SchoolEvent = BaseEvent & { editable: boolean };
 
 export default function Events({
     today,
@@ -131,7 +137,7 @@ export default function Events({
                     >
                         Abonnieren
                     </Button>
-                    {can('content.write') ? (
+                    {can('content.create') ? (
                         <Button onClick={() => edit()}>Termin erfassen</Button>
                     ) : null}
                 </>
@@ -176,7 +182,7 @@ export default function Events({
                 onOpenChange={(open) => (open ? undefined : setSelected(null))}
                 title={selected?.title ?? ''}
                 footer={
-                    selected && can('content.write') && !selected.read_only ? (
+                    selected?.editable ? (
                         <>
                             <DeleteButton
                                 itemKind="Termin"

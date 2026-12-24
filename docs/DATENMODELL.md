@@ -16,8 +16,8 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 | Tabelle | Zweck | Datenklasse | Löschfrist (Vorgabe) |
 | --- | --- | --- | --- |
 | `audience_groups`, `categories`, `locations` | Gruppen, Kategorien mit Farbe, Standorte | intern | bleibt |
-| `announcements` | Mitteilungen mit Zielgruppe, Anheften, Start und Ende | intern (Verfasser:in: Personendaten) | 730 Tage nach Veröffentlichung |
-| `calendar_events` | Termine, eigene und solche aus EduKSX-Planner (`external_id`) | intern | 730 Tage nach dem Termin |
+| `announcements` | Mitteilungen mit Zielgruppe, Anheften, Start und Ende | intern (Verfasser:in: Personendaten) | 365 Tage nach Veröffentlichung |
+| `calendar_events` | Termine, eigene und solche aus EduKSX-Planner (`external_id`) | intern | 365 Tage nach dem Termin |
 | `pins`, `pin_comments` | Pinnwand und Kommentare | intern (Personendaten) | 30 Tage nach Ablauf |
 | `polls`, `poll_options`, `poll_participations` | Umfragen, Summe je Antwort, Teilnahme je Konto | vertraulich (Personendaten) | 365 Tage nach Schluss |
 | `documents` | Dateien und Links; die Datei liegt in `storage/app/private` | intern | bleibt, von Hand |

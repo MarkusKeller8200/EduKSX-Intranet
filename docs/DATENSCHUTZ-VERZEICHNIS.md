@@ -21,7 +21,7 @@ Stand: 2026-12-24 · Modulversion: 0.1.0 (Entwicklung) · Verantwortlich (Modul)
 
 | Zweck | Betroffene | Datenkategorien | Tabellen | Empfänger | Löschfrist | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Informieren (Mitteilungen, Termine) | Mitarbeitende | Verfasser:in, Text | `announcements`, `calendar_events` | Zielgruppe, Redaktion | 730 Tage | Im Test |
+| Informieren (Mitteilungen, Termine) | Mitarbeitende | Verfasser:in, Text | `announcements`, `calendar_events` | Zielgruppe, Verfasser:in, Redaktion | 365 Tage | Im Test |
 | Austausch im Team (Pinnwand) | Mitarbeitende | Name, Text, Zeit | `pins`, `pin_comments` | alle Mitarbeitenden | 30 Tage nach Ablauf | Im Test |
 | Umfragen | Mitarbeitende | Teilnahme; bei namentlichen Umfragen die Antwort | `polls`, `poll_options`, `poll_participations` | Redaktion; Ergebnis für die Zielgruppe | 365 Tage nach Schluss | Im Test |
 | Wissen (Dokumente, Handbuch) | Mitarbeitende | wer was geändert hat | `documents`, `handbook_pages`, `handbook_versions` | Zielgruppe bzw. alle | von Hand | Im Test |

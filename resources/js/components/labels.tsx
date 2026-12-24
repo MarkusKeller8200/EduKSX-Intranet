@@ -7,7 +7,7 @@ export function CategoryBadge({ category }: { category: Category | null }) {
     ) : null;
 }
 
-/** Zielgruppen für die Redaktion; wer nur liest, bekommt keine Gruppen übergeben und sieht nichts. */
+/** Zielgruppen eines Inhalts; ohne übergebene Gruppen erscheint nichts. */
 export function AudienceBadges({
     audience,
     groups,

@@ -34,10 +34,16 @@ export default function Announcements({
             title="Mitteilungen"
             description="Neues aus Schulleitung, Verwaltung und Betrieb."
             actions={
-                can('content.write') ? (
+                can('content.create') ? (
                     <Button
                         onClick={() =>
-                            setForm(announcementForm(categories, groups))
+                            setForm(
+                                announcementForm(
+                                    categories,
+                                    groups,
+                                    can('content.write'),
+                                ),
+                            )
                         }
                     >
                         Mitteilung schreiben

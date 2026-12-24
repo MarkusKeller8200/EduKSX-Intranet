@@ -66,7 +66,7 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
     Route::prefix('mitteilungen')->group(function (): void {
         Route::get('/', [AnnouncementController::class, 'index'])->name('announcements.index');
         Route::get('/{announcement}', [AnnouncementController::class, 'show'])->whereUuid('announcement')->name('announcements.show');
-        Route::middleware('can:content.write')->group(function (): void {
+        Route::middleware('can:content.create')->group(function (): void {
             Route::post('/', [AnnouncementController::class, 'store']);
             Route::put('/{announcement}', [AnnouncementController::class, 'update'])->whereUuid('announcement');
             Route::delete('/{announcement}', [AnnouncementController::class, 'destroy'])->whereUuid('announcement');
@@ -76,7 +76,7 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
         Route::get('/', [EventController::class, 'index'])->name('events');
         Route::post('/abo', [CalendarFeedController::class, 'store'])->middleware('throttle:10,1');
         Route::delete('/abo', [CalendarFeedController::class, 'destroy']);
-        Route::middleware('can:content.write')->group(function (): void {
+        Route::middleware('can:content.create')->group(function (): void {
             Route::post('/', [EventController::class, 'store']);
             Route::put('/{event}', [EventController::class, 'update'])->whereUuid('event');
             Route::delete('/{event}', [EventController::class, 'destroy'])->whereUuid('event');
@@ -118,7 +118,7 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
         Route::get('/', [HandbookController::class, 'index'])->name('handbook');
         Route::get('/{page}', [HandbookController::class, 'show'])->whereUuid('page')->name('handbook.show');
         Route::get('/{page}/fassungen/{number}', [HandbookController::class, 'version'])->whereUuid('page')->whereNumber('number')->name('handbook.version');
-        Route::middleware('can:content.write')->group(function (): void {
+        Route::middleware('can:content.create')->group(function (): void {
             Route::post('/', [HandbookController::class, 'store']);
             Route::put('/{page}', [HandbookController::class, 'update'])->whereUuid('page');
             Route::delete('/{page}', [HandbookController::class, 'destroy'])->whereUuid('page');

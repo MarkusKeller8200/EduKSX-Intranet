@@ -25,8 +25,8 @@ class EventController extends Controller
 
         return Inertia::render('events', [
             'today' => Today::date(), 'subscribed' => $user->calendar_token_hash !== null, 'subscription_url' => $request->session()->get('calendar_url'),
-            'events' => CalendarEvent::query()->with('category')->visibleTo($user)->where('ends_on', '>=', $from)->orderBy('starts_on')->orderBy('start_time')->limit(2000)->get()->map(ContentView::event(...)),
-            'categories' => Lists::categories('event'), 'groups' => $user->can('content.write') ? Lists::groups() : [],
+            'events' => CalendarEvent::query()->with('category')->visibleTo($user)->where('ends_on', '>=', $from)->orderBy('starts_on')->orderBy('start_time')->limit(2000)->get()->map(fn (CalendarEvent $e): array => [...ContentView::event($e), 'editable' => $e->external_id === null && $e->isEditableBy($user)]),
+            'categories' => Lists::categories('event'), 'groups' => $user->can('content.create') ? Lists::groups() : [],
         ]);
     }
 
@@ -37,9 +37,9 @@ class EventController extends Controller
         return back()->with('status', 'Der Termin ist erfasst.');
     }
 
-    public function update(Request $request, string $event): RedirectResponse
+    public function update(Request $request, #[CurrentUser] User $user, string $event): RedirectResponse
     {
-        $model = $this->own($event);
+        $model = $this->editable($event, $user);
         $data = $this->validated($request);
         $model->assertLockVersion($request->input('lock_version'));
         $model->update($data);
@@ -47,19 +47,20 @@ class EventController extends Controller
         return back()->with('status', 'Der Termin ist gespeichert.');
     }
 
-    public function destroy(string $event): RedirectResponse
+    public function destroy(#[CurrentUser] User $user, string $event): RedirectResponse
     {
-        $this->own($event)->delete();
+        $this->editable($event, $user)->delete();
 
         return back()->with('status', 'Der Termin ist gelöscht.');
     }
 
-    private function own(string $id): CalendarEvent
+    private function editable(string $id, User $user): CalendarEvent
     {
         $event = CalendarEvent::query()->findOrFail($id);
         if ($event->external_id !== null) {
             throw new AuthorizationException('Dieser Termin kommt aus EduKSX-Planner und lässt sich nur dort ändern.');
         }
+        $event->assertEditableBy($user);
 
         return $event;
     }

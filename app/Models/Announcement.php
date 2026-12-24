@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
- * Mitteilung der Redaktion: Entwurf ohne Zeitpunkt, geplant mit Zeitpunkt in der Zukunft.
+ * Mitteilung: Entwurf ohne Zeitpunkt, geplant mit Zeitpunkt in der Zukunft.
  *
  * @property string $title
  * @property string $body
@@ -38,6 +38,18 @@ class Announcement extends IntranetModel
     public function scopePublished(Builder $query): void
     {
         $query->where('published_at', '<=', now())->where(fn (Builder $q) => $q->whereNull('expires_on')->orWhere('expires_on', '>=', Today::date()));
+    }
+
+    /**
+     * Entwürfe, geplante und abgelaufene Mitteilungen sehen nur die Verfasser:in und die Redaktion.
+     *
+     * @param  Builder<static>  $query
+     */
+    public function scopePublishedFor(Builder $query, User $user): void
+    {
+        if (! $user->can('content.write')) {
+            $query->where(fn (Builder $q) => $q->where(fn (Builder $p) => $p->published())->orWhere('created_by_id', $user->id));
+        }
     }
 
     /** @return 'draft'|'planned'|'published'|'expired' */
