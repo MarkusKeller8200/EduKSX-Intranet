@@ -7,7 +7,7 @@ import type { AnnouncementDetail, Choice } from '@/types/intranet';
 export function announcementForm(
     categories: Choice[],
     groups: Choice[],
-    canPin: boolean,
+    isEditor: boolean,
     current?: AnnouncementDetail,
 ): FormSpec {
     return {
@@ -51,13 +51,27 @@ export function announcementForm(
                 type: 'date',
                 hint: 'Leer = unbefristet.',
             },
-            ...(canPin
+            ...(isEditor
                 ? [
                       {
                           name: 'is_pinned',
                           label: 'Als wichtig zuoberst anheften',
                           type: 'checkbox' as const,
                       },
+                      {
+                          name: 'needs_confirmation',
+                          label: 'Weisung: Bestätigung verlangen',
+                          type: 'checkbox' as const,
+                      },
+                      ...(current?.confirmation?.people?.confirmed.length
+                          ? [
+                                {
+                                    name: 'reset_confirmations',
+                                    label: 'Alle sollen neu bestätigen, weil sich der Inhalt geändert hat',
+                                    type: 'checkbox' as const,
+                                },
+                            ]
+                          : []),
                   ]
                 : []),
         ],
@@ -83,6 +97,7 @@ export function announcementForm(
                           : '07:00',
                   expires_on: current.expires_on ?? '',
                   is_pinned: current.is_pinned,
+                  needs_confirmation: current.needs_confirmation,
               }
             : { publish: 'now', publish_time: '07:00' },
         payload: current ? withVersion(current) : undefined,

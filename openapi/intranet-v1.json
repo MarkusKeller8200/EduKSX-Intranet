@@ -796,6 +796,7 @@
                     "category",
                     "audience",
                     "is_pinned",
+                    "needs_confirmation",
                     "published_at",
                     "expires_on",
                     "state"
@@ -835,6 +836,10 @@
                     "is_pinned": {
                         "type": "boolean",
                         "description": "Angeheftet"
+                    },
+                    "needs_confirmation": {
+                        "type": "boolean",
+                        "description": "Weisung, die eine Bestätigung verlangt"
                     },
                     "published_at": {
                         "type": "string",

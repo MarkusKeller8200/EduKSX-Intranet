@@ -50,7 +50,7 @@ final class PrivacyTest extends TestCase
         Contact::query()->create(['kind' => 'person', 'name' => 'Örsi Beispiel', 'phone' => '044 000 00 00', 'groups' => [], 'position' => 1]);
         Announcement::query()->create(['title' => 'Willkommen', 'body' => 'Wir begrüssen örsi beispiel.', 'audience' => [], 'is_pinned' => false, 'published_at' => now()]);
         $this->signIn();
-        $this->postJson('/admin/auskunft', ['name' => 'Örsi Beispiel', 'reference' => 'G-12'])->assertOk()->assertJsonPath('sections.1.items.0.phone', '044 000 00 00')->assertJsonPath('sections.6.items.0.title', 'Willkommen');
+        $this->postJson('/admin/auskunft', ['name' => 'Örsi Beispiel', 'reference' => 'G-12'])->assertOk()->assertJsonPath('sections.1.items.0.phone', '044 000 00 00')->assertJsonPath('sections.7.items.0.title', 'Willkommen');
         // Wer etwas erfasst hat, gehört zur Auskunft: das angemeldete Konto selbst
         $this->post('/mitteilungen', ['title' => 'Aus eigener Feder', 'body' => 'Text', 'audience' => [], 'publish' => 'now']);
         $this->assertStringContainsString('Aus eigener Feder', (string) json_encode(app(PersonExport::class)->for((string) auth()->user()?->name), JSON_UNESCAPED_UNICODE));

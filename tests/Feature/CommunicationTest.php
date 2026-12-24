@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Access\Accounts;
 use App\Content\Handbook;
 use App\Models\Announcement;
 use App\Models\CalendarEvent;
@@ -9,6 +10,7 @@ use App\Models\Pin;
 use App\Models\Poll;
 use App\Models\PollParticipation;
 use App\Models\User;
+use App\Privacy\PersonExport;
 use App\Support\BaseData;
 use App\Support\Today;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -89,6 +91,43 @@ final class CommunicationTest extends TestCase
         $this->signIn('editor');
         $this->put("/mitteilungen/{$own->id}", [...$input, 'publish' => 'now', 'lock_version' => $own->lock_version])->assertSessionHasNoErrors();
         $this->assertTrue($own->refresh()->is_pinned);
+    }
+
+    public function test_directive_is_confirmed_by_click_and_names_stay_with_the_editorial(): void
+    {
+        $teacher = User::factory()->role('reader')->groups(['lehrpersonen'])->create(['name' => 'Lena Muster']);
+        User::factory()->role('reader')->groups(['hausdienst'])->create(['name' => 'Hans Beispiel']);
+        $model = $this->announce(['title' => 'Weisung', 'audience' => ['lehrpersonen'], 'needs_confirmation' => true]);
+        $url = "/mitteilungen/{$model->id}";
+
+        $reader = $this->signIn('reader', ['lehrpersonen']);
+        $this->get('/mitteilungen')->assertInertia(fn ($p) => $p->where('announcements.0.to_confirm', true));
+        $this->get($url)->assertInertia(fn ($p) => $p->where('announcement.confirmation.expected', true)->where('announcement.confirmation.confirmed_at', null)->where('announcement.confirmation.people', null));
+        // Öffnen allein speichert nichts, zweimal klicken zählt einmal
+        $this->assertDatabaseCount('announcement_confirmations', 0);
+        $this->post("{$url}/gelesen")->assertSessionHasNoErrors();
+        $this->post("{$url}/gelesen")->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('announcement_confirmations', 1);
+        $this->get('/mitteilungen')->assertInertia(fn ($p) => $p->where('announcements.0.to_confirm', false));
+        $this->post('/mitteilungen', ['title' => 'Eigene', 'body' => 'x', 'audience' => [], 'publish' => 'now', 'needs_confirmation' => true]);
+        $this->assertFalse(Announcement::query()->where('title', 'Eigene')->firstOrFail()->needs_confirmation);
+        $this->assertStringContainsString('Weisung', (string) json_encode(app(PersonExport::class)->for($reader->name)));
+
+        $this->signIn('reader', ['hausdienst']);
+        $this->post("{$url}/gelesen")->assertNotFound();
+        $plain = $this->announce();
+        $this->post("/mitteilungen/{$plain->id}/gelesen")->assertSessionHasErrors('action');
+
+        $this->signIn('editor');
+        $this->get($url)->assertInertia(fn ($p) => $p->where('announcement.confirmation.expected', false)->where('announcement.confirmation.people.confirmed.0.name', $reader->name)->where('announcement.confirmation.people.missing', [$teacher->name]));
+        $this->put($url, ['title' => 'Weisung neu', 'body' => 'x', 'audience' => ['lehrpersonen'], 'publish' => 'now', 'needs_confirmation' => true, 'reset_confirmations' => true, 'lock_version' => $model->refresh()->lock_version])->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('announcement_confirmations', 0);
+
+        $this->actingAs($reader);
+        $this->post("{$url}/gelesen")->assertSessionHasNoErrors();
+        $reader->forceFill(['disabled_at' => now()])->save();
+        app(Accounts::class)->delete($reader);
+        $this->assertDatabaseCount('announcement_confirmations', 0);
     }
 
     public function test_publishing_keeps_the_date_and_detects_parallel_changes(): void

@@ -76,9 +76,18 @@ final class Dictionary
                 'category_id' => ['Kategorie', DataClass::Internal],
                 'audience' => ['Zielgruppen', DataClass::Internal, 'Leer = alle'],
                 'is_pinned' => ['Angeheftet', DataClass::Internal],
+                'needs_confirmation' => ['Weisung', DataClass::Internal, 'Verlangt eine Bestätigung'],
                 'published_at' => ['Veröffentlicht ab', DataClass::Internal, 'Leer = Entwurf'],
                 'expires_on' => ['Sichtbar bis', DataClass::Internal],
                 'source_module' => ['Meldendes Modul', DataClass::Internal],
+            ],
+        ],
+        'announcement_confirmations' => [
+            'kind' => TableKind::Organization,
+            'about' => ['Bestätigungen zu Weisungen', 'Wer eine Weisung mit «Gelesen» bestätigt hat', 'Nachweis der Kenntnisnahme'],
+            'columns' => [
+                'announcement_id' => ['Mitteilung', DataClass::Internal],
+                'user_id' => ['Konto', DataClass::Personal],
             ],
         ],
         'calendar_events' => [

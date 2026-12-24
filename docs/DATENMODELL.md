@@ -17,6 +17,7 @@ Massgebend sind die Migrationen in `database/migrations/`. Datenklasse und Bezei
 | --- | --- | --- | --- |
 | `audience_groups`, `categories`, `locations` | Gruppen, Kategorien mit Farbe, Standorte | intern | bleibt |
 | `announcements` | Mitteilungen mit Zielgruppe, Anheften, Start und Ende | intern (Verfasser:in: Personendaten) | 365 Tage nach Veröffentlichung |
+| `announcement_confirmations` | Bestätigung «Gelesen» je Konto und Weisung, ohne Änderungsverlauf | vertraulich (Personendaten) | mit der Mitteilung oder dem Konto |
 | `calendar_events` | Termine, eigene und solche aus EduKSX-Planner (`external_id`) | intern | 365 Tage nach dem Termin |
 | `pins`, `pin_comments` | Pinnwand und Kommentare | intern (Personendaten) | 30 Tage nach Ablauf |
 | `polls`, `poll_options`, `poll_participations` | Umfragen, Summe je Antwort, Teilnahme je Konto | vertraulich (Personendaten) | 365 Tage nach Schluss |
@@ -38,5 +39,5 @@ Die Fristen stehen unter Administration › Einstellungen. `intranet:aufraeumen`
 | Punkt | Umsetzung | Grund | Status |
 | --- | --- | --- | --- |
 | Anonyme Umfrage | `poll_participations` ohne Antwort, Summe in `poll_options.vote_count` | Wer wie gestimmt hat, ist nirgends gespeichert | Im Test |
-| Lesebestätigung | keine Tabelle; je Konto nur ein Zeitpunkt für die Glocke | keine Überwachung (Konzept E4) | Im Test |
+| Lesebestätigung | nur bei Weisungen und nur der Klick auf «Gelesen»; das Öffnen speichert nichts, die Glocke kennt je Konto einen Zeitpunkt | keine Überwachung (Konzept E4) | Im Test |
 | Doppelte Reservation | Prüfung in einer Transaktion mit Sperre auf dem Raum bzw. Gerät | zwei gleichzeitige Reservationen | Im Test |

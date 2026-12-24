@@ -26,7 +26,7 @@ Grundlage ist der Prototyp sek-intranet. Übernommen wird, was kein anderes EduK
 - keine Fachdaten anderer Module; das Intranet verlinkt sie oder zeigt sie über deren API an
 - keine Daten von Schüler:innen, keine Zugänge für Eltern und Externe
 - keine direkte Anbindung von Fremdsystemen (dafür `connect`)
-- keine Auswertung, wer was wann gelesen hat
+- keine Auswertung, wer was wann gelesen hat (Ausnahme: Weisungen, die man selbst bestätigt)
 
 ## 2. Abgrenzung
 
@@ -71,7 +71,7 @@ Ereignis (`planner.event.changed`) und zeigt sie nur zum Lesen.
 | --------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----- | ------- |
 | Grundgerüst     | anmelden mit zweitem Faktor, Darstellung wählen                            | –                                                                     | #4    | Im Test |
 | Start           | Überblick über Neues, Termine, Umfragen, eigene Reservationen, Anwendungen | –                                                                     | #5    | Im Test |
-| Mitteilungen    | lesen, filtern, schreiben, planen, an Zielgruppen richten, eigene ändern   | anheften, fremde ändern                                               | #6    | Im Test |
+| Mitteilungen    | lesen, filtern, schreiben, planen, an Zielgruppen richten, eigene ändern   | anheften, Weisungen mit Bestätigung, fremde ändern                    | #6    | Im Test |
 | Termine         | ansehen, abonnieren (#24), erfassen, eigene ändern                         | fremde ändern                                                         | #7    | Im Test |
 | Pinnwand        | Beitrag mit Ablaufdatum aufhängen, kommentieren, eigene ändern und löschen | fremde Beiträge entfernen                                             | #8    | Im Test |
 | Umfragen        | abstimmen (eine oder mehrere Antworten)                                    | erstellen, anonym oder namentlich, schliessen, auswerten              | #9    | Im Test |
@@ -100,7 +100,7 @@ die Redaktion. Geprüft wird auf dem Server, auch beim Herunterladen, in der Suc
 | E1  | Technik                     | Laravel, Inertia, React, `@eduksx/ui`, `eduksx/core`; Gerüst aus EduKSX-Flow                                                    | EMPFOHLEN   |
 | E2  | Datenbank                   | SQLite lokal, PostgreSQL im Betrieb mit Personendaten                                                                           | BESCHLOSSEN |
 | E3  | Anmeldung                   | lokale Konten mit Pflicht zum zweiten Faktor, bis EduKSX-Ident da ist; Echtbetrieb erst mit EduKSX-Ident (#26)                  | BESCHLOSSEN |
-| E4  | Lesebestätigung             | kein Leseprotokoll, die Glocke merkt sich je Konto nur einen Zeitpunkt; bei Weisungen später Bestätigung per Klick (#34)        | BESCHLOSSEN |
+| E4  | Lesebestätigung             | kein Leseprotokoll, die Glocke merkt sich je Konto nur einen Zeitpunkt; bei Weisungen Bestätigung per Klick (#34)               | BESCHLOSSEN |
 | E5  | Anonyme Umfragen            | gespeichert wird, wer teilgenommen hat, und getrennt die Summe je Antwort; Ergebnis erst nach Schluss und ab 3 Teilnahmen       | BESCHLOSSEN |
 | E6  | Termine und Verzeichnis     | übergangsweise im Intranet, abschaltbar                                                                                         | BESCHLOSSEN |
 | E7  | Texte                       | Markdown ohne HTML, Links nur `https:` und `mailto:`                                                                            | EMPFOHLEN   |
@@ -129,7 +129,8 @@ die Redaktion. Geprüft wird auf dem Server, auch beim Herunterladen, in der Suc
 
 Umgesetzt in den Meilensteinen 0.1.0 bis 0.5.0 (Tabelle in Kapitel 3). Kalender-Abo: #24 (Im Test).
 Nicht im Intranet, siehe Kapitel 2: #19 bis #22. Weitere Sprachen: #23 (Idee).
-Nach Entscheid: Schreibrechte #32 und Fristen, Dateigrösse #33 (Im Test); Weisungen #34, Excel #35, Suche über Module #36 (`triage`). Vor dem Echtbetrieb: #2 (Datenschutz) und #26 (EduKSX-Ident).
+Nach Entscheid: Schreibrechte #32, Fristen und Dateigrösse #33, Weisungen #34,
+Excel #35 (Im Test); Suche über Module #36 (`triage`). Vor dem Echtbetrieb: #2 (Datenschutz) und #26 (EduKSX-Ident).
 
 ## 7. Verlauf
 

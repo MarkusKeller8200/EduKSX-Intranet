@@ -147,6 +147,13 @@ export default function Contacts({
                         Drucken
                     </Button>
                     <a
+                        href="/verzeichnis/datei?format=xlsx"
+                        download
+                        className={buttonClasses({ variant: 'outline' })}
+                    >
+                        Als Excel exportieren
+                    </a>
+                    <a
                         href="/verzeichnis/datei"
                         download
                         className={buttonClasses({ variant: 'outline' })}

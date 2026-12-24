@@ -7,6 +7,7 @@ use App\Models\Document;
 use App\Models\HandbookPage;
 use App\Models\Location;
 use App\Support\BaseData;
+use EduKSX\Core\Spreadsheet\SpreadsheetReader;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -101,6 +102,15 @@ final class KnowledgeTest extends TestCase
         $this->assertStringContainsString('Lehrpersonen', $content);
         $this->assertDoesNotMatchRegularExpression('/(^|[;,\t"])=1\+1/m', $content);
         $this->assertSame(1, DB::table('security_events')->where('action', 'contacts.exported')->count());
+
+        $excel = $this->get('/verzeichnis/datei?format=xlsx')->assertOk()->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        $path = (string) tempnam(sys_get_temp_dir(), 'test');
+        file_put_contents($path, (string) $excel->getContent());
+        $rows = SpreadsheetReader::read($path, 'verzeichnis.xlsx', ['Name', 'Telefon']);
+        unlink($path);
+        $this->assertStringContainsString('044 000 00 00', (string) json_encode($rows));
+        $this->assertSame(2, DB::table('security_events')->where('action', 'contacts.exported')->count());
+        $this->get('/verzeichnis/datei?format=exe')->assertSessionHasErrors('format');
     }
 
     public function test_search_finds_umlauts_and_treats_wildcards_as_text(): void

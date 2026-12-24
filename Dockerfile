@@ -27,14 +27,11 @@ RUN npm run build
 # ---------- Laufzeit ----------
 FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS app
 
-# PostgreSQL für den Betrieb. INTRANET_PGSQL=0 baut ohne (nur SQLite) und braucht dann keine Debian-Pakete.
-ARG INTRANET_PGSQL=1
-RUN if [ "$INTRANET_PGSQL" = "1" ]; then \
-        apt-get update \
-        && apt-get install -y --no-install-recommends libpq-dev \
-        && rm -rf /var/lib/apt/lists/* \
-        && docker-php-ext-install pdo_pgsql; \
-    fi
+# PostgreSQL für den Betrieb, zip für Excel-Dateien
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpq-dev libzip-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-install pdo_pgsql zip
 
 COPY docker/apache.conf /etc/apache2/conf-enabled/zz-intranet.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/zz-intranet.ini

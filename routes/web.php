@@ -66,6 +66,7 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
     Route::prefix('mitteilungen')->group(function (): void {
         Route::get('/', [AnnouncementController::class, 'index'])->name('announcements.index');
         Route::get('/{announcement}', [AnnouncementController::class, 'show'])->whereUuid('announcement')->name('announcements.show');
+        Route::post('/{announcement}/gelesen', [AnnouncementController::class, 'confirm'])->whereUuid('announcement')->middleware('can:participation.write');
         Route::middleware('can:content.create')->group(function (): void {
             Route::post('/', [AnnouncementController::class, 'store']);
             Route::put('/{announcement}', [AnnouncementController::class, 'update'])->whereUuid('announcement');

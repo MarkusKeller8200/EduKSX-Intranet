@@ -71,7 +71,7 @@ Vorschlag: Auskunft über Administration › Auskunft an Personen. Die Seite «D
 | 2026-12-24 | Anmeldung | Echtbetrieb erst mit EduKSX-Ident (#26) | Projektverantwortliche:r, F3 |
 | 2026-12-24 | Kalender-Abo | nur Termine für alle, geheime und widerrufbare Adresse je Konto (#24) | Projektverantwortliche:r, F12 |
 | 2026-12-24 | Schreibrechte | alle Mitarbeitenden veröffentlichen Mitteilungen, Termine und Handbuchseiten (#32) | Projektverantwortliche:r, F13 |
-| 2026-12-24 | Lesebestätigung | nur bei Weisungen; Zweck und Grundlage vor der Umsetzung klären (#34) | Projektverantwortliche:r, F14 |
+| 2026-12-24 | Lesebestätigung | nur bei Weisungen, für Test mit erfundenen Daten umgesetzt; Zweck und Grundlage vor dem Echtbetrieb klären (#34, #2) | Projektverantwortliche:r, F14 |
 | 2026-12-24 | Umfragen, Reservationen | anonym als Vorgabe; alle sehen Name und Zeit einer Reservation, nicht den Zweck | Projektverantwortliche:r, F15 und F16 |
 | 2026-12-24 | Aufbewahrung | Mitteilungen und Termine 365 Tage (#33) | Projektverantwortliche:r, F17 |
 | 2026-12-24 | Dateien | bis 100 MB, ohne Virenscanner (#33) | Projektverantwortliche:r, F21 |

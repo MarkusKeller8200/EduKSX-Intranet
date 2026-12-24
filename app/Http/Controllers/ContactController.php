@@ -30,15 +30,16 @@ class ContactController extends Controller
     }
 
     /** Export mit Eintrag im Sicherheitsprotokoll (nur Anzahl), denn die Liste enthält Personendaten. */
-    public function export(#[CurrentUser] User $user): HttpResponse
+    public function export(Request $request, #[CurrentUser] User $user): HttpResponse
     {
+        $format = $request->validate(['format' => ['nullable', Rule::in(Download::FORMATS)]])['format'] ?? 'csv';
         $names = Lists::groupNames();
         $rows = Contact::query()->with('location')->orderBy('kind')->orderBy('position')->orderBy('name')->get();
-        SecurityLog::record('contacts.exported', Organization::id(), ['rows' => $rows->count()], null, new Actor('user', $user->id));
+        SecurityLog::record('contacts.exported', Organization::id(), ['rows' => $rows->count(), 'format' => $format], null, new Actor('user', $user->id));
 
-        return Download::table('csv', ['Art', 'Name', 'Funktion', 'Telefon', 'Mobil', 'E-Mail', 'Standort', 'Gruppen', 'Bemerkung'], $rows->map(fn (Contact $c): array => [
+        return Download::table($format, ['Art', 'Name', 'Funktion', 'Telefon', 'Mobil', 'E-Mail', 'Standort', 'Gruppen', 'Bemerkung'], $rows->map(fn (Contact $c): array => [
             Contact::KINDS[$c->kind], $c->name, $c->function_title, $c->phone, $c->mobile, $c->email, $c->location?->name, implode(', ', array_map(fn (string $g): string => $names[$g] ?? $g, $c->groups)), $c->note,
-        ]), 'verzeichnis');
+        ]), 'verzeichnis', 'Verzeichnis');
     }
 
     public function store(Request $request): RedirectResponse

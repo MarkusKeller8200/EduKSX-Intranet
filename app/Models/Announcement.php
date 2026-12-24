@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $created_by_id
  * @property User|null $author
  * @property bool $is_pinned
+ * @property bool $needs_confirmation
  * @property Carbon|null $published_at
  * @property string|null $expires_on
  * @property string|null $source_module
@@ -28,10 +29,13 @@ class Announcement extends IntranetModel
 
     protected $table = 'announcements';
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['lock_version' => 1, 'needs_confirmation' => false];
+
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['audience' => 'array', 'is_pinned' => 'boolean', 'published_at' => 'datetime'];
+        return ['audience' => 'array', 'is_pinned' => 'boolean', 'needs_confirmation' => 'boolean', 'published_at' => 'datetime'];
     }
 
     /** @param  Builder<static>  $query */

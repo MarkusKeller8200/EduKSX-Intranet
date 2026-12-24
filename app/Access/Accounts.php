@@ -2,6 +2,7 @@
 
 namespace App\Access;
 
+use App\Models\AnnouncementConfirmation;
 use App\Models\Pin;
 use App\Models\PinComment;
 use App\Models\PollParticipation;
@@ -106,6 +107,7 @@ final class Accounts
             PinComment::query()->where('created_by_id', $user->id)->delete();
             Pin::query()->where('created_by_id', $user->id)->delete();
             Reservation::query()->where('user_id', $user->id)->delete();
+            AnnouncementConfirmation::query()->where('user_id', $user->id)->delete();
             PollParticipation::query()->where('user_id', $user->id)->delete();
             $user->delete();
         });

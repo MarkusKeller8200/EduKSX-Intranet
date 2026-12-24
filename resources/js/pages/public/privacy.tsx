@@ -54,6 +54,12 @@ export default function Privacy({ operator, retention }: PublicProps) {
                         Teilnahmen.
                     </li>
                     <li>
+                        <strong>Weisungen:</strong> wann Sie auf «Gelesen»
+                        gedrückt haben. Das Öffnen einer Mitteilung speichert
+                        das Intranet nie. Die Bestätigung sehen Redaktion und
+                        Administration; sie verschwindet mit der Mitteilung.
+                    </li>
+                    <li>
                         <strong>Protokolle:</strong> Anmeldungen, Exporte und
                         Änderungen an Konten und Einstellungen.
                     </li>
