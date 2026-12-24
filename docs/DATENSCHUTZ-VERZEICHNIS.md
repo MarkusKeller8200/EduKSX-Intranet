@@ -43,7 +43,10 @@ Keine externen Dienste, keine KI-Dienste, keine Schriften oder Scripts von fremd
 - Rechte je Rolle, Sicht je Zielgruppe; gleich in Oberfläche, Suche, Download und API.
 - Trennung der Organisationen in jeder Abfrage.
 - Texte als Markdown ohne HTML; Dateien nur als Download, Typ am Inhalt geprüft.
-- Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer.
+- Protokolle ohne Feldwerte: Das Zugriffsprotokoll enthält weder Abfragen noch Referrer; Abrufe des Kalender-Abos fehlen ganz, weil
+  ihre Adresse geheim ist.
+- Kalender-Abo (#24): ohne Anmeldung lesbar, darum nur Termine ohne Zielgruppe mit Titel, Zeit und Ort. Geheime Adresse je Konto,
+  gespeichert nur als Hash, jederzeit ersetzbar; sie endet mit Sperre oder Löschung des Kontos und beim Zurücksetzen des Zugangs.
 - Auskunft an eine Person nur mit Recht, Bestätigung und Geschäftsnummer; protokolliert wird die Zahl der Treffer, nicht der Name.
 
 ## 5. Rechte der Betroffenen

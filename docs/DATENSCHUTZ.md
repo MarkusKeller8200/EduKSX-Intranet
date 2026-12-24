@@ -24,7 +24,8 @@ Ausgearbeitet in [DATENSCHUTZ-VERZEICHNIS](DATENSCHUTZ-VERZEICHNIS.md),
 **Status: OFFEN**
 
 Vorschlag: Mitarbeitende erfassen Inhalte im Browser → Anwendung → Datenbank und Dateiablage im eigenen Docker-Volume →
-angemeldete Mitarbeitende nach Zielgruppe. Nach aussen geht nichts von selbst. Andere EduKSX-Module erhalten nur mit einem
+angemeldete Mitarbeitende nach Zielgruppe. Nach aussen geht nichts von selbst. Wer den Kalender abonniert, gibt Termine für alle
+(Titel, Zeit, Ort) an den eigenen Kalender weiter. Andere EduKSX-Module erhalten nur mit einem
 Token der Administration Termine ohne Zielgruppe.
 
 ## 2. Aufbewahrung und Löschung
@@ -65,4 +66,7 @@ Vorschlag: Auskunft über Administration › Auskunft an Personen. Die Seite «D
 
 | Datum | Punkt | Entscheid | Quelle |
 | ----- | ----- | --------- | ------ |
-|       |       |           |        |
+| 2026-12-24 | Echtbetrieb | vorerst nur erfundene Daten; Klärung der DSFA bzw. Vorabkontrolle bleibt offen (#2) | Projektverantwortliche:r, F1 |
+| 2026-12-24 | Schutzbedarf | «vertraulich» | Projektverantwortliche:r, F2 |
+| 2026-12-24 | Anmeldung | Echtbetrieb erst mit EduKSX-Ident (#26) | Projektverantwortliche:r, F3 |
+| 2026-12-24 | Kalender-Abo | nur Termine für alle, geheime und widerrufbare Adresse je Konto (#24) | Projektverantwortliche:r, F12 |

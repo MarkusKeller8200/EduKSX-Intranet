@@ -30,7 +30,7 @@ final class PersonExport
         $users = User::query()->where('organization_id', Organization::id())->get()->filter(fn (User $u): bool => $this->contains($u->name, $name));
         $ids = array_values($users->pluck('id')->all());
         $sections = [
-            'Konten' => $users->map(fn (User $u): array => ['title' => $u->name, 'email' => $u->email, 'role' => $u->role, 'groups' => $u->groups, 'last_login_on' => $u->last_login_on]),
+            'Konten' => $users->map(fn (User $u): array => ['title' => $u->name, 'email' => $u->email, 'role' => $u->role, 'groups' => $u->groups, 'last_login_on' => $u->last_login_on, 'calendar_subscribed' => $u->calendar_token_hash !== null]),
             'Verzeichnis' => $this->mentioning(Contact::query(), ['name', 'function_title', 'note'], $name)->map(fn (Contact $c): array => ['title' => $c->name, ...$c->only(['function_title', 'email', 'phone', 'mobile', 'note', 'groups'])]),
             'Reservationen' => Reservation::query()->with('resource')->whereIn('user_id', $ids)->orderBy('starts_at')->get()->map(fn (Reservation $r): array => ['title' => $r->resource->name, 'starts_at' => $r->starts_at->toIso8601String(), 'ends_at' => $r->ends_at->toIso8601String(), 'purpose' => $r->purpose, 'status' => $r->status, 'decision_note' => $r->decision_note]),
             'Teilnahmen an Umfragen' => PollParticipation::query()->whereIn('user_id', $ids)->join('polls', 'polls.id', '=', 'poll_participations.poll_id')->get(['poll_participations.*', 'polls.title as poll_title'])->map(fn (PollParticipation $p): array => ['title' => $p->getAttribute('poll_title'), 'anonymous' => $p->option_ids === null, 'at' => $p->created_at?->toIso8601String()]),

@@ -10,6 +10,7 @@ import {
 } from '@eduksx/ui';
 import type { CalendarViewMode } from '@eduksx/ui';
 import { useState } from 'react';
+import CalendarSubscription from '@/components/calendar-subscription';
 import { Facts } from '@/components/data-list';
 import FormDialog from '@/components/form-dialog';
 import type { FormSpec } from '@/components/form-dialog';
@@ -27,11 +28,15 @@ import type { CategoryChoice, Choice, SchoolEvent } from '@/types/intranet';
 
 export default function Events({
     today,
+    subscribed,
+    subscription_url,
     events,
     categories,
     groups,
 }: {
     today: string;
+    subscribed: boolean;
+    subscription_url: string | null;
     events: SchoolEvent[];
     categories: CategoryChoice[];
     groups: Choice[];
@@ -47,6 +52,7 @@ export default function Events({
     });
     const [selected, setSelected] = useState<SchoolEvent | null>(null);
     const [form, setForm] = useState<FormSpec | null>(null);
+    const [subscribing, setSubscribing] = useState(false);
     const select = (id: string) =>
         setSelected(events.find((e) => e.id === id) ?? null);
     const edit = (event?: SchoolEvent) => {
@@ -118,9 +124,17 @@ export default function Events({
             title="Termine"
             description="Sitzungen, Anlässe und Weiterbildungen der Schule."
             actions={
-                can('content.write') ? (
-                    <Button onClick={() => edit()}>Termin erfassen</Button>
-                ) : undefined
+                <>
+                    <Button
+                        variant="outline"
+                        onClick={() => setSubscribing(true)}
+                    >
+                        Abonnieren
+                    </Button>
+                    {can('content.write') ? (
+                        <Button onClick={() => edit()}>Termin erfassen</Button>
+                    ) : null}
+                </>
             }
         >
             <Tabs
@@ -208,6 +222,12 @@ export default function Events({
                     </div>
                 ) : null}
             </Dialog>
+            <CalendarSubscription
+                open={subscribing}
+                onOpenChange={setSubscribing}
+                subscribed={subscribed}
+                url={subscription_url}
+            />
             <FormDialog form={form} onClose={() => setForm(null)} />
         </AppLayout>
     );

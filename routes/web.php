@@ -13,6 +13,7 @@ use App\Http\Controllers\AppController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\CalendarFeedController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\EventController;
@@ -33,6 +34,9 @@ foreach (PublicPageController::PAGES as $path => $page) {
 Route::get('/versionen', [PublicPageController::class, 'versions'])->name('public.versions');
 Route::get('/api/docs', [PublicPageController::class, 'api'])->middleware('web')->name('public.api');
 Route::get('/openapi/intranet-v1.json', [PublicPageController::class, 'openapi'])->name('public.openapi');
+
+// Kalender-Abo: Die geheime Adresse ersetzt die Anmeldung, ohne Sitzung und Cookies; das Zugriffsprotokoll lässt sie aus
+Route::get('/kalender-abo/{token}.ics', [CalendarFeedController::class, 'show'])->where('token', '[A-Za-z0-9]{40}')->withoutMiddleware('web')->middleware(['throttle:300,1', 'feature:events'])->name('calendar.feed');
 
 // ---- Anmeldung -----------------------------------------------------------------------------------------------------------
 Route::middleware('guest')->group(function (): void {
@@ -70,6 +74,8 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
     });
     Route::prefix('termine')->middleware('feature:events')->group(function (): void {
         Route::get('/', [EventController::class, 'index'])->name('events');
+        Route::post('/abo', [CalendarFeedController::class, 'store'])->middleware('throttle:10,1');
+        Route::delete('/abo', [CalendarFeedController::class, 'destroy']);
         Route::middleware('can:content.write')->group(function (): void {
             Route::post('/', [EventController::class, 'store']);
             Route::put('/{event}', [EventController::class, 'update'])->whereUuid('event');

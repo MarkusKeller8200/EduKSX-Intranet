@@ -59,6 +59,12 @@ sie `http://host.docker.internal:<port>`; damit sie auch im Browser stimmt, muss
 Der umgekehrte Weg: Administration › Modulzugänge legt ein Token an. Damit liest ein Modul Termine
 (`GET /api/v1/module/events`) oder veröffentlicht Mitteilungen (`POST /api/v1/module/announcements`).
 
+### Kalender-Abo
+
+Kalender rufen `/kalender-abo/<geheim>.ics` ohne Anmeldung ab. Der Container protokolliert diese Abrufe nicht. Ein vorgeschalteter
+Reverse-Proxy muss den Pfad `/kalender-abo/` ebenfalls aus seinem Protokoll ausnehmen. Dienste wie Outlook im Web brauchen eine
+aus dem Internet erreichbare HTTPS-Adresse; lokal unter `localhost` funktioniert das Abo nur mit einem Kalender auf demselben Rechner.
+
 ## Echtbetrieb
 
 Ein Echtbetrieb ist noch nicht freigegeben, siehe [DATENSCHUTZ](DATENSCHUTZ.md) und Issues #2 und #26. Vorgesehen sind

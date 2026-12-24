@@ -12,7 +12,7 @@ use Tests\TestCase;
 class SitemapTest extends TestCase
 {
     /** Adressen ohne eigene Seite: Betrieb und Schnittstellen */
-    private const TECHNICAL = ['up', 'health', '.well-known/', 'api/', 'openapi/', 'sanctum/', 'storage/', '_', 'admin/eduksx', 'eduksx/', 'robots.txt', 'sitemap.xml', 'metrics', 'version.json'];
+    private const TECHNICAL = ['up', 'health', '.well-known/', 'api/', 'openapi/', 'sanctum/', 'storage/', '_', 'admin/eduksx', 'eduksx/', 'robots.txt', 'sitemap.xml', 'metrics', 'version.json', 'kalender-abo/'];
 
     public function test_every_page_is_listed(): void
     {

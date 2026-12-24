@@ -51,11 +51,27 @@ final class Accounts
         $this->log('password.changed', $user);
     }
 
+    /** Geheimer Teil der Adresse zum Abonnieren; erscheint nur einmal, eine frühere Adresse gilt nicht mehr. */
+    public function createCalendarToken(User $user): string
+    {
+        $token = Str::random(40);
+        $user->forceFill(['calendar_token_hash' => hash('sha256', $token)])->save();
+        $this->log('calendar.subscribed', $user);
+
+        return $token;
+    }
+
+    public function removeCalendarToken(User $user): void
+    {
+        $user->forceFill(['calendar_token_hash' => null])->save();
+        $this->log('calendar.unsubscribed', $user);
+    }
+
     /** Neues Passwort; der zweite Faktor wird beim nächsten Anmelden neu eingerichtet und alle Sitzungen enden. */
     public function reset(User $user): string
     {
         $password = $this->password();
-        $user->forceFill(['password' => $password, 'password_is_temporary' => true, 'two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null, 'disabled_at' => null])->save();
+        $user->forceFill(['password' => $password, 'password_is_temporary' => true, 'two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null, 'calendar_token_hash' => null, 'disabled_at' => null])->save();
         $this->endSessions($user);
         $this->log('password.reset', $user);
         $this->log('mfa.reset', $user);

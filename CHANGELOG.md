@@ -18,6 +18,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Administration (#17):** Konten, Gruppen, Kategorien, Standorte, abschaltbare Bereiche, Löschfristen, Auskunft an Personen.
 - **Betrieb (#18):** API v1 mit OpenAPI, Docker-Container `eduksx-intranet`, Script für Windows zum Mergen, Bauen und Starten mit
   Rückkehr zum vorherigen Stand.
+- **Kalender-Abo (#24):** Termine für alle in Outlook oder auf dem Telefon, über eine geheime Adresse je Konto. Sie lässt sich
+  ersetzen und beenden.
 - **Doku:** Konzept, Datenmodell, Betrieb, Entwürfe zum Datenschutz, gesammelte Fragen.
 
 ### Geändert

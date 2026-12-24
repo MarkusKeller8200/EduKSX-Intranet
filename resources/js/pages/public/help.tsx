@@ -54,6 +54,13 @@ export default function Help() {
                     zeigt die nächsten Monate untereinander, praktisch auf dem
                     Telefon. Ein Klick auf den Termin öffnet die Einzelheiten.
                 </p>
+                <p>
+                    «Abonnieren» erstellt eine persönliche Adresse für Outlook
+                    oder den Kalender Ihres Telefons. Dort erscheinen nur
+                    Termine für alle. Geben Sie die Adresse nicht weiter. Mit
+                    «Neue Adresse» oder «Abo beenden» gilt die bisherige nicht
+                    mehr.
+                </p>
                 <Picture name="termine" alt="Kalender mit Terminen" />
             </InfoSection>
             <InfoSection id="umfragen" title="An einer Umfrage teilnehmen">

@@ -34,6 +34,8 @@ const ACTIONS: Record<string, string> = {
     'module.disconnected': 'Modul getrennt',
     'retention.applied': 'Alte Inhalte gelöscht',
     'mfa.reset': 'Zweiter Faktor zurückgesetzt',
+    'calendar.subscribed': 'Adresse für Kalender-Abo erstellt',
+    'calendar.unsubscribed': 'Kalender-Abo beendet',
 };
 
 export default function SecurityLog({

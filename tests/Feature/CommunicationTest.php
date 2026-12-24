@@ -87,6 +87,42 @@ final class CommunicationTest extends TestCase
         $this->assertSame(1, CalendarEvent::query()->count());
     }
 
+    public function test_calendar_subscription_shows_only_events_for_everyone(): void
+    {
+        $user = $this->signIn('reader');
+        $this->travelTo('2027-06-01 10:00:00');
+        $event = ['starts_on' => '2027-07-05', 'ends_on' => '2027-07-05'];
+        CalendarEvent::query()->create([...$event, 'title' => 'Ausflug, Gruppe; «Süd» '.str_repeat('ä', 60), 'start_time' => '08:00', 'end_time' => '11:30', 'place' => 'Aula', 'description' => 'Interner Hinweis', 'audience' => []]);
+        CalendarEvent::query()->create([...$event, 'title' => 'Ganztägig', 'audience' => []]);
+        CalendarEvent::query()->create([...$event, 'title' => 'Nur Leitung', 'audience' => ['schulleitung']]);
+        $this->post('/termine/abo')->assertRedirect();
+        $url = (string) session('calendar_url');
+        $this->assertStringNotContainsString(basename($url, '.ics'), (string) json_encode(DB::table('users')->get()));
+        $response = $this->get($url)->assertOk()->assertHeader('Content-Type', 'text/calendar; charset=utf-8')->assertCookieMissing(config('session.cookie'));
+        $body = (string) $response->getContent();
+        foreach (explode("\r\n", $body) as $line) {
+            $this->assertLessThanOrEqual(75, strlen($line));
+            $this->assertTrue(mb_check_encoding($line, 'UTF-8'));
+        }
+        $text = str_replace("\r\n ", '', $body);
+        // Sommerzeit: 08:00 in Zürich ist 06:00 UTC
+        $this->assertStringContainsString("DTSTART:20270705T060000Z\r\nDTEND:20270705T093000Z", $text);
+        $this->assertStringContainsString("DTSTART;VALUE=DATE:20270705\r\nDTEND;VALUE=DATE:20270706", $text);
+        $this->assertStringContainsString('SUMMARY:Ausflug\\, Gruppe\\; «Süd»', $text);
+        $this->assertStringNotContainsString('Nur Leitung', $text);
+        $this->assertStringNotContainsString('Interner Hinweis', $text);
+
+        $this->post('/termine/abo');
+        $this->get($url)->assertNotFound();
+        $new = (string) session('calendar_url');
+        $user->refresh()->forceFill(['disabled_at' => now()])->save();
+        $this->get($new)->assertNotFound();
+        $user->forceFill(['disabled_at' => null])->save();
+        $this->get($new)->assertOk();
+        $this->delete('/termine/abo')->assertSessionHasNoErrors();
+        $this->get($new)->assertNotFound();
+    }
+
     public function test_pins_belong_to_their_author(): void
     {
         $this->signIn('reader');
