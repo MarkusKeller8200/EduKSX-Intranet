@@ -1,0 +1,1616 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "EduKSX-Intranet API",
+        "version": "0.1.0",
+        "description": "Inhalte des Intranets lesen und aus anderen Modulen Mitteilungen veröffentlichen. Personen nutzen die API mit ihrer Sitzung (zweiter Faktor nötig), andere Module mit einem Servicekonto und eigenem Scope. Ereignisse anderer Module kommen signiert an `/api/v1/platform-events` (EduKSX-Core).",
+        "license": {
+            "name": "AGPL-3.0-or-later",
+            "identifier": "AGPL-3.0-or-later"
+        },
+        "contact": {
+            "name": "EduKSX",
+            "url": "https://github.com/MarkusKeller8200/EduKSX-Intranet"
+        },
+        "x-eduksx-module": "intranet",
+        "x-eduksx-api-standard": "1.3"
+    },
+    "servers": [
+        {
+            "url": "/"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Kommunikation",
+            "description": "Mitteilungen und Termine"
+        },
+        {
+            "name": "Wissen",
+            "description": "Dokumente, Handbuch und Verzeichnis"
+        },
+        {
+            "name": "Ressourcen",
+            "description": "Räume und Geräte"
+        },
+        {
+            "name": "Suche",
+            "description": "Gemeinsame Suche"
+        },
+        {
+            "name": "Module",
+            "description": "Zusammenarbeit mit anderen Modulen"
+        }
+    ],
+    "paths": {
+        "/api/v1/announcements": {
+            "get": {
+                "operationId": "listAnnouncements",
+                "tags": [
+                    "Kommunikation"
+                ],
+                "summary": "Veröffentlichte Mitteilungen",
+                "description": "Neuste zuerst, nur was für die eigenen Gruppen bestimmt ist.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Announcement"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/announcements/{announcement}": {
+            "get": {
+                "operationId": "getAnnouncement",
+                "tags": [
+                    "Kommunikation"
+                ],
+                "summary": "Eine Mitteilung lesen",
+                "description": "Mit vollem Text in Markdown.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "parameters": [
+                    {
+                        "name": "announcement",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "description": "Kennung",
+                        "example": "0193b0a0-0000-7000-8000-000000000000"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Announcement"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/events": {
+            "get": {
+                "operationId": "listEvents",
+                "tags": [
+                    "Kommunikation"
+                ],
+                "summary": "Termine in einem Zeitraum",
+                "description": "Nur Termine, die für die eigenen Gruppen bestimmt sind.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "ab Tag, Vorgabe heute",
+                        "example": "2027-01-04"
+                    },
+                    {
+                        "name": "until",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "bis Tag, Vorgabe 90 Tage später, höchstens ein Jahr",
+                        "example": "2027-04-04"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Event"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/documents": {
+            "get": {
+                "operationId": "listDocuments",
+                "tags": [
+                    "Wissen"
+                ],
+                "summary": "Dokumente und Links",
+                "description": "Nur was für die eigenen Gruppen bestimmt ist.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Document"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/handbook-pages": {
+            "get": {
+                "operationId": "listHandbookPages",
+                "tags": [
+                    "Wissen"
+                ],
+                "summary": "Inhaltsverzeichnis des Handbuchs",
+                "description": "Seiten in Lesereihenfolge mit Tiefe und Nummer.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/HandbookEntry"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/handbook-pages/{page}": {
+            "get": {
+                "operationId": "getHandbookPage",
+                "tags": [
+                    "Wissen"
+                ],
+                "summary": "Eine Seite des Handbuchs lesen",
+                "description": "Die aktuelle Fassung mit Text in Markdown.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "description": "Kennung",
+                        "example": "0193b0a0-0000-7000-8000-000000000000"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/HandbookPage"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/contacts": {
+            "get": {
+                "operationId": "listContacts",
+                "tags": [
+                    "Wissen"
+                ],
+                "summary": "Verzeichnis",
+                "description": "Personen, Stellen und Notfallnummern.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Contact"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/reservations": {
+            "get": {
+                "operationId": "listReservations",
+                "tags": [
+                    "Ressourcen"
+                ],
+                "summary": "Belegung von Räumen und Geräten",
+                "description": "Offene Anfragen und freigegebene Reservationen.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "ab Tag, Vorgabe heute",
+                        "example": "2027-01-04"
+                    },
+                    {
+                        "name": "until",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "bis Tag, Vorgabe 90 Tage später, höchstens ein Jahr",
+                        "example": "2027-04-04"
+                    },
+                    {
+                        "name": "resource_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "description": "nur dieser Raum oder dieses Gerät",
+                        "example": "0193b0a0-0000-7000-8000-000000000000"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Reservation"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/search": {
+            "get": {
+                "operationId": "searchContent",
+                "tags": [
+                    "Suche"
+                ],
+                "summary": "In allen Bereichen suchen",
+                "description": "Höchstens acht Treffer je Bereich.",
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-eduksx-ability": "content.read",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 100
+                        },
+                        "description": "Suchwörter, alle müssen vorkommen",
+                        "example": "aula"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/SearchResult"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/module/events": {
+            "get": {
+                "operationId": "listModuleEvents",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Kommende Termine für andere Module",
+                "description": "Nur Termine ohne Zielgruppe, ab heute und ohne Beschreibung.",
+                "security": [
+                    {
+                        "service_token": []
+                    }
+                ],
+                "x-eduksx-scope": "intranet:events.read",
+                "x-eduksx-ability": "events.read",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ModuleEvent"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/E404"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        },
+        "/api/v1/module/announcements": {
+            "post": {
+                "operationId": "createModuleAnnouncement",
+                "tags": [
+                    "Module"
+                ],
+                "summary": "Mitteilung eines Moduls veröffentlichen",
+                "description": "Erscheint sofort mit dem Namen des Moduls. Ohne Personendaten.",
+                "security": [
+                    {
+                        "service_token": []
+                    }
+                ],
+                "x-eduksx-scope": "intranet:announcements.write",
+                "x-eduksx-ability": "announcements.write",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewAnnouncement"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Veröffentlicht",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "description": "Neue Mitteilung",
+                                            "required": [
+                                                "id"
+                                            ],
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "description": "Kennung",
+                                                    "format": "uuid"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/E401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/E403"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/E422"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/E429"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "session": {
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "eduksx_intranet_session",
+                "description": "Sitzung der Oberfläche; schreibende Anfragen mit X-XSRF-TOKEN"
+            },
+            "service_token": {
+                "type": "http",
+                "scheme": "bearer",
+                "description": "Token eines Servicekontos (Administration › Modulzugänge)"
+            }
+        },
+        "schemas": {
+            "Problem": {
+                "type": "object",
+                "required": [
+                    "type",
+                    "title",
+                    "status"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "detail": {
+                        "type": "string"
+                    },
+                    "errors": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "description": "Fehler nach RFC 9457"
+            },
+            "Category": {
+                "type": "object",
+                "description": "Kategorie",
+                "required": [
+                    "name",
+                    "color"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name"
+                    },
+                    "color": {
+                        "type": "string",
+                        "description": "Farbe aus dem Farbkonzept"
+                    }
+                }
+            },
+            "Announcement": {
+                "type": "object",
+                "description": "Mitteilung",
+                "required": [
+                    "id",
+                    "title",
+                    "excerpt",
+                    "category",
+                    "audience",
+                    "is_pinned",
+                    "published_at",
+                    "expires_on",
+                    "state"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Titel"
+                    },
+                    "excerpt": {
+                        "type": "string",
+                        "description": "Anfang des Textes ohne Auszeichnung"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Kategorie"
+                    },
+                    "audience": {
+                        "type": "array",
+                        "description": "Kürzel der Gruppen, leer = alle",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "is_pinned": {
+                        "type": "boolean",
+                        "description": "Angeheftet"
+                    },
+                    "published_at": {
+                        "type": "string",
+                        "description": "Veröffentlicht am",
+                        "format": "date-time"
+                    },
+                    "expires_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Letzter Tag",
+                        "format": "date"
+                    },
+                    "state": {
+                        "type": "string",
+                        "description": "Zustand",
+                        "enum": [
+                            "draft",
+                            "planned",
+                            "published",
+                            "expired"
+                        ]
+                    },
+                    "body": {
+                        "type": "string",
+                        "description": "Text in Markdown"
+                    },
+                    "category_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Kategorie",
+                        "format": "uuid"
+                    },
+                    "author": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Verfasst von"
+                    },
+                    "lock_version": {
+                        "type": "integer",
+                        "description": "Stand für If-Match bzw. gleichzeitige Änderungen",
+                        "minimum": 0
+                    }
+                }
+            },
+            "ModuleEvent": {
+                "type": "object",
+                "description": "Termin für andere Module, ohne Beschreibung",
+                "required": [
+                    "id",
+                    "title",
+                    "place",
+                    "category",
+                    "starts_on",
+                    "ends_on",
+                    "start_time",
+                    "end_time"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Titel"
+                    },
+                    "place": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Ort"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Kategorie"
+                    },
+                    "starts_on": {
+                        "type": "string",
+                        "description": "Erster Tag",
+                        "format": "date"
+                    },
+                    "ends_on": {
+                        "type": "string",
+                        "description": "Letzter Tag",
+                        "format": "date"
+                    },
+                    "start_time": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Beginn, leer = ganztägig",
+                        "example": "13:30"
+                    },
+                    "end_time": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Ende",
+                        "example": "15:00"
+                    }
+                }
+            },
+            "Event": {
+                "type": "object",
+                "description": "Termin",
+                "required": [
+                    "id",
+                    "title",
+                    "place",
+                    "category",
+                    "starts_on",
+                    "ends_on",
+                    "start_time",
+                    "end_time",
+                    "description",
+                    "category_id",
+                    "audience",
+                    "read_only",
+                    "lock_version"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Titel"
+                    },
+                    "place": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Ort"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Kategorie"
+                    },
+                    "starts_on": {
+                        "type": "string",
+                        "description": "Erster Tag",
+                        "format": "date"
+                    },
+                    "ends_on": {
+                        "type": "string",
+                        "description": "Letzter Tag",
+                        "format": "date"
+                    },
+                    "start_time": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Beginn, leer = ganztägig",
+                        "example": "13:30"
+                    },
+                    "end_time": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Ende",
+                        "example": "15:00"
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Beschreibung"
+                    },
+                    "category_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Kategorie",
+                        "format": "uuid"
+                    },
+                    "audience": {
+                        "type": "array",
+                        "description": "Kürzel der Gruppen, leer = alle",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "read_only": {
+                        "type": "boolean",
+                        "description": "Kommt aus EduKSX-Planner"
+                    },
+                    "lock_version": {
+                        "type": "integer",
+                        "description": "Stand für If-Match bzw. gleichzeitige Änderungen",
+                        "minimum": 0
+                    }
+                }
+            },
+            "Document": {
+                "type": "object",
+                "description": "Dokument oder Link",
+                "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "category",
+                    "category_id",
+                    "audience",
+                    "kind",
+                    "is_template",
+                    "url",
+                    "file_name",
+                    "file_type",
+                    "file_size",
+                    "updated_at",
+                    "lock_version"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Titel"
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Beschreibung"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Kategorie"
+                    },
+                    "category_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Kategorie",
+                        "format": "uuid"
+                    },
+                    "audience": {
+                        "type": "array",
+                        "description": "Kürzel der Gruppen, leer = alle",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "Art",
+                        "enum": [
+                            "file",
+                            "link"
+                        ]
+                    },
+                    "is_template": {
+                        "type": "boolean",
+                        "description": "Vorlage"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Adresse der Datei oder des Links"
+                    },
+                    "file_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Dateiname"
+                    },
+                    "file_type": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Dateityp"
+                    },
+                    "file_size": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Grösse in Bytes"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "description": "Geändert am",
+                        "format": "date-time"
+                    },
+                    "lock_version": {
+                        "type": "integer",
+                        "description": "Stand für If-Match bzw. gleichzeitige Änderungen",
+                        "minimum": 0
+                    }
+                }
+            },
+            "HandbookEntry": {
+                "type": "object",
+                "description": "Eintrag im Inhaltsverzeichnis",
+                "required": [
+                    "id",
+                    "title",
+                    "depth",
+                    "number",
+                    "parent_id",
+                    "review_on"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Titel"
+                    },
+                    "depth": {
+                        "type": "integer",
+                        "description": "Tiefe, 0 = Kapitel",
+                        "minimum": 0
+                    },
+                    "number": {
+                        "type": "string",
+                        "description": "Nummer",
+                        "example": "2.1"
+                    },
+                    "parent_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Übergeordnete Seite",
+                        "format": "uuid"
+                    },
+                    "review_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Nächste Prüfung",
+                        "format": "date"
+                    }
+                }
+            },
+            "HandbookPage": {
+                "type": "object",
+                "description": "Seite des Handbuchs",
+                "required": [
+                    "id",
+                    "parent_id",
+                    "title",
+                    "body",
+                    "responsible",
+                    "review_on",
+                    "version_number"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "parent_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Übergeordnete Seite",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Titel"
+                    },
+                    "body": {
+                        "type": "string",
+                        "description": "Text in Markdown"
+                    },
+                    "responsible": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Zuständige Stelle"
+                    },
+                    "review_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Nächste Prüfung",
+                        "format": "date"
+                    },
+                    "version_number": {
+                        "type": "integer",
+                        "description": "Fassung",
+                        "minimum": 1
+                    }
+                }
+            },
+            "Contact": {
+                "type": "object",
+                "description": "Eintrag im Verzeichnis",
+                "required": [
+                    "id",
+                    "kind",
+                    "name",
+                    "function_title",
+                    "email",
+                    "phone",
+                    "mobile",
+                    "note",
+                    "groups",
+                    "location",
+                    "location_id",
+                    "position",
+                    "lock_version"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "Art",
+                        "enum": [
+                            "person",
+                            "service",
+                            "emergency"
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name"
+                    },
+                    "function_title": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Funktion"
+                    },
+                    "email": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "E-Mail"
+                    },
+                    "phone": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Telefon"
+                    },
+                    "mobile": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Mobiltelefon"
+                    },
+                    "note": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Bemerkung"
+                    },
+                    "groups": {
+                        "type": "array",
+                        "description": "Kürzel der Gruppen",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "location": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Standort"
+                    },
+                    "location_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Standort",
+                        "format": "uuid"
+                    },
+                    "position": {
+                        "type": "integer",
+                        "description": "Reihenfolge"
+                    },
+                    "lock_version": {
+                        "type": "integer",
+                        "description": "Stand für If-Match bzw. gleichzeitige Änderungen",
+                        "minimum": 0
+                    }
+                }
+            },
+            "Reservation": {
+                "type": "object",
+                "description": "Reservation; Zweck nur für die Person selbst und die Redaktion",
+                "required": [
+                    "id",
+                    "resource_id",
+                    "resource",
+                    "starts_at",
+                    "ends_at",
+                    "person",
+                    "status",
+                    "own",
+                    "in_series",
+                    "purpose",
+                    "decision_note"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Kennung",
+                        "format": "uuid"
+                    },
+                    "resource_id": {
+                        "type": "string",
+                        "description": "Raum oder Gerät",
+                        "format": "uuid"
+                    },
+                    "resource": {
+                        "type": "string",
+                        "description": "Name von Raum oder Gerät"
+                    },
+                    "starts_at": {
+                        "type": "string",
+                        "description": "Beginn",
+                        "format": "date-time"
+                    },
+                    "ends_at": {
+                        "type": "string",
+                        "description": "Ende",
+                        "format": "date-time"
+                    },
+                    "person": {
+                        "type": "string",
+                        "description": "Reserviert von"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Zustand",
+                        "enum": [
+                            "requested",
+                            "approved",
+                            "declined",
+                            "cancelled"
+                        ]
+                    },
+                    "own": {
+                        "type": "boolean",
+                        "description": "Eigene Reservation"
+                    },
+                    "in_series": {
+                        "type": "boolean",
+                        "description": "Teil einer Serie"
+                    },
+                    "purpose": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Zweck"
+                    },
+                    "decision_note": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Begründung des Entscheids"
+                    }
+                }
+            },
+            "SearchResult": {
+                "type": "object",
+                "description": "Treffer eines Bereichs",
+                "required": [
+                    "key",
+                    "label",
+                    "items"
+                ],
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "description": "Bereich"
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "Bezeichnung"
+                    },
+                    "items": {
+                        "type": "array",
+                        "description": "Treffer",
+                        "items": {
+                            "type": "object",
+                            "description": "Treffer",
+                            "required": [
+                                "title",
+                                "text",
+                                "href",
+                                "external"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "description": "Titel"
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "description": "Ausschnitt"
+                                },
+                                "href": {
+                                    "type": "string",
+                                    "description": "Adresse"
+                                },
+                                "external": {
+                                    "type": "boolean",
+                                    "description": "Fremde Adresse oder Datei"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "NewAnnouncement": {
+                "type": "object",
+                "description": "Mitteilung eines Moduls",
+                "required": [
+                    "title",
+                    "body",
+                    "module",
+                    "audience"
+                ],
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "description": "Titel",
+                        "maxLength": 160,
+                        "example": "Neue Kurse sind ausgeschrieben"
+                    },
+                    "body": {
+                        "type": "string",
+                        "description": "Text in Markdown, ohne Personendaten",
+                        "maxLength": 20000,
+                        "example": "Die Anmeldung ist ab sofort offen."
+                    },
+                    "module": {
+                        "type": "string",
+                        "description": "Schlüssel des meldenden Moduls",
+                        "pattern": "^[a-z][a-z0-9]{1,15}$",
+                        "example": "course"
+                    },
+                    "audience": {
+                        "type": "array",
+                        "description": "Kürzel der Gruppen, leer = alle",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "lehrpersonen"
+                        ]
+                    },
+                    "expires_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Letzter Tag",
+                        "format": "date",
+                        "example": "2027-02-28"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "E401": {
+                "description": "Nicht angemeldet",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E403": {
+                "description": "Keine Berechtigung",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E404": {
+                "description": "Nicht gefunden",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E422": {
+                "description": "Ungültige Angaben",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            },
+            "E429": {
+                "description": "Zu viele Anfragen",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Problem"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

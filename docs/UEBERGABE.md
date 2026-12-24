@@ -1,38 +1,50 @@
 # Übergabe an einen neuen Chat – EduKSX-Intranet
 
-Stand: **JJJJ-MM-TT (hh:mm)** – ein Satz zum Stand (letztes Release, laufender Meilenstein, was im Beta-Test ist).
+Stand: **2026-12-24 (03:15)** – alle Bereiche umgesetzt, Pull Request offen, noch kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Start nächster Chat (Übergabe JJJJ-MM-TT, hh:mm)
+## Start nächster Chat (Übergabe 2026-12-24, 03:15)
 
-**Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende `KONZEPT-*.md`.
+**Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → [KONZEPT-INTRANET.md](KONZEPT-INTRANET.md).
 
 **Stand Code und CI**
 
-- `main` = `abc1234` (kurz, was der letzte Commit war). Arbeitsbaum sauber? CI auf `main` grün?
-- Letztes Release **v0.1.0** (Datum). Release in Arbeit? Nächstes nur auf ausdrückliche Freigabe.
-- Prüfen: `composer ci:check` (Anzahl Tests, Dauer); weitere Prüfungen mit Befehl.
+- `main` = `e205283` (Blueprint und Einstellungen auf GitHub). Der Zweig `claude/project-thread-5f21j6` enthält das ganze Portal.
+- Kein Release. Nächstes nur auf ausdrückliche Freigabe.
+- Prüfen: `composer ci:check`; Image und Barrierefreiheit laufen in GitHub Actions, sobald der Pull Request «Bereit zur Prüfung» ist.
 
 **Offene Issues und ihr Status**
 
-| Issue | Meilenstein   | Status         | Inhalt / Testliste                                               |
-| ----- | ------------- | -------------- | ---------------------------------------------------------------- |
-| #1    | 0.2.0 – Thema | `_3 Beta-Test` | was zu testen ist                                                |
-| #2    | Funktionen    | `_1 bereit`    | **nicht umgesetzt** – erst auf Wort von Projektverantwortliche:r |
+| Issue | Meilenstein | Status | Inhalt / Testliste |
+| --- | --- | --- | --- |
+| #4 bis #18 | 0.1.0 bis 0.5.0 | Im Test nach dem Merge | Umfang aus dem Konzept, Testliste je Issue |
+| #2 | 0.1.0 – Grundgerüst | `triage` | DSFA bzw. Vorabkontrolle klären |
+| #26 | 0.5.0 – Betrieb | `triage` | Anmeldung über EduKSX-Ident vor dem Echtbetrieb |
+| #19 bis #22 | Funktionen | `triage` | zu klären, **nicht umgesetzt** |
+| #23, #24 | Verbesserungen | `triage` | **nicht umgesetzt** |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
-**Aufgaben für die nächste Version** (aus Chats; je ein Issue mit `triage` im Meilenstein der nächsten Version)
+**Aufgaben für die nächste Version:** keine neuen; Fragen siehe Entscheide.
 
-- #n – Kurztext (oder «keine»)
+**Abgelegte Dateien aus Chats:** [entscheide/2026-12-24-offene-fragen.md](entscheide/2026-12-24-offene-fragen.md)
 
-**Abgelegte Dateien aus Chats:** `docs/plan/…`, `docs/berichte/…`, `docs/entscheide/…`, `docs/pruefung/…` (oder «keine»)
+**Einstellungen auf GitHub**
+
+- Secret `BLUEPRINT_ADMIN_TOKEN` ist eingetragen, «Einstellungen anwenden» läuft, die Einstellungen von Hand sind erledigt (#25, PR 27).
+- Bei Fehler 403 zuerst prüfen, ob das Token EduKSX-Intranet noch unter «Repository access» hat.
+- Noch ohne Wert: `APP_URL` (test, produktion), `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PFAD`; nötig erst beim Ausrollen.
 
 **Hinweise für die Arbeit**
 
-- Werkzeuge, Testdaten, Stolpersteine (z. B. Cache, Zugänge, was nur von Hand geht).
+- Nur erfundene Daten. sek-intranet ist privat: keine Namen, Adressen oder Links daraus übernehmen.
+- Das Modell für Räume und Geräte heisst `Bookable`, die Tabelle `resources` («Resource» stört phpstan).
+- Neue Seite: Eintrag in `resources/js/lib/pages.json`, sonst schlägt der Test der Sitemap fehl.
+- Neue Spalte: Eintrag in `app/Data/Dictionary.php` mit Datenklasse.
+- Neues Recht: `config/eduksx.php`, danach `php artisan eduksx:rollen-rechte`.
+- `scripts/intranet-aktualisieren.ps1` braucht die BOM am Anfang, sonst liest Windows PowerShell Umlaute falsch.
 
 **Arbeitsregeln** (siehe AGENTS.md)
 
@@ -43,14 +55,12 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 
 ## Sitzungen
 
-Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
-gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+### Sitzung 2026-12-24 (01:00–) – Konzept und Umsetzung
 
-### Sitzung JJJJ-MM-TT (hh:mm–) – Thema
-
-- …
+- Architektur und sek-intranet gelesen, Blueprint angewendet, Konzept, Meilensteine und Issues angelegt.
+- #4 bis #18 umgesetzt; im Container mit Browser geprüft (Abläufe, Handy, dunkel, Barrierefreiheit), Script mit PowerShell 7 geprüft.
+- Offen: Fragen F1 bis F21.
 
 ## Entscheide
 
-Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
-gehören zusätzlich in AGENTS.md.
+- Entscheid 2026-12-24: Umfang nach Konzept freigegeben, offene Fragen vorläufig selbst entscheiden und sammeln (Auftrag).

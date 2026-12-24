@@ -6,6 +6,20 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Grundgerüst (#4):** Anmeldung mit lokalem Konto und Pflicht zum zweiten Faktor und zum
+  Ersetzen des Einmal-Passworts, Rollen und Zielgruppen, Darstellung hell und dunkel.
+- **Kommunikation (#5 bis #9):** Start mit Überblick, Mitteilungen, Termine mit Kalender, Pinnwand, Umfragen (anonym oder namentlich).
+- **Wissen (#10, #11, #12, #15):** Dokumente und Links, Handbuch mit Fassungen und Prüfdatum, Verzeichnis mit Notfallnummern,
+  gemeinsame Suche und Glocke.
+- **Ressourcen und Anwendungen (#13, #14, #16):** Räume und Geräte reservieren, Fachanwendungen öffnen oder einbetten, EduKSX-Module
+  über ihren Steckbrief verbinden.
+- **Administration (#17):** Konten, Gruppen, Kategorien, Standorte, abschaltbare Bereiche, Löschfristen, Auskunft an Personen.
+- **Betrieb (#18):** API v1 mit OpenAPI, Docker-Container `eduksx-intranet`, Script für Windows zum Mergen, Bauen und Starten mit
+  Rückkehr zum vorherigen Stand.
+- **Doku:** Konzept, Datenmodell, Betrieb, Entwürfe zum Datenschutz, gesammelte Fragen.
+
 ### Geändert
 
 - **Einstellungen auf GitHub (#25):** Das Secret `BLUEPRINT_ADMIN_TOKEN` ist eingetragen, «Einstellungen anwenden» hat

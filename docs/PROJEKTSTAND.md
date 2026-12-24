@@ -1,21 +1,29 @@
 # EduKSX-Intranet – Projektstand
 
-> Stand JJJJ-MM-TT (hh:mm): ein bis drei Sätze – was umgesetzt ist, was im Beta-Test ist, was als Nächstes kommt.
->
-> Davor JJJJ-MM-TT: … (neueste Einträge oben; ältere gelegentlich nach PROJEKTSTAND-ARCHIV.md verschieben)
+> Stand 2026-12-24 (03:15): Alle Bereiche der Meilensteine 0.1.0 bis 0.5.0 sind umgesetzt und warten im Pull Request auf den
+> Merge. Danach Beta-Test durch Projektverantwortliche:r. Kein Release, kein Echtbetrieb.
 
 ## Umgesetzt
 
-| Bereich  | Stand                            | Seit Version | Konzept                    |
-| -------- | -------------------------------- | ------------ | -------------------------- |
-| Beispiel | fertig / im Beta-Test / Prototyp | 0.1.0        | `docs/KONZEPT-BEISPIEL.md` |
+| Bereich | Stand | Seit Version | Konzept |
+| --- | --- | --- | --- |
+| Grundgerüst, Anmeldung mit zweitem Faktor (#4) | im Beta-Test | 0.1.0 | [KONZEPT-INTRANET](KONZEPT-INTRANET.md) |
+| Start, Mitteilungen, Termine, Pinnwand, Umfragen (#5 bis #9) | im Beta-Test | 0.1.0 | Kapitel 3 |
+| Dokumente, Handbuch, Verzeichnis, Suche und Glocke (#10, #11, #12, #15) | im Beta-Test | 0.1.0 | Kapitel 3 |
+| Reservationen, Fachanwendungen, EduKSX-Module (#13, #14, #16) | im Beta-Test | 0.1.0 | Kapitel 3 |
+| Administration, API v1, Docker, Script für Windows (#17, #18) | im Beta-Test | 0.1.0 | Kapitel 3 und 5 |
 
 ## Offen bzw. geplant
 
-- Meilenstein «0.2.0 – Thema»: #… (Status)
-- Sammlungen Fehler / Verbesserungen / Funktionen: nur nach Freigabe
+- Datenschutz: DSFA bzw. Vorabkontrolle (#2), Anmeldung über EduKSX-Ident (#26), beide vor dem Echtbetrieb
+- Zu klären: Geräteausgabe (#19), Inspektion und Defekte (#20), Kurse (#21), Serienbriefe (#22)
+- Verbesserungen nach Freigabe: Sprachen (#23), Kalender-Abo (#24)
+- Gesammelte Fragen: [entscheide/2026-12-24-offene-fragen.md](entscheide/2026-12-24-offene-fragen.md)
 
 ## Technik
 
-- Aufbau, wichtige Module, Datenablage, Schnittstellen – so knapp, dass ein neuer Chat sich zurechtfindet.
-- Prüfen: `composer ci:check`
+- Laravel 13, Inertia 3, React 19, `@eduksx/ui`, `eduksx/core`; SQLite lokal, PostgreSQL im Betrieb
+- Seiten: `resources/js/pages/`, Menü und Sitemap aus `resources/js/lib/pages.json`
+- Fachlogik: `app/Http/Controllers`, `app/Modules` (Steckbriefe), `app/Privacy` (Löschfristen, Auskunft), `app/Data` (Datenklassen)
+- API: `openapi/intranet-v1.json`, Steckbrief `/.well-known/eduksx-module.json`
+- Prüfen: `composer ci:check`; Oberfläche: `node scripts/barrierefreiheit.mjs <adresse> <e-mail> <passwort>`

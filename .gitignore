@@ -46,3 +46,6 @@ __pycache__/
 /public/icon-maskable-512.png
 
 /public/version.json
+
+# Einmal-Passwort des ersten Kontos (scripts/intranet-aktualisieren.ps1)
+/docker/einmal-passwort.txt
