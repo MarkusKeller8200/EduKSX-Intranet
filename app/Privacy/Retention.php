@@ -18,22 +18,21 @@ use EduKSX\Core\Settings\Settings;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
-/** Löschfristen (IDG § 5: nur so lange wie nötig). Mit den Einträgen verschwinden Unterdaten und Historie. */
+/** Löschfristen (IDG § 5: nur so lange wie nötig). Mit den Einträgen verschwinden Unterdaten und Historie; Mitteilungen gehen zuerst ans Archiv. */
 final class Retention
 {
-    public function __construct(private readonly Settings $settings) {}
+    public function __construct(private readonly Settings $settings, private readonly AnnouncementArchive $archive) {}
 
-    /** @return array<string, int> gelöschte (bzw. in der Vorschau fällige) Einträge */
+    /** @return array<string, int> gelöschte bzw. angebotene (in der Vorschau fällige) Einträge */
     public function run(bool $preview = false): array
     {
         $queries = [
-            'announcements' => ['Mitteilungen', Announcement::query()->where('published_at', '<', $this->before('announcements'))],
             'events' => ['Termine', CalendarEvent::query()->where('ends_on', '<', $this->before('events'))],
             'pins' => ['Beiträge der Pinnwand', Pin::query()->where('expires_on', '<', $this->before('pins'))],
             'polls' => ['Umfragen', Poll::query()->where('closes_on', '<', $this->before('polls'))],
             'reservations' => ['Reservationen', Reservation::query()->where('ends_at', '<', $this->before('reservations'))],
         ];
-        $counts = [];
+        $counts = ['Mitteilungen, dem Archiv angeboten' => $this->archive->offer(Announcement::query()->where('published_at', '<', $this->before('announcements')), $preview)];
         foreach ($queries as [$label, $query]) {
             $counts[$label] = (clone $query)->count();
         }
@@ -45,6 +44,7 @@ final class Retention
                 $ids = (clone $query)->pluck('id');
                 foreach ($ids->chunk(500) as $part) {
                     $list = array_values($part->all());
+                    Erasure::record($key === 'events' ? 'calendar_events' : $key, $list, 'retention');
                     if ($key === 'pins') {
                         $this->forget('pin_comments', array_values(PinComment::query()->whereIn('pin_id', $list)->pluck('id')->all()));
                     }
@@ -60,6 +60,20 @@ final class Retention
         SecurityLog::step('retention.applied', null, 'ok', Organization::id(), $counts);
 
         return $counts;
+    }
+
+    /**
+     * Nach dem Entscheid zum Archivangebot, in dessen Transaktion.
+     *
+     * @param  list<string>  $ids
+     */
+    public function deleteAnnouncements(array $ids): void
+    {
+        foreach (array_chunk($ids, 500) as $part) {
+            Erasure::record('announcements', $part, 'retention');
+            $this->forget('announcements', $part);
+            Announcement::query()->whereIn('id', $part)->toBase()->delete();
+        }
     }
 
     private function before(string $key): string

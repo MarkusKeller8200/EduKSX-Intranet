@@ -42,6 +42,7 @@ RUN a2enmod -q rewrite headers \
     && grep -q 'intranet env=!still' /etc/apache2/sites-available/000-default.conf \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && chmod +x /usr/local/bin/intranet-entrypoint \
+    && install -d -o www-data -g www-data -m 0700 /var/lib/intranet/loeschregister \
     && apache2ctl -t
 
 WORKDIR /var/www/html
@@ -62,7 +63,8 @@ ENV APP_BUILD=$APP_BUILD \
     QUEUE_CONNECTION=sync \
     DB_CONNECTION=sqlite \
     DB_DATABASE=/var/www/html/storage/app/database/intranet.sqlite \
-    EDUKSX_BACKUP_OPERATION_PATH=/var/www/html/storage/app/backups
+    EDUKSX_BACKUP_OPERATION_PATH=/var/www/html/storage/app/backups \
+    EDUKSX_ERASURE_PATH=/var/lib/intranet/loeschregister
 
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \

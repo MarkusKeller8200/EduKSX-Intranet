@@ -33,7 +33,8 @@ Token der Administration Termine ohne Zielgruppe.
 **Status: OFFEN**
 
 Vorschlag: Fristen nach [DATENMODELL](DATENMODELL.md), tägliche Löschung samt Änderungsverlauf. Dokumente, Handbuch und
-Verzeichnis pflegt die Redaktion von Hand. Zu klären: Fristen je Schule, Archivpflicht für Mitteilungen und Reglemente.
+Verzeichnis pflegt die Redaktion von Hand. Mitteilungen gehen vor dem Löschen als Paket an die Administration, die sie dem Archiv
+anbietet (#39). Zu klären: Fristen je Schule, zuständiges Archiv, welche weiteren Inhalte Unterlagen sind.
 
 ## 3. Zugriffskonzept
 
@@ -53,14 +54,15 @@ Fachanwendung lädt die fremde Seite im Browser der Person; deren Anbieter erhä
 
 **Status: OFFEN**
 
-Vorschlag: Kopie der SQLite-Datenbank vor jedem Update, siehe [BETRIEB](BETRIEB.md). Eine verschlüsselte Sicherung ausserhalb des
+Vorschlag: Kopie der SQLite-Datenbank vor jedem Update, siehe [BETRIEB](BETRIEB.md). Ein Löschregister in eigenem Volume verhindert,
+dass gelöschte Personen mit einer Sicherung zurückkommen (#41). Eine verschlüsselte Sicherung ausserhalb des
 Rechners, auch der hochgeladenen Dokumente, ist Aufgabe des Betriebs und noch nicht eingerichtet.
 
 ## 6. Rechte der betroffenen Personen
 
 **Status: OFFEN**
 
-Vorschlag: Auskunft über Administration › Auskunft an Personen. Die Seite «Datenschutz» in der Anwendung informiert die Mitarbeitenden.
+Vorschlag: «Meine Daten» für das eigene Konto (#40), weitergehend auf Gesuch über Administration › Auskunft an Personen. Die Seite «Datenschutz» in der Anwendung informiert die Mitarbeitenden.
 
 ## Entscheide
 

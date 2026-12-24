@@ -25,6 +25,7 @@ const pages = JSON.parse(
             'openapi',
             'document-file',
             'contacts-export',
+            'admin-archive-file',
         ].includes(page.id),
 );
 

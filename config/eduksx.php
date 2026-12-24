@@ -45,12 +45,13 @@ return [
             'administration.access' => ['scope_action' => 'admin', 'label' => 'Administration öffnen'],
             'users.manage' => ['scope_action' => 'admin', 'label' => 'Konten, Rollen und Gruppen verwalten'],
             'settings.write' => ['scope_action' => 'admin', 'label' => 'Einstellungen ändern'],
+            'archive.decide' => ['scope_action' => 'admin', 'label' => 'Archivangebote herunterladen und entscheiden'],
             'persons.read_sensitive' => ['scope_action' => 'read', 'label' => 'Auskunft: Angaben zu einer Person zusammenstellen', 'class' => 'privileged', 'sensitive' => true],
         ],
         'roles' => [
             'reader' => ['content.read', 'events.read', 'participation.write', 'content.create'],
             'editor' => ['reader', 'content.write', 'announcements.write', 'resources.write'],
-            'admin' => ['editor', 'catalogs.write', 'apps.write', 'administration.access', 'users.manage', 'settings.write', 'persons.read_sensitive'],
+            'admin' => ['editor', 'catalogs.write', 'apps.write', 'administration.access', 'users.manage', 'settings.write', 'archive.decide', 'persons.read_sensitive'],
         ],
     ],
 
@@ -83,6 +84,10 @@ return [
         ],
     ],
 
+    /*
+    | Anbieten, dann löschen: Mitteilungen gehen nach Ablauf der Frist zuerst ans Archiv (App\Privacy\AnnouncementArchive).
+    */
+    'archive_offers' => ['enabled' => true, 'disk' => 'local', 'path' => 'archivangebote', 'reminder_days' => 90, 'table' => 'archive_offers'],
     'auth' => [
         'local' => (bool) env('EDUKSX_AUTH_LOCAL', true),
         'admin_paths' => ['admin', 'admin/*'],

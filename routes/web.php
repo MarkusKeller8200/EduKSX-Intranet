@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AppController as AdminAppController;
+use App\Http\Controllers\Admin\ArchiveController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\DisclosureController;
 use App\Http\Controllers\Admin\ModuleController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HandbookController;
+use App\Http\Controllers\OwnDataController;
 use App\Http\Controllers\PinController;
 use App\Http\Controllers\PollController;
 use App\Http\Controllers\PublicPageController;
@@ -56,6 +58,7 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
     Route::post('/passwort', [PasswordController::class, 'update'])->middleware('throttle:10,1')->name('password.update');
     Route::get('/bestaetigen', [TwoFactorController::class, 'stepUp'])->name('step-up');
     Route::post('/bestaetigen', [TwoFactorController::class, 'confirmStepUp'])->middleware('throttle:10,1');
+    Route::get('/meine-daten', OwnDataController::class)->middleware(['two-factor.fresh', 'throttle:20,1'])->name('own-data');
     Route::get('/sitemap', fn () => Inertia::render('sitemap'))->name('sitemap');
 
     Route::get('/', StartController::class)->name('start');
@@ -196,6 +199,11 @@ Route::middleware(['auth', 'two-factor', 'can:content.read'])->group(function ()
         Route::middleware('can:settings.write')->group(function (): void {
             Route::get('/einstellungen', [SettingsController::class, 'index'])->name('settings');
             Route::put('/einstellungen', [SettingsController::class, 'update'])->middleware('two-factor.fresh')->name('settings.update');
+        });
+        Route::middleware(['can:archive.decide', 'two-factor.fresh'])->group(function (): void {
+            Route::get('/archiv', [ArchiveController::class, 'index'])->name('archive');
+            Route::get('/archiv/{offer}/datei', [ArchiveController::class, 'download'])->whereUuid('offer')->middleware('throttle:20,1')->name('archive.download');
+            Route::post('/archiv/{offer}/entscheid', [ArchiveController::class, 'decide'])->whereUuid('offer');
         });
         Route::middleware(['can:persons.read_sensitive', 'two-factor.fresh'])->group(function (): void {
             Route::get('/auskunft', [DisclosureController::class, 'index'])->name('disclosure');

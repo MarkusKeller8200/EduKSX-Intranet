@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToOrganization;
 use App\Models\Concerns\TracksEditor;
+use App\Privacy\Erasure;
 use EduKSX\Core\Data\RecordsDataChanges;
 use EduKSX\Core\Eloquent\OptimisticLocking;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -29,6 +30,11 @@ abstract class IntranetModel extends Model
 
     /** @var array<string, mixed> */
     protected $attributes = ['lock_version' => 1];
+
+    protected static function booted(): void
+    {
+        static::deleting(fn (self $model) => Erasure::record($model->getTable(), [$model->id], 'request'));
+    }
 
     /** Eigene Beiträge ändert die Person selbst, fremde nur die Redaktion. */
     public function isEditableBy(User $user): bool

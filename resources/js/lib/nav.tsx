@@ -1,5 +1,6 @@
 import type { NavGroup } from '@eduksx/ui';
 import {
+    Archive,
     Blocks,
     BookOpen,
     BookUser,
@@ -58,6 +59,7 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
     Inbox,
     KeyRound,
     LayoutDashboard,
+    Archive,
     LayoutGrid,
     MapPin,
     Megaphone,
