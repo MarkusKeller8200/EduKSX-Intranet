@@ -33,6 +33,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Behoben
 
+- **Sicherheit:** PHP-Pakete mit gemeldeten Lücken aktualisiert.
 - **Archiv im Menü (#39):** Der Eintrag Administration › Archiv fehlte im Menü; die Seite war nur über die Adresse und das Cockpit
   erreichbar.
 
