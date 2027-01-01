@@ -15,7 +15,7 @@
         "php": "^8.5",
         "ext-zip": "*",
         "dompdf/dompdf": "^3.1",
-        "eduksx/core": "^0.12.0-beta.12",
+        "eduksx/core": "^0.13.0",
         "inertiajs/inertia-laravel": "^3.0",
         "laravel/framework": "^13.46",
         "laravel/tinker": "^3.0"
