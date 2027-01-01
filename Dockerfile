@@ -25,7 +25,7 @@ COPY resources resources
 RUN npm run build
 
 # ---------- Laufzeit ----------
-FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS app
+FROM php:8.6-apache@sha256:e3165d36189834070b41574d388dbd831cc5ecfefe0e925e2bcc49dfdf42fca5 AS app
 
 # PostgreSQL für den Betrieb, zip für Excel-Dateien
 RUN apt-get update \
